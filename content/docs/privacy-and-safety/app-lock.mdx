@@ -1,9 +1,9 @@
 ---
 title: App lock
-description: Ask for a PIN, or Windows Hello, when selfchat opens on this computer.
+description: Ask for a PIN, or your device's own unlock, when selfchat opens.
 ---
 
-**App lock** keeps people who use your computer out of your chats. With it on, selfchat asks for a PIN when it opens.
+**App lock** keeps people who use your computer out of your chats. With it on, selfchat asks for a PIN when it opens. The PIN works on Windows, macOS and Linux.
 
 ## Turn it on
 
@@ -13,10 +13,21 @@ Open **Settings › App lock** and choose a PIN of 4 to 12 digits. Type it twice
 
 - **Lock again**: after 1, 5, 15 or 60 minutes away from selfchat, or **Never** (it still locks every time it opens). There's also **Lock now**.
 - **Lock when your network changes**: moving to another Wi-Fi, a VPN or another place locks selfchat until you unlock it. On by default.
-- **Windows Hello** (Windows): unlock with your face, fingerprint or Windows PIN instead of typing.
 - **Change PIN** or turn the lock off.
 
 Five wrong PINs in a row mean a 30-second wait before the next try.
+
+## Unlock without typing
+
+Instead of typing the PIN, you can unlock with your device's own sign-in, where selfchat supports it. The PIN always works too.
+
+| Device | Unlock with | |
+| --- | --- | --- |
+| **Windows** | **Windows Hello**: your face, fingerprint or Windows PIN. Turn it on in **Settings › App lock**. | Available |
+| **Mac** | Touch ID, or your Mac's password | <ComingBadge /> |
+| **Linux** | Your desktop's own unlock, such as a fingerprint, where it has one | <ComingBadge /> |
+| **iPhone and iPad** | Face ID or Touch ID, with the phone app | <ComingBadge /> |
+| **Android** | Your fingerprint or face unlock, with the phone app | <ComingBadge /> |
 
 ## Forgot your PIN?
 
@@ -32,7 +43,7 @@ On the lock screen, choose **Forgot your PIN?**, then **Remove selfchat from thi
 
 **While locked**, selfchat keeps running: messages still arrive and your built-in mailbox keeps working.
 
-**Windows Hello** asks Windows to check it's you (face, fingerprint or your Windows PIN). selfchat only receives "yes" or "no".
+**Unlocking with your device.** selfchat asks the system to check it's you (Windows Hello on Windows today) and only receives "yes" or "no". Your face, fingerprint and system password never reach selfchat. On a Mac this will be the system's LocalAuthentication (Touch ID or your password); on Linux, polkit or fprintd where the desktop has them; on phones, the platform's own biometric prompt. Where none is available, the PIN is used.
 
 **Network changes.** selfchat makes a fingerprint (a hash) of your computer's network addresses and compares it with the last one. It never stores or sends the addresses themselves.
 
