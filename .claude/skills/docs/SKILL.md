@@ -67,6 +67,9 @@ Rules:
 7. **The big picture.** `<HowItFits />` draws devices, relays, mailboxes and
    community servers in one diagram; use it where a page explains how
    pieces fit together, not on every page.
+8. **Show the real thing.** To show part of the app in a page, use the
+   app's own components from `@selfchat/ui` (see AGENTS.md › Components
+   and styling) rather than a screenshot or a hand-drawn copy.
 
 ## Words
 
