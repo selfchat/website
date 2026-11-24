@@ -4,6 +4,7 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
 import { Coming, ComingBadge } from './coming';
+import { DownloadButton } from './download/download-button';
 import { HowItFits } from './how-it-fits';
 import type { ReactNode } from 'react';
 
@@ -33,6 +34,7 @@ export function getMDXComponents(components?: MDXComponents) {
     Coming,
     ComingBadge,
     HowItFits,
+    DownloadButton,
     ...components,
   } satisfies MDXComponents;
 }

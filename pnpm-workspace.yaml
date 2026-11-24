@@ -1,1 +1,9 @@
 minimumReleaseAge: 10080
+# Our own design system is published with each app release, so the site
+# can use it the same day. Everything else waits a week.
+minimumReleaseAgeExclude:
+  - '@selfchat/ui'
+
+# @selfchat/ui asks for ^1.75; 1.74 has every icon it uses and is over a week old.
+overrides:
+  lucide-react: 1.74.0

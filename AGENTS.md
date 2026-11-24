@@ -49,6 +49,44 @@ writing or changing any page.** The short version:
 - New page: add it to the folder's `meta.json` so it shows in the sidebar.
 - Check every link and every button name against the app.
 
+## Components and styling
+
+The site looks like the app because it's built from the app's parts.
+
+- **Our components first.** `@selfchat/ui` is the app's design system
+  (selfchat/client `packages/ui`), installed from GitHub Packages: `Button`
+  and `buttonClass` (for links that look like buttons), `LogoMark` and
+  `Wordmark`, `Avatar`, `Pane`, `MessageItem`, `TypingLine`, the Motion
+  presets. If the app has it, use it; don't rebuild it here.
+  - `@selfchat/ui/button`, `@selfchat/ui/logo` and `@selfchat/ui/cn` work in
+    server components. Everything else comes from `@selfchat/ui` in a
+    `"use client"` file (see `components/chat-preview.tsx`).
+- **Then shadcn/ui** for anything ours doesn't have:
+  `pnpm dlx shadcn@latest add <name>` puts it in `components/ui/`. Check
+  its imports use `@/lib/utils`, and restyle it with our tokens as the app
+  does (`bg-pane`, `bg-surface-2`, `text-muted`, `text-faint`,
+  `border-line`, `text-volt-text`, `bg-volt-soft`).
+- **Colours come from one place.** `@selfchat/ui/styles.css` has the app's
+  tokens for Graphite (`.dark`) and Paper (`.light`); `app/global.css` maps
+  them onto shadcn's variables, which Fumadocs reads too. Never hard-code a
+  colour, and don't use `fd-*` classes in our own components.
+- **`muted` is a text colour** here, as in the app (`text-muted`). shadcn's
+  `bg-muted` doesn't exist; use `bg-surface-2`.
+- Installing needs `NODE_AUTH_TOKEN`: a GitHub token that can read
+  packages (`gh auth refresh -s read:packages`, then
+  `NODE_AUTH_TOKEN=$(gh auth token) pnpm install`). The host building the
+  site needs the same, as a secret.
+
+## Downloads
+
+- The Download page (`/download`) and `<DownloadButton />` read the latest
+  release of selfchat/client-releases (`lib/releases.ts`): when the site is
+  built, then again in the browser. A new file type goes in `KINDS` there.
+- Link to `/download` for downloads, never to a release file or GitHub page
+  directly; the button picks the right file for each computer.
+- When the phone apps are in the stores, set their pages in `appStores`
+  (`lib/shared.ts`); phones then go straight to the store.
+
 ## Building
 
 - `pnpm dev` to preview at http://localhost:3000.

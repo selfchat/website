@@ -6,6 +6,8 @@ const withMDX = createMDX();
 const config = {
   output: 'export',
   reactStrictMode: true,
+  // @selfchat/ui ships its TypeScript source, like it's used in the app.
+  transpilePackages: ['@selfchat/ui'],
 };
 
 export default withMDX(config);
