@@ -16,3 +16,8 @@ pnpm build    # writes the static site to out/
   `components/ui/`. One set of colours: `app/global.css`.
 - Writing guide for people and agents: [AGENTS.md](AGENTS.md) and
   [.claude/skills/docs/SKILL.md](.claude/skills/docs/SKILL.md).
+
+## Licence
+
+The site and the guides are free software under the [GNU Affero General
+Public License v3.0 or later](LICENSE), like selfchat itself.
