@@ -19,6 +19,7 @@ Encryption hides **what** you say. Some things can't be hidden completely:
 - A **relay** that passes traffic between two devices sees that two devices are talking, but not who they belong to or what they say.
 - A **mailbox** holding your messages sees that sealed messages arrive for one of its inboxes, and roughly how big they are. It can't open them, and it doesn't know who sent them.
 - **Your internet provider** sees that you use selfchat, like any app.
+- **A community server** (coming) can read messages in its community's rooms, which is how it offers search and moderation. Your direct chats, groups and calls are never readable by any server. [Communities](/docs/communities)
 
 <UnderTheHood>
 **Identity.** Your account is an Ed25519 identity key derived from your recovery words. Each device has its own key, with a certificate signed by your identity key; friends trust a device because your identity signed it.
