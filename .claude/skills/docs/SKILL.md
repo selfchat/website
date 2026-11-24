@@ -42,9 +42,19 @@ Rules:
 1. **Plain first.** The page above the `<UnderTheHood>` box must make complete
    sense to someone non-technical. If you need a technical word there
    (mailbox, relay), explain it in the same sentence the first time.
-2. **Technical folded.** Anything a non-technical reader would skip goes in
-   `<UnderTheHood>` at the end. It's honest and specific: name the protocol
-   (MLS, iroh, QUIC), the key, the file path. Link the source where useful.
+2. **Technical folded, and deep.** Anything a non-technical reader would skip
+   goes in `<UnderTheHood>` at the end. It's honest and specific: name the
+   protocol (MLS, iroh, QUIC), the key, the algorithm, the size, the file
+   path. A good box covers, with a bold lead-in per paragraph:
+   - **step by step**, what happens when you do the thing (a numbered list);
+   - **what each side sees**: your device, friends, relays, mailboxes,
+     servers, third parties (KLIPY, the DHT);
+   - **where it's stored** and how it's protected;
+   - **why** it's built this way, and what it doesn't protect against.
+   Every number and algorithm comes from the code, not memory:
+   `crates/selfchat-core` in selfchat/client and `crates/selfchat-proto`,
+   `crates/selfchat-node` in selfchat/server (module docs at the top of each
+   file are the quickest source).
 3. **Steps are numbered and exact.** Use `<Steps>`/`<Step>` for anything done in
    order. Each step starts with a short heading (`###`).
 4. **Choices side by side.** Platform differences go in
@@ -54,6 +64,9 @@ Rules:
    can lose an account or data (recovery words, server keys). Not for tips.
 6. **Link, don't repeat.** If another page explains it, link there with the
    page's own title.
+7. **The big picture.** `<HowItFits />` draws devices, relays, mailboxes and
+   community servers in one diagram; use it where a page explains how
+   pieces fit together, not on every page.
 
 ## Words
 
@@ -69,12 +82,26 @@ Rules:
   marks, no hype ("blazing", "seamless"), no other products' names.
 - Placeholder people: Alice, Bob, Carol, Dave.
 
-## Only what's shipped
+## Released and coming
 
-Describe the released app. Before writing a feature, check it's in a release
-(selfchat/client-releases). For something merged but not released, or planned,
-say "coming" without a date, or leave it out. Never document a pull request
-that hasn't merged.
+The site covers what selfchat is becoming, not only what's in the app today:
+calls (voice and video in direct chats, group calls), communities (community
+servers, rooms, roles, voice rooms) and phones are on the roadmap and have
+pages. Keep released and coming clearly apart:
+
+- **Released** means in a release on selfchat/client-releases. Describe it as
+  it is, with the app's exact labels.
+- **Coming** means planned in selfchat/client issues or open pull requests.
+  Start its page with `<Coming>` (one or two sentences: what comes first, and
+  that details may change), and mark it in cards, tables and lists with
+  `<ComingBadge />`. Describe how it's planned to work; only use a button
+  label once it exists in the app's code. Never give a date.
+- **When it ships**, remove the `<Coming>` and badges in the same pull
+  request as the docs for the release, and recheck every label.
+
+Sources for coming features: the issue milestones (Phase 4: Calls, Phase 5:
+Communities), their pull requests, the naming skill's words for them, and the
+module docs in `crates/selfchat-community` and `selfchat-proto/src/event.rs`.
 
 ## When to update
 
