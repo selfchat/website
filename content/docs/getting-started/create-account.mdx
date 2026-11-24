@@ -41,5 +41,17 @@ Nobody, not even the people who make selfchat, can get your account back for you
 </Callout>
 
 <UnderTheHood>
-Creating an account makes your 24 recovery words on your computer, from a secure random number. Everything else comes from them: your identity key, which proves messages are really from you, and the keys for your backups. This computer then gets its own device key, certified by your identity key. Nothing is sent to a server to create the account, because there's no account server.
+
+**Step by step, when you choose Create an account:**
+
+1. Your computer makes 256 bits of randomness and turns them into 24 recovery words (a standard BIP-39 phrase).
+2. From the words, it derives your **identity key** (Ed25519), which is your account. Your account's id is its public half.
+3. This computer makes its own **device key**, and your identity key signs a certificate for it: "this device is mine". Friends trust a device because of that signature.
+4. It derives the other keys it needs from the words, each for one job: the key that locks your backups, and the root of your anonymous mailbox inboxes.
+5. It publishes a small signed record to the Mainline DHT listing this device, so friends can find it.
+
+**Nothing leaves your computer** except that public record, and the record holds only public keys, never your username or an IP address. There's no account server to register with, which is why nobody can reset your account for you.
+
+**Where things are kept.** Your recovery words, the device key, and the key that encrypts your local database are stored in the system's secure key store: Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux. Your username and picture are stored in that encrypted database and sent only to your friends.
+
 </UnderTheHood>

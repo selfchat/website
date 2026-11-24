@@ -1,0 +1,34 @@
+---
+title: Keep a community online
+description: Backup servers, signed history, and what happens if a community's server goes away.
+---
+
+<Coming>
+Backup servers for communities come after communities themselves. This page describes how they'll work; details may change before they're released.
+</Coming>
+
+A community lives on its server. If that server goes offline for good, a community shouldn't vanish with it. So members can help keep it alive.
+
+## Help keep a community online
+
+Anyone in a community who runs a server can offer it as a **backup server**: it keeps a full copy of the community and stays up to date. The community's settings show every backup server, with a dot for whether it's online.
+
+If the main server goes away, the owner can choose **Make this the main server** on a backup, and the community carries on from there.
+
+## If the server goes offline
+
+Your app notices, finds the community's other servers, and reconnects to the next one by itself. You see a short **Reconnected** message, and keep talking.
+
+## Nothing can be quietly changed
+
+Every message in a community is signed by the person who wrote it, and each one is linked to the one before. A backup server can store and pass on the history, but it can't change a message, fake one, or leave one out without your app noticing.
+
+<UnderTheHood>
+
+**Copies anyone can serve.** Because the community's history is a chain of signed events, any server can hold a full copy and serve it, and members' apps can check every event themselves. A backup server doesn't need to be trusted to be honest, only to be online.
+
+**Finding the servers.** The community publishes a list of the servers that host it, signed with the community key, to the Mainline DHT, the same public directory accounts use to list their devices. When a server stops answering, your app looks the community up, checks the list's signature, and connects to the next server on it. Members' apps help republish the signed list, so it stays findable even while the main server is down.
+
+**Restoring.** If you run the community's server and lose it, your app can rebuild it from a backup server's copy, or from the history your own app has seen.
+
+</UnderTheHood>

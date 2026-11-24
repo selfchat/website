@@ -1,0 +1,74 @@
+---
+title: Create a community
+description: Run a community on this computer, on a server of your own, or on a friend's server.
+---
+
+<Coming>
+Communities are planned after calls. This page describes how creating one will work; details may change before they're released.
+</Coming>
+
+Choose **Create a community** in selfchat, give it a name, and pick where it runs. You become its **owner**: you set up rooms and roles, and choose moderators.
+
+## Choose where it runs
+
+<Tabs items={['This computer', 'A server of your own', 'A friend’s server']}>
+<Tab value="This computer">
+
+The quickest way to start. selfchat runs the community itself, with nothing to install.
+
+The community is online only while this computer is on and selfchat is running, so it suits small communities, or trying things out. You can move it to a server later without starting over.
+
+</Tab>
+<Tab value="A server of your own">
+
+For a community that's always online. selfchat shows one command with a copy button: paste it into a terminal on your server (a Raspberry Pi, a NAS, or a small rented Linux server) and it sets everything up.
+
+If you already run a [mailbox server](/docs/mailboxes/mailbox-server), the same server can host communities too.
+
+</Tab>
+<Tab value="A friend’s server">
+
+A friend who runs a community server can let you host your community there. You stay the owner; they keep the server running.
+
+</Tab>
+</Tabs>
+
+## Set it up
+
+<Steps>
+<Step>
+
+### Add rooms
+
+Start with a couple of text rooms and a voice room. You can add, rename and reorder them any time.
+
+</Step>
+<Step>
+
+### Make roles
+
+**Owner** and **moderator** come ready-made. Add your own roles to give people a colour and permissions, like who can post in announcement rooms.
+
+</Step>
+<Step>
+
+### Invite people
+
+Copy an invite link and share it. Anyone with the link joins in one click.
+
+</Step>
+</Steps>
+
+## Moderating
+
+Moderators can delete messages and remove people from the community. Members will be able to **report** a message or a person to the community's moderators.
+
+<UnderTheHood>
+
+**What "create" does.** Your app makes a new community key pair and signs the community's first event with it. The server you chose then hosts the community: it stores the signed history and serves it to members. Because the community is its key, moving to a different server later means copying the history across; members' apps follow the key, not the address.
+
+**This computer** runs the community server code inside the app, the same way the [built-in mailbox](/docs/mailboxes/built-in-mailbox) runs mailbox code. **A server of your own** runs selfchat-server in community mode; the one-line setup installs it and connects it to your app, so the app can prove you're the owner with your identity key. Like a mailbox server, it's reached by its key, so it needs no domain name.
+
+**Roles and permissions** are events in the signed history too, signed by the owner or a moderator allowed to change them. That way, every member's app can check that a moderator really had the right to remove a message.
+
+</UnderTheHood>

@@ -23,5 +23,17 @@ Five wrong PINs in a row mean a 30-second wait before the next try.
 On the lock screen, choose **Forgot your PIN?**, then **Remove selfchat from this computer**. Sign in again with another device or your recovery words, and your chats come back. [Your devices](/docs/devices#remove-a-device)
 
 <UnderTheHood>
-The PIN is kept only on this computer, hashed with a random salt, and never synced or backed up. App lock locks the app; it isn't extra encryption, because selfchat's database on your computer is already encrypted with a key from the system's secure key store. To notice a network change, selfchat compares a fingerprint of your network addresses, never the addresses themselves.
+
+**What the lock protects against.** App lock is for people who can use your computer while you're signed in to it: family, flatmates, a colleague at your desk. It keeps them out of selfchat's window.
+
+**What it doesn't change.** It isn't an extra layer of encryption. selfchat's database is already encrypted on disk, with a key kept in the system's secure key store, which is protected by your computer's own sign-in. Someone who takes the disk out of your computer can't read your chats with or without app lock.
+
+**Your PIN** is never stored as typed: selfchat keeps a hash of it with a random salt, on this computer only. It isn't synced to your other devices or included in backups, so each computer can have its own. Wrong tries are counted on this computer, and after five there's a 30-second wait.
+
+**While locked**, selfchat keeps running: messages still arrive and your built-in mailbox keeps working.
+
+**Windows Hello** asks Windows to check it's you (face, fingerprint or your Windows PIN). selfchat only receives "yes" or "no".
+
+**Network changes.** selfchat makes a fingerprint (a hash) of your computer's network addresses and compares it with the last one. It never stores or sends the addresses themselves.
+
 </UnderTheHood>

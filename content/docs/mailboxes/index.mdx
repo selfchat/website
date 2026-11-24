@@ -32,5 +32,19 @@ A mailbox also keeps a daily [backup](/docs/mailboxes/backups) of your chats, so
 You can use several at once; selfchat leaves messages on all of them.
 
 <UnderTheHood>
-A mailbox runs selfchat-server (or the same code inside the app, for the built-in mailbox) and is reached over iroh by its key, so it needs no domain name, certificate or open port. Each person a mailbox holds mail for gets an **inbox**: an anonymous id derived from their recovery words and the mailbox's key, so the mailbox can't link inboxes to people. Senders seal each message to the recipient's identity before leaving it, and the mailbox refuses messages for inboxes its owner hasn't allowed. Mail is deleted once every device has collected it, or after it expires.
+
+**A message's trip through a mailbox:**
+
+1. Your device wants to send to Bob, but none of Bob's devices answer.
+2. It reads Bob's identity record on the DHT, which lists his mailboxes in the order he prefers, each with his inbox id there.
+3. It wraps the already-encrypted message in an **envelope** addressed to that inbox id, pads it to a fixed size (1, 4, 16, 64 or 256 KB, so a short note and a long paragraph look alike), and leaves it on the first mailbox that accepts it. The envelope doesn't say who sent it.
+4. When one of Bob's devices comes online, it shows the mailbox its **inbox key** and collects the envelope. The mailbox checks that the key matches the inbox id.
+5. Once every one of Bob's devices has collected it, the mailbox deletes it. Anything nobody collects is deleted after 30 days.
+
+**Anonymous inboxes.** Bob's inbox on each mailbox is worked out from his recovery words and that mailbox's key. Every one of his devices can work it out on its own; nobody else can. Each mailbox sees a different inbox id for him, so two mailboxes can't compare notes and tell they hold mail for the same person.
+
+**What a mailbox can and can't see.** It sees envelopes of fixed sizes arriving for inbox ids, and when they're collected. It can't see what's inside, who sent them, or whose inbox it is (unless its owner set it up for you, like a friend's mailbox).
+
+**Reaching a mailbox.** A mailbox is reached over iroh by its own key, through hole punching or a relay, so it needs no domain name, certificate or open port. It refuses envelopes for inboxes its owner hasn't allowed, and limits how much each inbox can hold.
+
 </UnderTheHood>

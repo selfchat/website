@@ -1,0 +1,71 @@
+---
+title: Calls
+description: Voice and video calls with a friend, and group calls, straight between your devices.
+---
+
+<Coming>
+Calls are being built now. Voice calls in direct chats come first, then video, then group calls. This page describes how they'll work; small details may change before they're released.
+</Coming>
+
+You'll be able to call a friend from your direct chat with them, with your voice or with video. Like your messages, calls are end-to-end encrypted, and they go straight between your device and your friend's whenever they can, without a company's server in the middle.
+
+## Call a friend
+
+Open your direct chat with them and choose the call button at the top. You can call friends only, and only from your direct chat with them.
+
+- **All their devices ring at once.** Your friend answers on whichever computer is closest; the others stop ringing.
+- **While it rings**, the bar at the top of the chat says **Ringing…**. If nobody answers within 45 seconds, it stops.
+- **If they're already on a call**, you're told they're busy.
+
+## When someone calls you
+
+A bar appears at the top of selfchat with **Answer** and **Decline**, and your ringtone plays. If selfchat is in the background, you get a notification too.
+
+In **Do not disturb**, calls don't ring, unless you turn on **Ring on Do not disturb** in **Settings › Sounds**. That's also where you choose your **Ringtone** and **Ringing volume**.
+
+## During a call
+
+The bar at the top shows:
+
+- how long you've been talking;
+- **Direct** when your devices are connected straight to each other, or **Through a relay** when they can't be (point at it to see the delay);
+- **Turn off microphone** and **Turn on microphone**;
+- **Hang up**.
+
+You can keep using selfchat while you talk: the bar stays at the top as you move between chats.
+
+## After a call
+
+Every call leaves a line in the chat, so you both know what happened: "Call, 3:07", **Missed call** or **Declined call**. Missed and declined calls have a **Call back** button. If your computer was off when someone called, you see the missed call when it's back.
+
+## Video calls
+
+Video works the same way: start a call with your camera on, or turn it on during a voice call. Your video goes straight to your friend's device, encrypted like your voice.
+
+## Group calls
+
+In a group, you'll be able to call up to 5 people at once. Everyone's devices connect to each other directly, so there's still no server in the middle that could listen in.
+
+## Who can call you
+
+Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/blocking-and-ignoring). People who aren't your friends can't ring you, even if you let them message you.
+
+<UnderTheHood>
+
+**Setting up a call.** Ringing happens inside your existing encrypted connection to your friend's devices, so the call request is as private as a message. Your device rings every device on your friend's account at once; the first to answer takes the call, and it tells the others to stop. A device already on a call answers "busy". Your devices check the rules before ringing: only friends, only in your direct chat, never someone blocked.
+
+**The connection.** Each call gets its own iroh connection between the two devices, made by their device keys. iroh tries a direct path first, including through home routers (hole punching), and uses a relay only when that fails. The connection is QUIC with TLS 1.3 end to end between the two devices, so a relay passes on packets it can't read. The call bar's **Direct** or **Through a relay** tells you which path is in use, and the tooltip shows the round-trip time.
+
+**Voice.** Your voice is encoded with Opus, a speech codec built for the internet, in 20-millisecond packets. Each packet is sent as an unreliable QUIC datagram: for live audio, a late packet is a useless packet, so nothing waits for retries. On the other side, a jitter buffer puts packets back in order and smooths over lost ones, and a resampler matches whatever rate your speakers run at.
+
+**Sound quality.** Echo cancellation (so your friend doesn't hear themselves through your speakers), noise suppression and automatic level control run on your device, in Rust, before anything is sent. Nothing about your audio is processed anywhere else.
+
+**Video** (coming) is planned to travel the same way: encoded on your device, sent over the same encrypted connection, direct when possible.
+
+**Group calls** (coming) use a mesh: every device sends its audio and video straight to every other device in the call. That works well for a handful of people, which is why group calls are planned for up to 5. Bigger gatherings will use voice rooms in [communities](/docs/communities).
+
+**Call records.** When a call ends, the caller's device writes the record ("Missed call", "Call, 3:07") into the chat as an encrypted message to everyone in it, so devices that were off get it later like any other message.
+
+**What others can see.** A relay, if one is used, sees that two devices are exchanging encrypted packets at a steady rate, the way it would for any call. It doesn't know whose devices they are, and it can't hear anything.
+
+</UnderTheHood>
