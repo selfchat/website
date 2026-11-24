@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
 import { Provider } from '@/components/provider';
 import './global.css';
@@ -11,6 +11,24 @@ export const metadata: Metadata = {
   title: { default: 'selfchat', template: '%s | selfchat' },
   description:
     'Chat with your friends without a phone number, an email or a company in the middle. End-to-end encrypted, and your own devices hold your messages.',
+  // From the brand kit (selfchat/client brand/web), in public/.
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
+  manifest: '/site.webmanifest',
+  openGraph: { siteName: 'selfchat', images: ['/og-image-1200x630.png'] },
+  twitter: { card: 'summary_large_image' },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0a0c0b' },
+    { media: '(prefers-color-scheme: light)', color: '#e2e7e4' },
+  ],
 };
 
 export default function Layout({ children }: LayoutProps<'/'>) {
