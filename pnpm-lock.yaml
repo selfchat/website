@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@selfchat/ui':
-        specifier: file:..\app-ui-package\packages\ui
-        version: file:../app-ui-package/packages/ui(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.5.1-website.1
+        version: 0.5.1-website.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1250,8 +1250,8 @@ packages:
   '@radix-ui/rect@1.1.3':
     resolution: {integrity: sha512-JtyZR+mqgBibTo8xea3B6ZRmzZiM/YeVBtUkas6zMuXjAlfIFIW2FgqeM9eLyvEaYX66vr6DJMK+4U6LV0KhNw==}
 
-  '@selfchat/ui@file:../app-ui-package/packages/ui':
-    resolution: {directory: ../app-ui-package/packages/ui, type: directory}
+  '@selfchat/ui@0.5.1-website.1':
+    resolution: {integrity: sha512-Mo4GP23un+/hIdjUE3O9la1ac4DmOdFh4FIw6Vvrnvom/JIUO5pBIZdFQSZ0o5G6VRCEUCVSc6J7VA+TeA+ljQ==, tarball: https://npm.pkg.github.com/download/@selfchat/ui/0.5.1-website.1/fd5e1addc46cb73200a35a235b7db45b853ed339}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -3958,7 +3958,7 @@ snapshots:
 
   '@radix-ui/rect@1.1.3': {}
 
-  '@selfchat/ui@file:../app-ui-package/packages/ui(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@selfchat/ui@0.5.1-website.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-checkbox': 1.4.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
