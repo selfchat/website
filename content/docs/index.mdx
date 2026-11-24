@@ -1,23 +1,50 @@
 ---
 title: Welcome to selfchat
-description: What selfchat is, what makes it different, and where to start.
+description: What selfchat is, what you can do with it, how it works, and where to start.
 ---
 
-selfchat is a messenger for talking with your friends. Like any messenger, you get chats, groups, files, reactions and GIFs. What's different is how it works:
+selfchat is a messenger for talking with the people you know: chats with one friend, groups, and soon calls and communities. It does what you'd expect from a messenger, with one big difference: **there's no company in the middle.** Your messages go from your device to your friends' devices, locked so only they can open them, and your chats are kept on your own computers instead of someone else's servers.
 
-- **No phone number or email.** You pick a username, and that's all your friends see.
-- **End-to-end encrypted.** Only you and the people you talk to can read your messages. Not us, not anyone in between.
-- **No company in the middle.** Messages go straight from your device to your friend's. There's no selfchat account server that keeps your chats.
-- **Your devices hold your messages.** When a friend is offline, a **mailbox** you choose holds your message, sealed, until they're back.
+## What you can do
+
+| | What it is | |
+| --- | --- | --- |
+| **Direct chats** | Talk with one friend: messages, files, GIFs, reactions, replies. | Available |
+| **Groups** | A chat with several friends, just as private as a direct chat. | Available |
+| **Mailboxes** | Messages wait safely while a friend's computer is off. | Available |
+| **Several computers** | The same account, friends and chats on all your computers. | Available |
+| **Voice and video calls** | Call a friend from your direct chat with them, straight between your devices. | <ComingBadge /> |
+| **Group calls** | Calls with up to 5 people in a group. | <ComingBadge /> |
+| **Communities** | Bigger places with rooms, roles and voice rooms, on a community server anyone can run. | <ComingBadge /> |
+| **Phones** | selfchat on iPhone and Android. | <ComingBadge /> |
+
+## What makes it different
+
+- **No phone number or email.** You pick a username, and that's all your friends see. Nothing ties your account to your real-world identity unless you choose to.
+- **End-to-end encrypted.** Every message, file and call is locked on your device and only unlocked on your friends' devices. The people who make selfchat can't read it, and neither can anything in between.
+- **No account server.** Your account isn't a row in a company database. It's a key that lives on your own devices, made from 24 recovery words only you have.
+- **Your devices keep your chats.** There's no cloud copy of your conversations unless you make one, and then it's locked with your recovery words.
+- **You choose who holds your mail.** When a friend is offline, your message waits in a **mailbox**: one inside selfchat, a small server of your own, or a friend's. A mailbox holds messages sealed, so it can't read them.
+
+## How it fits together
+
+<HowItFits />
+
+1. **Your devices** each have their own key, and your account vouches for every one of them. That's how your friends know a message really came from you.
+2. **Messages go straight between devices** whenever possible, even across the internet and through home routers. When two devices can't reach each other directly, a **relay** passes the locked data along. It can't read any of it.
+3. **When a friend is offline**, your message waits on one of their **mailboxes**, sealed so only they can open it. Their device collects it when it's back.
+4. **Communities** (coming) live on a **community server**, a program anyone can run, so a community belongs to the people who run it, not to selfchat.
+
+Want the full technical picture? [How selfchat works](/docs/how-it-works) explains every piece in detail.
 
 ## Where to start
 
 <Cards>
   <Card title="Getting started" href="/docs/getting-started">
-    Download selfchat, create your account and add your first friend.
+    Download selfchat, create your account and add your first friend. About five minutes.
   </Card>
   <Card title="Chats and groups" href="/docs/chats">
-    Messages, replies, reactions, pins, groups and more.
+    Messages, replies, reactions, pins, files, links and groups.
   </Card>
   <Card title="Keep your account safe" href="/docs/privacy-and-safety">
     Recovery words, app lock, privacy settings and how encryption works.
@@ -25,14 +52,29 @@ selfchat is a messenger for talking with your friends. Like any messenger, you g
   <Card title="Mailboxes" href="/docs/mailboxes">
     How messages wait for friends who are offline, and running your own mailbox server.
   </Card>
+  <Card title="Calls" href="/docs/calls">
+    Voice and video calls with a friend, and group calls. Coming.
+  </Card>
+  <Card title="Communities" href="/docs/communities">
+    Rooms, roles and voice rooms on a community server. Coming.
+  </Card>
 </Cards>
 
 ## How these guides work
 
-Each guide explains things in plain words first, so you don't need to know anything technical. Where it helps, a folded **Under the hood** box at the end explains what's really going on, for people who want the details.
+Every guide explains things in plain words first, so you don't need to know anything technical to follow it. At the end, a folded **Under the hood** box explains what's really happening, step by step, for people who want to know exactly how it works before they trust it. Open it, or skip it: the rest of the page makes sense without it.
 
 <UnderTheHood>
-selfchat is open about how it works. Devices talk to each other over [iroh](https://iroh.computer), which finds a direct path between them, or passes the traffic through a relay when it can't. Messages are encrypted with MLS (Messaging Layer Security, RFC 9420), a standard for end-to-end encrypted groups. Your account is a cryptographic identity key made from your 24 recovery words; every device you add gets its own key, certified by that identity. Mailboxes run selfchat-server and only ever hold sealed envelopes they can't open.
 
-[How selfchat works](/docs/how-it-works) has the full picture.
+**The short technical version.** selfchat is a desktop app with a Rust core (encryption, storage, networking) and a web-view interface, built with Tauri. Phones come later, on the same core.
+
+- **Identity.** Your account is an Ed25519 identity key derived from a 24-word BIP-39 recovery phrase. Each device has its own key, with a certificate signed by your identity key.
+- **Encryption.** Every chat is an MLS group (Messaging Layer Security, RFC 9420), with every device a member. MLS gives forward secrecy and post-compromise security.
+- **Connections.** Devices connect with [iroh](https://iroh.computer) over QUIC, by their key rather than an address. iroh punches through home routers to connect directly, and falls back to relays that forward encrypted packets.
+- **Finding each other.** Each account publishes a small signed record of its devices and mailboxes to the Mainline DHT, a public peer-to-peer directory with no owner. It never lists IP addresses.
+- **Mailboxes.** selfchat-server, or the same code inside the app, holds padded, sealed envelopes under anonymous inbox ids that can't be linked to you or to each other.
+- **Storage.** Each computer keeps chats in an encrypted SQLite database (SQLCipher), with its key in the system's secure key store.
+
+[How selfchat works](/docs/how-it-works) goes through each of these in depth.
+
 </UnderTheHood>

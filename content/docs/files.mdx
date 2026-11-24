@@ -24,5 +24,18 @@ Files you receive add up. To clear some:
 Deleting only removes the copy on this computer. You can download a file again while someone still has it. Files you sent and files in pinned messages are never cleaned up this way, because friends may still need to download them from you.
 
 <UnderTheHood>
-Each file is encrypted with its own random key before it leaves your computer, and padded so its size doesn't give it away. The message carries the key; the encrypted file travels separately, straight between devices or through a mailbox, which stores only the encrypted bytes, named by their hash. Your computer keeps files encrypted on disk too, and decrypts them only to show them.
+
+**What happens when you send a file:**
+
+1. Your device pads the file with zeros to one of a set of fixed sizes, so its size reveals only roughly how big it is (padding adds at most about 12%).
+2. It makes a new random key just for this file, and encrypts it in 1 MB pieces with XChaCha20-Poly1305, each piece checked separately. That's what lets videos play before they've finished downloading.
+3. The encrypted file is named by its hash (BLAKE3), and the message you send carries the key, the hash and the real size, all inside the encrypted message.
+4. Your friends' devices fetch the encrypted file straight from yours, or from a mailbox when you're offline, check the hash, decrypt it and cut off the padding.
+
+**What a mailbox sees.** Encrypted bytes under a hash, in 512 KB parts. It can't tell what the file is, who it's for, or exactly how big it was. It deletes them after 30 days.
+
+**On your computer**, files stay encrypted on disk and are decrypted only to show them. Deleting a file removes the encrypted copy; the key goes with the message.
+
+**Photos.** Before sending, your device shrinks photos to the size you chose and strips their metadata, including the location your phone or camera may have saved in them. **Original quality** skips that and sends the file untouched.
+
 </UnderTheHood>

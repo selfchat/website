@@ -24,5 +24,13 @@ When a message arrives while selfchat is in the background, you get a notificati
 - **Ignore** someone, and their messages fold away without notifying you. [Blocking and ignoring](/docs/privacy-and-safety/blocking-and-ignoring)
 
 <UnderTheHood>
-selfchat's sounds aren't audio files: each one is a few notes played live with your computer's audio, all in the same musical key so they sound like a family. That keeps them tiny and lets every sound follow the same rules: your switches, Do not disturb, muted chats, and never the same sound twice within a moment (a burst of messages makes one chime). System notifications are kept silent so you never hear two sounds at once.
+
+**Sounds made in code.** selfchat ships no audio files. Each sound is a short list of notes (a pitch, when it starts, how long, how loud) played live through your computer's audio, with a soft start and a quick fade. They're all in the same key (A major), so they sound like one family: rising notes for something arriving, falling notes for something ending or failing, a repeating pattern for a call waiting on you.
+
+**One set of rules.** Before any sound plays, selfchat checks, in order: your switch for that sound, Do not disturb, whether the chat is muted (mentions still play), and whether the same sound just played. A burst of ten messages makes one chime.
+
+**Your own sound** is read from the file you choose, checked (up to 1 MB and 5 seconds), and kept on this computer only. It isn't synced or sent anywhere.
+
+**Notifications** come from your computer's own notification system and are kept silent, so you never hear two sounds at once. Their text is made on your device from the decrypted message; no notification service ever sees what's in it.
+
 </UnderTheHood>
