@@ -9,7 +9,7 @@
     "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@selfchat/ui": "file:..\\app-ui-package\\packages\\ui",
+    "@selfchat/ui": "0.5.1-website.1",
     "class-variance-authority": "^0.7.1",
     "fumadocs-core": "16.19.3",
     "fumadocs-mdx": "15.6.3",
