@@ -5,54 +5,51 @@
 
 /*
  * One set of colours for everything on the site. @selfchat/ui gives the
- * app's tokens (Graphite for .dark, Paper for .light: bg-pane, text-muted,
- * bg-volt...). They're mapped onto shadcn's variables below, so shadcn
- * components (components/ui) look like the app, and Fumadocs reads the same
- * shadcn variables (fumadocs-ui/css/shadcn.css) for the docs.
+ * app's tokens, with the brand kit's values (Graphite for .dark, Paper for
+ * .light: bg-pane, text-muted, bg-volt...). They're mapped onto shadcn's
+ * variables below, so shadcn components (components/ui) look like the app,
+ * and Fumadocs reads the same shadcn variables
+ * (fumadocs-ui/css/shadcn.css) for the docs.
  */
 
-:root,
-.dark {
-  --background: var(--sc-ground);
-  --card: var(--sc-pane);
-  --popover: var(--sc-pane);
-  --muted: var(--sc-surface);
-  --primary-foreground: var(--sc-on-volt);
-}
-
-.light {
-  --background: var(--sc-pane);
-  --card: var(--sc-surface);
-  --popover: var(--sc-surface);
-  --muted: var(--sc-surface-2);
-  /* White on the dark green that stands in for volt on paper. */
-  --primary-foreground: var(--sc-surface);
-}
-
 :root {
+  /* shadcn's variables, as the brand kit maps them
+     (selfchat/client brand/design-system/shadcn.md). One exception:
+     --primary is volt-text, not volt, because Fumadocs uses it for link
+     and active text, and volt text is unreadable on Paper. */
+  --background: var(--sc-canvas);
   --foreground: var(--sc-fg);
+  --card: var(--sc-surface);
   --card-foreground: var(--sc-fg);
+  --popover: var(--sc-surface);
   --popover-foreground: var(--sc-fg);
-  --muted-foreground: var(--sc-muted);
   --primary: var(--sc-volt-text);
-  --secondary: var(--sc-surface-2);
+  --primary-foreground: var(--sc-on-volt);
+  --secondary: var(--sc-hover);
   --secondary-foreground: var(--sc-fg);
+  --muted: var(--sc-field);
+  --muted-foreground: var(--sc-muted);
   --accent: var(--sc-hover);
   --accent-foreground: var(--sc-fg);
-  --destructive: var(--sc-danger);
+  --destructive: var(--sc-danger-fill);
   --border: var(--sc-border);
-  --input: var(--sc-border-strong);
-  --ring: var(--sc-volt-text);
-  --radius: 0.75rem;
+  --input: var(--sc-field);
+  --ring: var(--sc-focus);
+  --radius: 10px;
 
-  --sidebar: var(--background);
-  --sidebar-foreground: var(--sc-fg);
+  --sidebar: var(--sc-pane);
+  --sidebar-foreground: var(--sc-muted);
   --sidebar-border: var(--sc-border);
-  --sidebar-accent: var(--sc-hover);
+  --sidebar-accent: var(--sc-surface-2);
   --sidebar-accent-foreground: var(--sc-fg);
-  --sidebar-primary: var(--sc-volt-text);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-ring: var(--sc-volt-text);
+  --sidebar-primary: var(--sc-volt);
+  --sidebar-primary-foreground: var(--sc-on-volt);
+  --sidebar-ring: var(--sc-focus);
+}
+
+/* On Paper, primary is a dark green, so text on it is white. */
+.light {
+  --primary-foreground: var(--sc-surface);
 }
 
 @theme inline {
