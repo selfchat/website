@@ -142,7 +142,7 @@ const features: { icon: Icon; title: string; body: string; coming?: boolean }[] 
   { icon: ImageIcon, title: 'GIFs and link previews', body: 'Search GIFs and share links without telling anyone who you are.' },
   { icon: UserPlus, title: 'Friend requests you approve', body: 'Nobody can message you out of the blue unless you let them.' },
   { icon: BellOff, title: 'Quiet when you want', body: 'Mute chats, set Do not disturb, ignore or block people.' },
-  { icon: ShieldCheck, title: 'App lock', body: 'A PIN, or Windows Hello, keeps people who use your computer out.' },
+  { icon: ShieldCheck, title: 'App lock', body: 'A PIN keeps people who use your device out, on every system. Windows Hello today; Touch ID and more coming.' },
   { icon: Users, title: 'All your computers', body: 'Add another computer with a short code, and your friends and chats come along.' },
   { icon: Smile, title: 'Feels like home', body: 'Light and dark themes, your own picture and banner, your own message sound.' },
   { icon: Video, title: 'Voice and video calls', body: 'Call friends directly, and group calls with up to 5 people.', coming: true },

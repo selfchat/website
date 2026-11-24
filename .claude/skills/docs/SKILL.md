@@ -84,6 +84,10 @@ Rules:
 - Second person, short sentences, sentence-case headings, no exclamation
   marks, no hype ("blazing", "seamless"), no other products' names.
 - Placeholder people: Alice, Bob, Carol, Dave.
+- **Every system.** selfchat is for Windows, macOS, Linux, iOS and Android.
+  Never describe a feature as if one system were the only one ("a PIN, or
+  Windows Hello"): say what each gets, in a table or tabs, and mark the
+  ones that aren't built yet with `<ComingBadge />`.
 
 ## Released and coming
 
