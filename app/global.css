@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/*
+ * selfchat's look: the app's Graphite (dark) and Paper (light) themes and
+ * its volt accent, mapped onto the docs theme's colours.
+ */
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist), sans-serif;
+  --color-volt: #c8f542;
+  --color-on-volt: #141514;
+}
+
+:root {
+  --color-fd-background: #f6f5f1;
+  --color-fd-foreground: #1a1b19;
+  --color-fd-muted: #eeede8;
+  --color-fd-muted-foreground: #5d6159;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #1a1b19;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #1a1b19;
+  --color-fd-border: #dcd9d0;
+  --color-fd-primary: #4f6e00;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #eeede8;
+  --color-fd-secondary-foreground: #1a1b19;
+  --color-fd-accent: #ecebe5;
+  --color-fd-accent-foreground: #1a1b19;
+  --color-fd-ring: #4f6e00;
+  --logo-back: #1a1b19;
+}
+
+.dark {
+  --color-fd-background: #111211;
+  --color-fd-foreground: #eceee8;
+  --color-fd-muted: #212321;
+  --color-fd-muted-foreground: #a0a59b;
+  --color-fd-popover: #191a19;
+  --color-fd-popover-foreground: #eceee8;
+  --color-fd-card: #191a19;
+  --color-fd-card-foreground: #eceee8;
+  --color-fd-border: #2e312e;
+  --color-fd-primary: #c8f542;
+  --color-fd-primary-foreground: #141514;
+  --color-fd-secondary: #212321;
+  --color-fd-secondary-foreground: #eceee8;
+  --color-fd-accent: #262826;
+  --color-fd-accent-foreground: #eceee8;
+  --color-fd-ring: #c8f542;
+  --logo-back: #eceee8;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}

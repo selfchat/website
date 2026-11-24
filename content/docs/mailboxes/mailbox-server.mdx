@@ -1,0 +1,87 @@
+---
+title: Run a mailbox server
+description: An always-on mailbox of your own, on a Raspberry Pi, a NAS or a small rented server.
+---
+
+A **mailbox server** is selfchat-server running as a mailbox for you. It's on all the time, so messages wait safely even when all your computers are off. It only ever stores encrypted messages it can't read.
+
+You don't need a domain name, a certificate or port forwarding: your devices reach it by its own key.
+
+## What you need
+
+Any of these:
+
+- A **Raspberry Pi** 3, 4 or 5 with the 64-bit Raspberry Pi OS (a USB drive is better than an SD card).
+- A **NAS** that runs containers (Synology, QNAP, TrueNAS, Unraid).
+- A small **Linux server** you rent (1 CPU and 512 MB of memory are plenty).
+
+## Set it up
+
+<Tabs items={['Raspberry Pi or Linux server', 'NAS (Docker)', 'Docker Compose']}>
+<Tab value="Raspberry Pi or Linux server">
+
+<Steps>
+<Step>
+
+### Copy the setup command
+
+In selfchat, open **Settings › Mailbox › Add a mailbox server**, and copy the command it shows. It holds a one-time setup token, so the server can find your app by itself.
+
+</Step>
+<Step>
+
+### Run it on the server
+
+Open a terminal on the server (or connect with `ssh`), paste the command and run it. Keep selfchat open: the server shows up there once it has connected.
+
+</Step>
+</Steps>
+
+The server starts by itself whenever the machine does. To update, run the same command again.
+
+</Tab>
+<Tab value="NAS (Docker)">
+
+Use the image `ghcr.io/selfchat/server:latest` (x86-64 and ARM64), and give it three folders:
+
+| In the container | What's in it |
+| --- | --- |
+| `/var/lib/selfchat` | the data |
+| `/etc/selfchat` | the storage and backup keys: back these up |
+| `/var/lib/selfchat-backups` | daily encrypted backups |
+
+Add the setup token from **Settings › Mailbox › Add a mailbox server** as the environment variable `SELFCHAT_SETUP`, and start it.
+
+</Tab>
+<Tab value="Docker Compose">
+
+```sh
+curl -fsSLO https://github.com/selfchat/server-releases/releases/latest/download/docker-compose.yml
+docker compose up -d
+docker compose exec selfchat selfchat-server pair
+```
+
+Then paste the pairing link it shows into **Settings › Mailbox › Add a mailbox server** in selfchat.
+
+</Tab>
+</Tabs>
+
+## Afterwards
+
+Your server appears in **Settings › Mailbox**. Open it to name it ("Home server"), see whether it's online, what it holds, and to turn on [GIF search](/docs/gifs#gifs-on-your-server).
+
+<Callout type="warn" title="Back up the keys">
+Keep a copy of the server's `/etc/selfchat` folder somewhere else. Its keys are what make the data and backups readable.
+</Callout>
+
+## Handy commands
+
+```sh
+selfchat-server status          # devices, mail waiting, disk
+selfchat-server mailbox show    # who it holds mail for
+selfchat-server backup list     # its backups
+```
+
+<UnderTheHood>
+The server is one Rust binary (or Docker image) that listens over iroh: it gets an endpoint key on first start and is reachable by that key through iroh's relays and hole punching, so no inbound port is needed. Pairing proves ownership: your device sends a certificate signed by your identity key, and from then on only your devices can change the server's settings (with signed, replay-protected commands). Everything it stores is encrypted at rest with a storage key kept outside the data folder. Settings go in `/etc/selfchat/selfchat.env` (installer) or the container's environment; see the [server reference](https://github.com/selfchat/server/blob/main/docs/personal-node.md) for every option.
+</UnderTheHood>

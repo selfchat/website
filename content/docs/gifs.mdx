@@ -1,0 +1,81 @@
+---
+title: GIFs
+description: Turn on GIF search, choose how private it is, and share it with friends.
+---
+
+The **GIF** button in the chat bar searches GIFs and sends the one you pick as a normal, end-to-end encrypted picture. GIF search comes from a GIF service called KLIPY, so selfchat lets you choose how it's reached.
+
+## Turn on GIFs
+
+The first time, the GIF button is greyed out. Click it and choose:
+
+| | Search directly | Through a mailbox server |
+| --- | --- | --- |
+| **Setup** | None: one click | You or a friend needs a [mailbox server](/docs/mailboxes/mailbox-server) with GIFs on |
+| **What KLIPY sees** | Your internet address and what you search for | Only the mailbox server |
+| **What KLIPY never sees** | Your name, friends or chats | You, at all |
+
+selfchat always uses the most private way it has: your own mailbox server first, then a friend's that shares GIF search, then searching directly if you've turned that on. The bottom of the GIF picker always says which way it's searching.
+
+Change your choice any time in **Settings › Files**. Turn **GIF button** off there if you don't want GIFs at all.
+
+You can always send GIFs you already have, too: paste, drag in or attach a `.gif` file.
+
+## GIFs on your mailbox server
+
+If you run a [mailbox server](/docs/mailboxes/mailbox-server), give it a free GIF key and your searches go through it:
+
+<Steps>
+<Step>
+
+### Get a key
+
+Sign up at [partner.klipy.com](https://partner.klipy.com) and copy your app key.
+
+</Step>
+<Step>
+
+### Add it to the server
+
+<Tabs items={['Installer (Raspberry Pi, VPS)', 'Docker Compose', 'NAS']}>
+<Tab value="Installer (Raspberry Pi, VPS)">
+
+```sh
+echo 'SELFCHAT_KLIPY_KEY=your-key' | sudo tee -a /etc/selfchat/selfchat.env
+sudo systemctl restart selfchat
+```
+
+</Tab>
+<Tab value="Docker Compose">
+
+Put `SELFCHAT_KLIPY_KEY=your-key` in a file called `.env` next to `docker-compose.yml`, then:
+
+```sh
+docker compose up -d
+```
+
+</Tab>
+<Tab value="NAS">
+
+In the container's settings, add the environment variable `SELFCHAT_KLIPY_KEY` with your key, then restart the container.
+
+</Tab>
+</Tabs>
+
+</Step>
+<Step>
+
+### Done
+
+Within a few minutes the GIF button turns on by itself. **Settings › Mailbox ›** your server shows **GIF search: On**.
+
+</Step>
+</Steps>
+
+## Share GIF search with friends
+
+On your server's page in **Settings › Mailbox**, turn on **Share GIF search with friends**. Friends your server [holds messages for](/docs/mailboxes/hold-messages-for-friends) can then search GIFs through it too, so they get private GIFs without a server of their own. Each friend can make up to 120 GIF searches a minute, and they use your key.
+
+<UnderTheHood>
+Through a mailbox server, your app asks the server over the same encrypted connection it uses for mail; the server asks KLIPY with one random id for the whole server and fetches the GIFs itself, so KLIPY can't tell people apart. A friend proves they may use your server with the inbox key they already collect their mail with, so your server learns nothing new about them. Searching directly uses a KLIPY key built into the app, with a random id for your device. Either way, the GIF you send is downloaded first and sent as an encrypted file, so your friends' apps never contact KLIPY.
+</UnderTheHood>

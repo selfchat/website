@@ -1,0 +1,42 @@
+---
+title: How selfchat works
+description: The whole picture, for people who want the technical details.
+---
+
+This page is for the curious: how selfchat's pieces fit together. You don't need any of it to use selfchat.
+
+## The pieces
+
+| Piece | What it is |
+| --- | --- |
+| **The app** | selfchat on your computer: a Rust core (encryption, storage, networking) with a web-view interface, built with Tauri. |
+| **Your account** | An Ed25519 identity key derived from your 24 recovery words (BIP-39). |
+| **Devices** | Each has its own key, certified by your identity key. Friends trust devices your identity signed. |
+| **Relays** | Servers that help two devices find each other and forward encrypted traffic when they can't connect directly. They can't read anything. |
+| **Mailboxes** | selfchat-server (or the same code inside the app) holding sealed messages for offline devices, under anonymous inbox ids. |
+
+## Sending a message
+
+1. You type a message. The app encrypts it for the chat's MLS group (RFC 9420), so every device in the chat, and only those, can decrypt it.
+2. The app connects to each recipient device by its key using [iroh](https://iroh.computer): directly when it can (hole punching through home routers), through a relay when it can't. The connection is QUIC, encrypted again in transit.
+3. If a device is offline, the app seals the message to that person's identity and leaves it on their mailboxes, under their anonymous inbox id.
+4. The recipient's device collects it from the mailbox, decrypts it, and acknowledges it; once every device has it, the mailbox deletes it.
+
+## Finding each other
+
+There's no central directory. A friend link carries your identity key and a way to reach one of your devices. Devices then publish where they can be reached, signed with their key, so friends can find them even after they move networks.
+
+## Storage
+
+Each computer keeps your chats in an encrypted SQLite database (SQLCipher). Its key, your recovery words and the device key are in the system's secure key store. Files are stored encrypted, each with its own key.
+
+## Mailbox servers
+
+selfchat-server is a single binary or Docker image. It needs no domain name or open ports: it's reached by its key over iroh. Only the owner's devices can change its settings, with signed commands. It stores everything encrypted at rest, and keeps daily encrypted backups of its data. Source and setup: [selfchat/server](https://github.com/selfchat/server).
+
+## Security choices
+
+- **MLS** gives forward secrecy and post-compromise security, and lets every device be its own group member.
+- **Ciphersuite:** X25519, Ed25519 and ChaCha20-Poly1305.
+- **Updates** are signed; the app checks the signature before installing.
+- **No phone numbers or emails** means there's no directory to leak and nothing to link your account to your real identity unless you choose to.

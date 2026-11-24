@@ -1,0 +1,24 @@
+import type { Metadata } from 'next';
+import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
+import { Provider } from '@/components/provider';
+import './global.css';
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' });
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage' });
+
+export const metadata: Metadata = {
+  title: { default: 'selfchat', template: '%s | selfchat' },
+  description:
+    'Chat with your friends without a phone number, an email or a company in the middle. End-to-end encrypted, and your own devices hold your messages.',
+};
+
+export default function Layout({ children }: LayoutProps<'/'>) {
+  return (
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} font-sans`} suppressHydrationWarning>
+      <body className="flex flex-col min-h-screen">
+        <Provider>{children}</Provider>
+      </body>
+    </html>
+  );
+}

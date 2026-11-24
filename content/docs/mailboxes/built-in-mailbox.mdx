@@ -1,0 +1,20 @@
+---
+title: Built-in mailbox
+description: A mailbox inside selfchat on your computer, with nothing to set up.
+---
+
+The **built-in mailbox** is a mailbox that runs inside selfchat on your computer. While your computer is on, it holds messages for your other devices, and for friends you choose, until they're back online.
+
+## Turn it on
+
+Open **Settings › Mailbox** and turn on **Built-in mailbox**. In lists, it's called **This device**.
+
+Keep selfchat running in the background (the default) so it keeps working with the window closed.
+
+## When it isn't enough
+
+The built-in mailbox only works while that computer is on. If you want messages to wait safely while all your computers are off, add a [mailbox server](/docs/mailboxes/mailbox-server).
+
+<UnderTheHood>
+It's the same mailbox code as selfchat-server, running inside the app with its own data folder and its own key in your computer's secure key store. It's reached by its own key over iroh, like any mailbox. It never offers GIF search, because searching from your own computer wouldn't hide you from the GIF service.
+</UnderTheHood>

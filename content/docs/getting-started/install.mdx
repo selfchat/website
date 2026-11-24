@@ -1,0 +1,36 @@
+---
+title: Install selfchat
+description: Download selfchat for Windows, macOS or Linux, and keep it up to date.
+---
+
+Get the latest version from the [downloads page](https://github.com/selfchat/client-releases/releases/latest), then pick the file for your computer:
+
+<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tab value="Windows">
+
+Download the file ending in **`x64-setup.exe`**, open it, and follow the steps. (The **`.msi`** is the same app, for installing on many computers.) selfchat starts when it's done, and adds itself to the Start menu.
+
+</Tab>
+<Tab value="macOS">
+
+Download the **`universal.dmg`** (it works on Apple silicon and Intel Macs), open it, and drag selfchat into **Applications**. Then open it from Applications or Launchpad.
+
+</Tab>
+<Tab value="Linux">
+
+Download the **`.AppImage`** (works on most systems), the **`.deb`** (Debian, Ubuntu) or the **`.rpm`** (Fedora, openSUSE). For the AppImage, make it executable (right-click › Properties › Allow running, or `chmod +x`) and open it.
+
+</Tab>
+</Tabs>
+
+## Updates
+
+selfchat updates itself. It checks when it opens and every 30 minutes, downloads updates in the background, and installs them the next time it starts, or straight away if you click **Restart to update**. You can check by hand in **Settings › About and updates**.
+
+## Running in the background
+
+When you close the window, selfchat keeps running in the tray (the menu bar on a Mac), so you keep getting messages and your [built-in mailbox](/docs/mailboxes/built-in-mailbox) keeps working. To quit completely, use **Quit** in the tray icon's menu. You can change this in **Settings › Running in the background**.
+
+<UnderTheHood>
+Every update is signed, and selfchat checks the signature before installing it, so a tampered download is refused. The app is built with Tauri (a Rust core with a web-view interface), so it's small and uses little memory. Builds come from the public [selfchat/client-releases](https://github.com/selfchat/client-releases) repository, where you can see each version's files and checksums.
+</UnderTheHood>

@@ -1,0 +1,35 @@
+---
+title: How encryption works
+description: What end-to-end encryption means in selfchat, in plain words, then in detail.
+---
+
+**End-to-end encrypted** means your message is locked on your device and can only be unlocked on your friends' devices. Everything in between, like the internet, relays and mailboxes, only ever sees a locked box.
+
+## In plain words
+
+- **Only the people in a chat can read it.** Not the people who make selfchat, not a mailbox server, not your internet provider.
+- **Each of your devices has its own key.** If you remove a device, it can't read anything sent afterwards.
+- **You can check nobody is in the middle.** Compare your [safety code](/docs/friends#safety-codes) with a friend once.
+- **Your computer keeps things locked too.** selfchat's database and files on your computer are encrypted.
+
+## What other people can still see
+
+Encryption hides **what** you say. Some things can't be hidden completely:
+
+- A **relay** that passes traffic between two devices sees that two devices are talking, but not who they belong to or what they say.
+- A **mailbox** holding your messages sees that sealed messages arrive for one of its inboxes, and roughly how big they are. It can't open them, and it doesn't know who sent them.
+- **Your internet provider** sees that you use selfchat, like any app.
+
+<UnderTheHood>
+**Identity.** Your account is an Ed25519 identity key derived from your recovery words. Each device has its own key, with a certificate signed by your identity key; friends trust a device because your identity signed it.
+
+**Chats.** Every chat, direct or group, is an MLS group (Messaging Layer Security, RFC 9420) with the X25519 / Ed25519 / ChaCha20-Poly1305 ciphersuite. MLS gives forward secrecy (old messages stay safe if a key leaks later) and post-compromise security (a group heals after a device is removed or its keys rotate). Every device in the chat is a member, so adding or removing a device changes the group's keys.
+
+**Transport.** Devices connect with iroh over QUIC, which is encrypted again in transit. Devices are reached by their key, not by an address, through a relay when a direct path isn't possible. Relays forward encrypted packets they can't read.
+
+**Mailboxes.** A message for an offline device is sealed to that person's identity and left on a mailbox under an anonymous inbox id derived from the recipient's recovery words. The mailbox can't read it or tell who sent it.
+
+**Files.** Each file gets its own random key and is padded so its size gives little away. The message carries the key; the encrypted bytes travel separately.
+
+**On your computer.** The database is encrypted with SQLCipher, using a key from the system's secure key store.
+</UnderTheHood>
