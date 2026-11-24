@@ -1,0 +1,38 @@
+---
+title: Welcome to selfchat
+description: What selfchat is, what makes it different, and where to start.
+---
+
+selfchat is a messenger for talking with your friends. Like any messenger, you get chats, groups, files, reactions and GIFs. What's different is how it works:
+
+- **No phone number or email.** You pick a username, and that's all your friends see.
+- **End-to-end encrypted.** Only you and the people you talk to can read your messages. Not us, not anyone in between.
+- **No company in the middle.** Messages go straight from your device to your friend's. There's no selfchat account server that keeps your chats.
+- **Your devices hold your messages.** When a friend is offline, a **mailbox** you choose holds your message, sealed, until they're back.
+
+## Where to start
+
+<Cards>
+  <Card title="Getting started" href="/docs/getting-started">
+    Download selfchat, create your account and add your first friend.
+  </Card>
+  <Card title="Chats and groups" href="/docs/chats">
+    Messages, replies, reactions, pins, groups and more.
+  </Card>
+  <Card title="Keep your account safe" href="/docs/privacy-and-safety">
+    Recovery words, app lock, privacy settings and how encryption works.
+  </Card>
+  <Card title="Mailboxes" href="/docs/mailboxes">
+    How messages wait for friends who are offline, and running your own mailbox server.
+  </Card>
+</Cards>
+
+## How these guides work
+
+Each guide explains things in plain words first, so you don't need to know anything technical. Where it helps, a folded **Under the hood** box at the end explains what's really going on, for people who want the details.
+
+<UnderTheHood>
+selfchat is open about how it works. Devices talk to each other over [iroh](https://iroh.computer), which finds a direct path between them, or passes the traffic through a relay when it can't. Messages are encrypted with MLS (Messaging Layer Security, RFC 9420), a standard for end-to-end encrypted groups. Your account is a cryptographic identity key made from your 24 recovery words; every device you add gets its own key, certified by that identity. Mailboxes run selfchat-server and only ever hold sealed envelopes they can't open.
+
+[How selfchat works](/docs/how-it-works) has the full picture.
+</UnderTheHood>

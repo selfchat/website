@@ -1,0 +1,36 @@
+---
+title: Mailboxes
+description: How messages reach friends who are offline, without anyone being able to read them.
+---
+
+selfchat sends messages straight from your device to your friend's. But what if your friend's computer is off?
+
+That's what a **mailbox** is for. When a friend is offline, your message goes to their mailbox, sealed so the mailbox can't read it. When their computer comes back, it collects the message and opens it. Nothing gets missed.
+
+A mailbox also keeps a daily [backup](/docs/mailboxes/backups) of your chats, so a new computer can get everything back.
+
+## Three kinds of mailbox
+
+<Cards>
+  <Card title="Built-in mailbox" href="/docs/mailboxes/built-in-mailbox">
+    Inside selfchat on your computer. Works while that computer is on. Nothing to set up.
+  </Card>
+  <Card title="A mailbox server" href="/docs/mailboxes/mailbox-server">
+    A small server of your own, on a Raspberry Pi, a NAS or a rented server. Always on.
+  </Card>
+  <Card title="A friend's mailbox" href="/docs/mailboxes/hold-messages-for-friends">
+    A friend with a mailbox can offer to hold your messages too.
+  </Card>
+</Cards>
+
+## Which do I need?
+
+- **Just trying selfchat?** Turn on the built-in mailbox in **Settings › Mailbox**. It's enough when your computer is on most of the day.
+- **Want messages to arrive when your computers are off?** A mailbox server is the reliable choice. A Raspberry Pi at home is plenty.
+- **A friend already runs one?** Accept their offer to hold your messages. No setup at all.
+
+You can use several at once; selfchat leaves messages on all of them.
+
+<UnderTheHood>
+A mailbox runs selfchat-server (or the same code inside the app, for the built-in mailbox) and is reached over iroh by its key, so it needs no domain name, certificate or open port. Each person a mailbox holds mail for gets an **inbox**: an anonymous id derived from their recovery words and the mailbox's key, so the mailbox can't link inboxes to people. Senders seal each message to the recipient's identity before leaving it, and the mailbox refuses messages for inboxes its owner hasn't allowed. Mail is deleted once every device has collected it, or after it expires.
+</UnderTheHood>

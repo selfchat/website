@@ -1,0 +1,60 @@
+---
+title: Chats and groups
+description: Direct chats, groups, and everything you can do with a message.
+---
+
+A **chat** is any conversation: a **direct chat** with one friend, or a **group** with several. Both are end-to-end encrypted, and neither goes through a server that can read it.
+
+## Start a chat
+
+- **With one friend:** open **Friends** and choose them, or press **Ctrl K** (**⌘ K** on a Mac) and type their name.
+- **A group:** choose **New group**, give it a name and pick friends. You can add more people later from the group's details.
+
+## What you can do with a message
+
+Hover over a message to see its quick actions:
+
+| You want to… | Do this |
+| --- | --- |
+| React | Pick one of your recent emoji, or the smiley for any emoji |
+| Reply | **Reply**: your message shows what it answers |
+| Forward | **Forward**, then pick chats |
+| Pin | **More › Pin**: pinned messages are in the pin button at the top of the chat |
+| Edit | **More › Edit** (your own messages) |
+| Copy | **More › Copy text** |
+| Delete | **Delete for me** (only your devices), or **Delete for everyone** (your own messages; everyone sees it was deleted) |
+
+**Mention** someone in a group by typing **@** and their name: they get a notification even if they muted the group.
+
+## Ticks: was it delivered?
+
+| Tick | Means |
+| --- | --- |
+| Clock | **Waiting**: not sent yet, usually because your friend is offline and has no mailbox |
+| One tick | **Sent**: it reached your friend's mailbox |
+| Two ticks | **Delivered** to their device |
+| Two coloured ticks | **Read** |
+| Red | **Not sent**: choose **Resend** |
+
+## Links
+
+Paste a link and your message gets a preview: the page's title and picture, or a playable video for YouTube. A link straight to a picture shows the picture; a link to a video file (an .mp4 or the like) is downloaded and sent as a file, so it plays in the chat.
+
+Your computer makes the preview when you send, so your friends never contact the site.
+
+## Keep chats tidy
+
+From a chat's menu (or right-click it in the list):
+
+- **Mute** quietens it for a while or until you unmute it. You still see @-mentions.
+- **Close chat** takes it off the list until something new arrives.
+- **Clear chat history** deletes its messages from your devices. Your friends keep theirs.
+- **Mark as unread** to come back to it later.
+
+## Search
+
+Press **Ctrl K** (**⌘ K**) to jump to any chat or friend, or use the search button in a chat to find its messages and files.
+
+<UnderTheHood>
+Each chat is an MLS group, even a direct chat: every device in it has its own keys, and adding or removing a device updates the group's keys so removed devices can't read new messages. Messages are sent straight to each device over iroh; if a device is offline, a sealed copy goes to its mailbox instead. Reactions, edits, deletions and pins are small encrypted messages of their own. Link previews are fetched by the sender's device and attached to the message, with the picture shrunk to a small size.
+</UnderTheHood>

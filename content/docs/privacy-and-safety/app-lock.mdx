@@ -1,0 +1,27 @@
+---
+title: App lock
+description: Ask for a PIN, or Windows Hello, when selfchat opens on this computer.
+---
+
+**App lock** keeps people who use your computer out of your chats. With it on, selfchat asks for a PIN when it opens.
+
+## Turn it on
+
+Open **Settings › App lock** and choose a PIN of 4 to 12 digits. Type it twice, and you're set.
+
+## Options
+
+- **Lock again**: after 1, 5, 15 or 60 minutes away from selfchat, or **Never** (it still locks every time it opens). There's also **Lock now**.
+- **Lock when your network changes**: moving to another Wi-Fi, a VPN or another place locks selfchat until you unlock it. On by default.
+- **Windows Hello** (Windows): unlock with your face, fingerprint or Windows PIN instead of typing.
+- **Change PIN** or turn the lock off.
+
+Five wrong PINs in a row mean a 30-second wait before the next try.
+
+## Forgot your PIN?
+
+On the lock screen, choose **Forgot your PIN?**, then **Remove selfchat from this computer**. Sign in again with another device or your recovery words, and your chats come back. [Your devices](/docs/devices#remove-a-device)
+
+<UnderTheHood>
+The PIN is kept only on this computer, hashed with a random salt, and never synced or backed up. App lock locks the app; it isn't extra encryption, because selfchat's database on your computer is already encrypted with a key from the system's secure key store. To notice a network change, selfchat compares a fingerprint of your network addresses, never the addresses themselves.
+</UnderTheHood>

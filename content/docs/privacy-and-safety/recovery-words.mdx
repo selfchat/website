@@ -1,0 +1,32 @@
+---
+title: Recovery words
+description: The 24 words that are your account, and how to keep them safe.
+---
+
+Your **recovery words** are 24 words that bring your whole account back on any computer: your friends, your username and, from your mailbox backup, your chats.
+
+<Callout type="warn" title="These 24 words are your account">
+Anyone who has them can open your account. If you lose them and every device, your account is gone for good, and nobody can get it back for you.
+</Callout>
+
+## Keep them safe
+
+- **Write them on paper**, in order, and keep it somewhere very safe, like where you keep your passport.
+- **Never** screenshot them, email them, chat them or store them in a notes app that syncs.
+- You don't need them day to day. You need them only if you lose every device.
+
+## See them again
+
+Open **Settings › Recovery words** and choose **Show words**. Do it somewhere nobody can see your screen.
+
+## A second device is just as good
+
+If selfchat is on two computers, losing one doesn't matter: [add a device](/docs/devices#add-a-computer) and you're protected even without paper.
+
+## Get your account back
+
+On a new computer, choose **Sign in with your recovery words** and type them. Your friends come back straight away; your chats come back from your mailbox backup if you have one. [Backups](/docs/mailboxes/backups)
+
+<UnderTheHood>
+The words are a standard 24-word BIP-39 phrase holding 256 bits of randomness. Your identity key, your backup encryption key and your mailbox inbox keys are all derived from them, which is why they're enough to restore everything, and why nobody else should have them. Each computer keeps your words, its own device key and the key that encrypts its database in the system's secure key store (Windows Credential Manager, macOS Keychain, or the Secret Service on Linux), so you never type them day to day.
+</UnderTheHood>
