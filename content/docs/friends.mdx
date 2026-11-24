@@ -32,5 +32,15 @@ From their profile card (click their picture) or their chat's details, choose **
 A friend with a mailbox server can offer to **hold your messages** while you're offline, and you can do the same for them. [Hold messages for friends](/docs/mailboxes/hold-messages-for-friends)
 
 <UnderTheHood>
-A friend is a contact both sides approved. Approving lets your devices share presence (your status) and profile updates with them. The safety code is derived from both your identity keys, so it changes only if one of you gets a new identity, which is what a person in the middle would need. Declining or blocking happens only on your devices; nothing is sent back.
+
+**What "friend" means to your devices.** A friend is someone both of you approved. Approving changes what your devices share with them: your status, your profile updates, and that you've come online (so their waiting messages are sent at once). Strangers get none of that.
+
+**Why requests are quiet.** A friend request arrives as an encrypted first message, but your devices treat it with suspicion until you approve: no notification or sound, no read receipt, links shown as plain text, and files not downloaded. That stops strangers from using a request to track whether and when you read it.
+
+**Safety codes.** The code is 12 groups of 5 digits made by hashing your two identity keys together (BLAKE3), in a fixed order, so you both see the same code. It changes only if one of you gets a different identity key, which is exactly what a person in the middle would need. Once you've compared it, you don't need to again, even when either of you adds a device: new devices are certified by the same identity key.
+
+**Declining and blocking** happen only on your devices. Nothing is sent back, so the other person can't tell whether you declined, blocked, or just haven't looked.
+
+**Removing a friend** stops sharing your status and profile with them. Your chat stays, because it's yours as much as theirs.
+
 </UnderTheHood>

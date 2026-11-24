@@ -26,5 +26,19 @@ Every friend has a **safety code** in their chat's details. Compare it with them
 In **Settings › Privacy** you decide who can send you a friend request: **Everyone**, **People in your groups**, or **Nobody**. If your link got shared too widely, **Reset my link** makes old links stop working for new requests. Friends you already have stay. [Privacy settings](/docs/privacy-and-safety/privacy-settings)
 
 <UnderTheHood>
-Your friend link holds your identity key, a way to reach one of your devices, and an invite token. When someone uses it, their app sends a request that carries the token back, so your devices can tell it came from your link. **Slow down bots** (in Privacy) makes a stranger's first request include a small proof of work, which costs a real person nothing but makes sending thousands of requests expensive. Once you approve, your devices and theirs set up an end-to-end encrypted chat.
+
+**What's in a friend link.** A link looks like `selfchat://add/<identity key>`, optionally followed by hints. The identity key is all a friend strictly needs: it's who you are. Hints make the first connection faster: one of your device keys (`d=`) and the relay it uses (`r=`), so your friend's app doesn't have to look you up first. Hints aren't signed and don't need to be: before anything is sent, your device must show a certificate signed by your identity key, so a tampered hint just fails. The QR code is the same link.
+
+**Finding you.** Without hints, your friend's app looks up your identity record on the Mainline DHT, a public peer-to-peer directory with no owner. The record is signed by your identity key and lists your devices and mailboxes, so nobody else can change it. It never contains an IP address.
+
+**Friend codes.** The 8-character code (like `7KQ2-M9XD`) is a short stand-in for your link. Your device publishes your link to the DHT under the code for 10 minutes, signed by your identity key, so nobody can put someone else's link under your code. It works once: when someone adds you with it, your device stops publishing it. There are far too many possible codes to look them up in bulk.
+
+**The invite token.** Your link also carries a token (`t=`). A stranger's first request has to carry it back, which is how your devices know the request came from your link. **Reset my link** changes the token on all your devices; requests carrying an old one are turned away.
+
+**Slow down bots.** With it on, a stranger's first request must include a proof of work: a puzzle (20 bits of work, hashed with BLAKE3) that takes a normal computer about a second. One request costs a person nothing; thousands cost a bot real computing time. A proof is reused for a few minutes, so a typo doesn't cost you twice.
+
+**After you approve.** Your devices and theirs create an MLS group for your direct chat, using key packages each device published in advance, so this works even if they're offline right now. From then on, everything between you is end-to-end encrypted.
+
+**Safety codes.** Your safety code with someone is 12 groups of 5 digits, made by hashing both your identity keys together. You both see the same code. If someone had swapped in their own key, the codes wouldn't match.
+
 </UnderTheHood>

@@ -28,5 +28,19 @@ If selfchat is on two computers, losing one doesn't matter: [add a device](/docs
 On a new computer, choose **Sign in with your recovery words** and type them. Your friends come back straight away; your chats come back from your mailbox backup if you have one. [Backups](/docs/mailboxes/backups)
 
 <UnderTheHood>
-The words are a standard 24-word BIP-39 phrase holding 256 bits of randomness. Your identity key, your backup encryption key and your mailbox inbox keys are all derived from them, which is why they're enough to restore everything, and why nobody else should have them. Each computer keeps your words, its own device key and the key that encrypts its database in the system's secure key store (Windows Credential Manager, macOS Keychain, or the Secret Service on Linux), so you never type them day to day.
+
+**What the words are.** A standard 24-word BIP-39 phrase: 256 bits of randomness plus a checksum, written as words from a fixed list of 2,048 so they're easy to write down and hard to get wrong. The last word partly acts as a check, so a typo is usually caught.
+
+**What comes from them.** Every long-lived secret of your account is derived from the words, each for one purpose, so one can't be worked out from another:
+
+- your **identity key** (Ed25519), which is your account and signs your devices' certificates;
+- your **backup key**, which locks your backups (XChaCha20-Poly1305);
+- the root of your **mailbox inboxes**, from which each mailbox gets its own anonymous inbox.
+
+That's why the words alone can bring everything back on a new computer: your identity, and the keys to find and open your mail and backups.
+
+**Where they're kept.** Each of your computers keeps the words in the system's secure key store (Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux), next to that computer's device key and the key for its encrypted database. They're never sent to a server, and they're only sent to another device of yours when you add it, encrypted with the device code.
+
+**Device keys aren't derived from the words.** Each device makes its own at random. That way, a device that's removed can't come back by itself.
+
 </UnderTheHood>

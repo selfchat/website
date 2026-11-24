@@ -56,5 +56,21 @@ From a chat's menu (or right-click it in the list):
 Press **Ctrl K** (**⌘ K**) to jump to any chat or friend, or use the search button in a chat to find its messages and files.
 
 <UnderTheHood>
-Each chat is an MLS group, even a direct chat: every device in it has its own keys, and adding or removing a device updates the group's keys so removed devices can't read new messages. Messages are sent straight to each device over iroh; if a device is offline, a sealed copy goes to its mailbox instead. Reactions, edits, deletions and pins are small encrypted messages of their own. Link previews are fetched by the sender's device and attached to the message, with the picture shrunk to a small size.
+
+**Every chat is an encryption group.** Each chat, even a direct chat with one friend, is an MLS group (Messaging Layer Security, RFC 9420). Every device of every person in it is a member with its own keys: if Alice has two computers and Bob has one, the chat has three members. Adding or removing a device or a person changes the group's keys, so a removed device can't read anything new. MLS also rotates keys as you talk, so a key stolen today doesn't unlock yesterday's messages.
+
+**What happens when you press Enter:**
+
+1. Your device encrypts the message once for the chat's group.
+2. It puts it in an outbox for each recipient device, in order.
+3. For each device that's online, it sends it straight there over iroh (direct, or through a relay).
+4. For a device that's offline, it leaves a sealed copy on that person's mailbox. If they have no mailbox, it keeps the message and retries, backing off gradually. Your friends' apps are told when you come back online, so waiting messages go at once.
+5. Each device sends back a receipt, which is how your ticks change to **Delivered** and **Read**.
+
+**Everything else is a message too.** Reactions, replies, edits, deletions, pins and typing are small encrypted messages of their own, sent the same way. **Delete for everyone** sends a deletion that your friends' apps follow; it can't reach a copy someone already saved elsewhere.
+
+**Link previews.** Your device fetches the page when you send, reads its title, description and picture (Open Graph tags), shrinks the picture, and attaches the preview to the encrypted message. Your friends' apps never contact the site, so it can't see who read your link.
+
+**Search** runs on your device, over your own encrypted database. Nothing is indexed anywhere else.
+
 </UnderTheHood>

@@ -16,5 +16,15 @@ On a new computer, choose **Sign in with your recovery words**. selfchat finds y
 Moving to a new computer while you still have the old one? [Adding a device](/docs/devices#add-a-computer) is quicker and doesn't need a backup.
 
 <UnderTheHood>
-The backup is encrypted on your computer with a key derived from your recovery words, then uploaded to your mailbox in parts. The mailbox keeps the last few and can't read any of them. A mailbox server also keeps its own daily encrypted backup of its data, separate from yours.
+
+**What's in a backup.** Your friends, chats and their messages, your settings, and the list of your mailboxes. Everything needed to pick up where you left off on a new computer.
+
+**How it's locked.** Your computer encrypts the backup with your backup key, derived from your recovery words, using XChaCha20-Poly1305. Without the words, nobody can open it: not the mailbox, not the people who make selfchat. A backup file you save yourself is exactly the same thing, in a file.
+
+**Where it goes.** The encrypted backup is uploaded to your mailbox in parts, over the same encrypted connection as your mail. The mailbox keeps your latest backups and can't read any of them.
+
+**Restoring, step by step:** you type your recovery words on a new computer; it derives your identity and backup key; it finds your mailboxes in your identity record on the DHT; it fetches your latest backup, opens it, and becomes a new device on your account.
+
+**The server's own backup.** Separately, a mailbox server makes a daily encrypted backup of its own data, so a broken disk doesn't lose everyone's waiting mail. It can send that copy to other storage you choose, such as S3-compatible storage, SFTP or WebDAV.
+
 </UnderTheHood>

@@ -44,5 +44,18 @@ Lost every device? Choose **Sign in with your recovery words** instead. [Recover
 - **Forgot your app lock PIN?** The lock screen's **Forgot your PIN?** offers the same, so you can sign in again with another device or your recovery words.
 
 <UnderTheHood>
-Each device has its own key, certified by your account's identity key. Adding a device uses the device code to set up a short encrypted connection between the two computers, which sends the new one your account and chats. Removing a device takes it out of every chat's encryption group, so it can't read anything new. When a computer removes itself, it first tells your other devices, and one of them makes that change for every chat.
+
+**One account, several keys.** Your account is one identity key; each device has its own device key, with a certificate your identity key signed. Your friends trust any device with a valid certificate, which is why adding a computer doesn't make them re-check your safety code.
+
+**Adding a computer, step by step:**
+
+1. The new computer makes its device key and shows an 8-character device code. It publishes where it can be reached to the Mainline DHT, under a name derived from the code, so only someone with the code can find it. The code works for 10 minutes.
+2. You type the code on a computer you already use. It finds the new computer, connects over iroh, and proves it knows the code. After 5 wrong tries, the new computer stops listening.
+3. Your computer sends your account (recovery words, friends, chats and settings), encrypted with a key made from the code and both devices' keys, and signs a certificate for the new device.
+4. The new device sends back a key package for each chat, and your computer adds it to every chat's MLS group. It's added to your identity record, so friends send to it too.
+
+**Staying in sync.** Your devices tell each other about changes (a setting, a friend, a chat you closed) with small encrypted notes, so they all agree.
+
+**Removing a device** takes it out of every chat's MLS group, which changes the group's keys: the removed device can't read anything sent afterwards. It's also taken off your identity record, so friends stop sending to it. When a computer removes itself, it tells your other devices first, and one of them does the removal for every chat, since a device can't safely remove itself.
+
 </UnderTheHood>
