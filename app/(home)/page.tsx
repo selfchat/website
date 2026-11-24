@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BellOff,
   Cpu,
-  Download,
   FileText,
   Hash,
   Image as ImageIcon,
@@ -27,8 +26,10 @@ import { buttonClass } from '@selfchat/ui/button';
 import { LogoMark } from '@selfchat/ui/logo';
 import { ChatPreview } from '@/components/chat-preview';
 import { ComingBadge } from '@/components/coming';
+import { DownloadButton } from '@/components/download/download-button';
 import { HowItFits } from '@/components/how-it-fits';
 import { Card } from '@/components/ui/card';
+import { fetchLatestRelease } from '@/lib/releases';
 import { downloadUrl } from '@/lib/shared';
 
 type Icon = ComponentType<{ className?: string }>;
@@ -155,7 +156,8 @@ const roadmap = [
   { when: 'Later', title: 'Phones', body: 'iPhone and Android, on the same core.' },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const release = await fetchLatestRelease();
   return (
     <main className="flex flex-1 flex-col">
       {/* Hero */}
@@ -177,15 +179,12 @@ export default function HomePage() {
             no email and no company server holding your conversations: your devices talk straight to your friends’
             devices, end-to-end encrypted.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href={downloadUrl} className={buttonClass({ variant: 'primary', size: 'lg' })}>
-              <Download /> Download selfchat
-            </a>
+          <div className="mt-8 flex flex-wrap items-start justify-center gap-3">
+            <DownloadButton initial={release} />
             <Link href="/docs/how-it-works" className={buttonClass({ variant: 'secondary', size: 'lg' })}>
               See how it works <ArrowRight />
             </Link>
           </div>
-          <p className="mt-4 text-sm text-muted">Free, for Windows, macOS and Linux. Phones are coming.</p>
         </div>
         <div className="relative mx-auto mt-14 max-w-5xl">
           <ChatPreview />
@@ -371,10 +370,8 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-3xl flex-col items-center rounded-3xl bg-volt px-6 py-14 text-center text-on-volt">
           <h2 className="text-3xl font-semibold">Ready when you are</h2>
           <p className="mt-3 max-w-md opacity-80">Download selfchat, pick a username, and send your friend link.</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href={downloadUrl} className={buttonClass({ size: 'lg', className: 'border-0 bg-on-volt text-volt hover:bg-on-volt/85' })}>
-              <Download /> Download
-            </a>
+          <div className="mt-7 flex flex-wrap items-start justify-center gap-3">
+            <DownloadButton initial={release} tone="volt" />
             <Link
               href="/docs/getting-started"
               className={buttonClass({ variant: 'ghost', size: 'lg', className: 'border border-on-volt/30 text-on-volt hover:bg-on-volt/10 hover:text-on-volt' })}
@@ -394,7 +391,7 @@ export default function HomePage() {
             <Link href="/docs">Docs</Link>
             <Link href="/docs/how-it-works">How it works</Link>
             <Link href="/docs/privacy-and-safety/how-encryption-works">Security</Link>
-            <a href={downloadUrl}>Download</a>
+            <Link href={downloadUrl}>Download</Link>
           </nav>
         </div>
       </footer>

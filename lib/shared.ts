@@ -11,8 +11,22 @@ export const gitConfig = {
   branch: 'main',
 };
 
-/** The latest app downloads. */
-export const downloadUrl = 'https://github.com/selfchat/client-releases/releases/latest';
+/** Where app releases are published (public, built from selfchat/client). */
+export const releasesRepo = 'selfchat/client-releases';
+/** Every file of the latest app release, on GitHub. */
+export const allReleasesUrl = `https://github.com/${releasesRepo}/releases/latest`;
+/** The download page: picks the right file for your computer. */
+export const downloadUrl = '/download';
+
+/**
+ * Store pages for the phone apps. While they're null, phones see "coming";
+ * set them when the apps are in the stores, and the download button sends
+ * phones straight there.
+ */
+export const appStores: { ios: string | null; android: string | null } = {
+  ios: null,
+  android: null,
+};
 /** The latest server downloads. */
 export const serverDownloadUrl = 'https://github.com/selfchat/server-releases/releases/latest';
 
