@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { Wordmark } from '@/components/logo';
+import { Wordmark } from '@selfchat/ui/logo';
 import { downloadUrl, gitConfig } from './shared';
 
 export function baseOptions(): BaseLayoutProps {
