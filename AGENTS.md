@@ -77,6 +77,16 @@ The site looks like the app because it's built from the app's parts.
   `NODE_AUTH_TOKEN=$(gh auth token) pnpm install`). The host building the
   site needs the same, as a secret.
 
+## Downloads
+
+- The Download page (`/download`) and `<DownloadButton />` read the latest
+  release of selfchat/client-releases (`lib/releases.ts`): when the site is
+  built, then again in the browser. A new file type goes in `KINDS` there.
+- Link to `/download` for downloads, never to a release file or GitHub page
+  directly; the button picks the right file for each computer.
+- When the phone apps are in the stores, set their pages in `appStores`
+  (`lib/shared.ts`); phones then go straight to the store.
+
 ## Building
 
 - `pnpm dev` to preview at http://localhost:3000.
