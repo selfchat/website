@@ -11,7 +11,7 @@ import { ComingBadge } from './coming';
 export function HowItFits() {
   return (
     <figure className="not-prose my-8">
-      <div className="rounded-2xl border border-fd-border bg-fd-card p-4 sm:p-6">
+      <div className="rounded-2xl border border-line bg-card p-4 sm:p-6">
         <div className="grid items-stretch gap-3 sm:grid-cols-[1fr_1.15fr_1fr]">
           <Box icon={Laptop} title="Your devices" body="Your computers, each with its own key. Your chats live here, encrypted." />
           <div className="flex flex-col justify-center gap-2 py-1 text-xs">
@@ -36,7 +36,7 @@ export function HowItFits() {
           />
         </div>
       </div>
-      <figcaption className="mt-2 text-center text-sm text-fd-muted-foreground">
+      <figcaption className="mt-2 text-center text-sm text-muted">
         There’s no selfchat company server in this picture. Every piece is either yours, a friend’s, or can’t read what it carries.
       </figcaption>
     </figure>
@@ -57,13 +57,13 @@ function Box({
   badge?: boolean;
 }) {
   return (
-    <div className={`rounded-xl border border-fd-border p-4 ${tone === 'muted' ? 'bg-fd-background' : 'bg-fd-muted'}`}>
+    <div className={`rounded-xl border border-line p-4 ${tone === 'muted' ? 'bg-background' : 'bg-surface-2'}`}>
       <div className="flex items-center gap-2">
-        <Icon className="size-4 text-fd-primary" />
+        <Icon className="size-4 text-volt-text" />
         <p className="font-medium">{title}</p>
         {badge ? <ComingBadge /> : null}
       </div>
-      <p className="mt-1.5 text-sm text-fd-muted-foreground">{body}</p>
+      <p className="mt-1.5 text-sm text-muted">{body}</p>
     </div>
   );
 }
@@ -71,15 +71,15 @@ function Box({
 function Link({ label, detail, strong }: { label: string; detail: string; strong?: boolean }) {
   return (
     <div className="flex items-center gap-2">
-      <span aria-hidden className={`h-px flex-1 ${strong ? 'bg-fd-primary' : 'border-t border-dashed border-fd-muted-foreground/60'}`} />
+      <span aria-hidden className={`h-px flex-1 ${strong ? 'bg-volt-text' : 'border-t border-dashed border-faint/60'}`} />
       <span className="max-w-[14rem] text-center">
-        <span className={`inline-flex items-center gap-1 font-medium ${strong ? 'text-fd-primary' : 'text-fd-foreground'}`}>
+        <span className={`inline-flex items-center gap-1 font-medium ${strong ? 'text-volt-text' : 'text-fg'}`}>
           {strong ? null : <Radio className="size-3" />}
           {label}
         </span>
-        <span className="block text-fd-muted-foreground">{detail}</span>
+        <span className="block text-muted">{detail}</span>
       </span>
-      <span aria-hidden className={`h-px flex-1 ${strong ? 'bg-fd-primary' : 'border-t border-dashed border-fd-muted-foreground/60'}`} />
+      <span aria-hidden className={`h-px flex-1 ${strong ? 'bg-volt-text' : 'border-t border-dashed border-faint/60'}`} />
     </div>
   );
 }
