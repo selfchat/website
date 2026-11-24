@@ -1,0 +1,75 @@
+---
+title: Communities
+description: Bigger places to talk, with rooms, roles and voice rooms, on a community server anyone can run.
+---
+
+<Coming>
+Communities are planned after calls. This section describes how they'll work; details may change before they're released.
+</Coming>
+
+Direct chats and groups are for people you know. A **community** is for something bigger: a club, a gaming group, a class, a project, an open group of strangers with a shared interest. It has **rooms** to talk in, **voice rooms** to hang out in, and **roles** that decide who can do what.
+
+A community lives on a **community server**: the same selfchat-server program that runs mailboxes, set up to host communities. Anyone can run one, on their own computer, a home server or a rented server. So a community belongs to the people who run it, not to selfchat.
+
+## What's in a community
+
+- **Rooms** to talk in, each about one thing: "general", "help", "screenshots". There are text rooms, **announcement** rooms where only some people can post, and **voice rooms**.
+- **Voice rooms** you drop in and out of, without calling anyone. Whoever's there, you can hear.
+- **Members**, everyone who joined.
+- **Roles** like **owner** and **moderator**, plus any you make ("Artists", "Team"), each with its own colour and permissions.
+- **Invites**: a link that brings someone in with one click.
+
+Communities appear as tabs at the top of selfchat, next to **Direct messages**, and each one shows which server it's on.
+
+## Join a community
+
+Someone sends you an invite link. Open it, and selfchat shows the community and asks you to join. You join with your selfchat account; there's no new sign-up.
+
+People without selfchat will be able to join from a web browser too, with an account on that community server.
+
+## How private is a community?
+
+Communities work differently from your chats, and it's worth knowing how:
+
+| | Direct chats and groups | Community rooms |
+| --- | --- | --- |
+| **Who can read messages** | Only the people in the chat | The people in the room, **and the community server** |
+| **Search** | On your devices | On the server, across the whole community |
+| **Moderation** | People in the chat | Moderators, with the server's help |
+| **Where messages live** | On your devices | On the community server (and its backup servers) |
+| **Voice** | End-to-end encrypted calls | End-to-end encrypted voice rooms |
+
+Rooms aren't end-to-end encrypted, because the server needs to read them to offer search, to show history to people who join later, and to let moderators remove messages. Every message is still **signed** by whoever wrote it, so a server can't fake or change what someone said without it showing.
+
+<Callout title="For anything private, use a direct chat or group">
+Treat a community room like a club noticeboard: fine for the club, not for secrets. Your direct chats and groups stay end-to-end encrypted, wherever you meet people.
+</Callout>
+
+Private rooms, encrypted so even the server can't read them, are being considered, at the cost of server search and moderation in those rooms.
+
+## Learn more
+
+<Cards>
+  <Card title="Create a community" href="/docs/communities/create-a-community">
+    Run one on this computer, on a server of your own, or on a friend's server.
+  </Card>
+  <Card title="Keep a community online" href="/docs/communities/keep-a-community-online">
+    Backup servers, signed history, and what happens if a server goes away.
+  </Card>
+</Cards>
+
+<UnderTheHood>
+
+**A community is a key, not a server.** When a community is created, it gets its own key pair. The community's identity is that key, and the server is just where it's hosted right now. That's what lets a community move to another server, or be served by several, without becoming a different community.
+
+**The signed history.** Everything that happens in a community (a message posted, edited or deleted, a member joining, a moderator removing someone) is an **event**. Each event names the community key, its position in the log, the hash of the event before it, its author's identity key, and is signed by that author. Together they form a chain: a server can store and serve it, but it can't forge an event, change one, or quietly leave one out without breaking the chain. Your app checks signatures and the chain as it reads.
+
+**The server.** A community server is selfchat-server in community mode. It keeps communities, rooms, roles, members and invites in SQLite or PostgreSQL, with full-text search. The app talks to it over a REST API plus one WebSocket for live messages, typing, presence and voice state. Uploads go to the server's storage (a disk, or object storage), and it makes the thumbnails. One server can host several communities.
+
+**Accounts.** You join with your selfchat identity, so moderators and other members see the same you everywhere. A community server can also give out its own accounts (one per server, passwords hashed with Argon2id) for people in a web browser; those can be linked to a selfchat identity later.
+
+**Voice rooms** run on a media server that sits next to the community server. Each person sends their audio once, and the media server passes it to everyone else in the room, which scales to far more people than a group call. Voice is end-to-end encrypted with a key the media server never gets, so it forwards audio it can't listen to. The community server only hands out short-lived tokens that say who may join which voice room.
+
+**Why rooms aren't end-to-end encrypted.** End-to-end encryption means the server can't read anything, so it couldn't search, show history to new members, or help moderators, which are what make big communities work. The signed history keeps the server honest about *what* was said; it just isn't secret from the server. Optional encrypted private rooms, using the same MLS encryption as groups, would trade those features away for privacy.
+
+</UnderTheHood>

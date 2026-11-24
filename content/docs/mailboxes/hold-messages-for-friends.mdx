@@ -23,5 +23,13 @@ When a friend offers to hold your messages, you'll see it in selfchat: "Dave off
 If your friend's mailbox server has GIF search on and they turn on **Share GIF search with friends**, you can search GIFs through it too, privately. [GIFs](/docs/gifs)
 
 <UnderTheHood>
-Accepting an offer gives you an inbox on your friend's mailbox: an anonymous id only your devices can derive. Senders seal messages to your identity before leaving them there, and the mailbox only knows that sealed mail arrived for that inbox. Your friend's mailbox holds mail only for inboxes on its allow-list, with the space limit they chose.
+
+**What accepting does.** Your devices work out your inbox on your friend's mailbox, an anonymous id made from your recovery words and that mailbox's key, and send it to your friend's devices, which add it to the mailbox's allow-list with the space limit they chose. Your devices then add that mailbox to your identity record, after your own mailboxes, so senders try yours first.
+
+**What your friend's mailbox knows.** That sealed messages of fixed sizes arrive for an inbox id it was told to allow. Your friend knows that inbox is yours, because they approved it, but the mailbox can't read the messages or tell who sent them, and your inbox there can't be matched with your inboxes on other mailboxes.
+
+**What your friend can't do.** Read your mail: it's encrypted for your devices. Collect it: that needs your inbox key, which only your devices can derive. Change it: anything tampered with fails to decrypt.
+
+**Stopping.** Either of you can stop at any time. Your devices take the mailbox off your identity record; your friend's mailbox takes your inbox off its list and deletes what it held.
+
 </UnderTheHood>

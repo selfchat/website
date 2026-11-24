@@ -3,6 +3,8 @@ import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
+import { Coming, ComingBadge } from './coming';
+import { HowItFits } from './how-it-fits';
 import type { ReactNode } from 'react';
 
 /**
@@ -28,6 +30,9 @@ export function getMDXComponents(components?: MDXComponents) {
     Tab,
     Tabs,
     UnderTheHood,
+    Coming,
+    ComingBadge,
+    HowItFits,
     ...components,
   } satisfies MDXComponents;
 }

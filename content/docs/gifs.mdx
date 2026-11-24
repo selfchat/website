@@ -77,5 +77,23 @@ Within a few minutes the GIF button turns on by itself. **Settings › Mailbox �
 On your server's page in **Settings › Mailbox**, turn on **Share GIF search with friends**. Friends your server [holds messages for](/docs/mailboxes/hold-messages-for-friends) can then search GIFs through it too, so they get private GIFs without a server of their own. Each friend can make up to 120 GIF searches a minute, and they use your key.
 
 <UnderTheHood>
-Through a mailbox server, your app asks the server over the same encrypted connection it uses for mail; the server asks KLIPY with one random id for the whole server and fetches the GIFs itself, so KLIPY can't tell people apart. A friend proves they may use your server with the inbox key they already collect their mail with, so your server learns nothing new about them. Searching directly uses a KLIPY key built into the app, with a random id for your device. Either way, the GIF you send is downloaded first and sent as an encrypted file, so your friends' apps never contact KLIPY.
+
+**Why there's a choice at all.** A GIF service has to receive your search to answer it. Whoever sends the search shows the service an internet address. selfchat lets that be a server instead of you.
+
+**Through your own mailbox server:**
+
+1. Your app sends the search to your server over the encrypted iroh connection it already uses for mail.
+2. The server asks KLIPY, using its own key and one random id for the whole server.
+3. It fetches the results and the GIF previews itself, and passes them back to you.
+
+KLIPY sees only the server's address and the search words, the same for everyone using that server. It can't tell people apart.
+
+**Through a friend's server.** Your app asks your friend's mailbox server the same way, and proves it's allowed with the inbox key it already uses to collect your mail there. So your friend's server learns nothing new about you, and only friends it holds mail for can use it. Each friend is limited to 120 GIF searches a minute, so nobody can run up the owner's key. Your friend can turn sharing off at any time.
+
+**Searching directly.** Your app calls KLIPY itself, with a key built into selfchat and a random id for your device. KLIPY sees your internet address and what you search for, but nothing about your account, friends or chats.
+
+**Which way is used.** Your app checks, every few minutes, for your own mailbox server with GIF search on, then a friend's that shares it, then whether you've turned on searching directly, and uses the first it finds. The built-in mailbox never offers GIF search, because searching from your own computer wouldn't hide you.
+
+**Sending a GIF.** Whichever way you search, the GIF you pick is downloaded first and sent as an ordinary encrypted file. Your friends' apps never contact KLIPY, so it never learns who received it.
+
 </UnderTheHood>

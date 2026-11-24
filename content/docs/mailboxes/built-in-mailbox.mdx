@@ -16,5 +16,13 @@ Keep selfchat running in the background (the default) so it keeps working with t
 The built-in mailbox only works while that computer is on. If you want messages to wait safely while all your computers are off, add a [mailbox server](/docs/mailboxes/mailbox-server).
 
 <UnderTheHood>
-It's the same mailbox code as selfchat-server, running inside the app with its own data folder and its own key in your computer's secure key store. It's reached by its own key over iroh, like any mailbox. It never offers GIF search, because searching from your own computer wouldn't hide you from the GIF service.
+
+**The same code as a mailbox server.** The built-in mailbox is selfchat-server's mailbox engine running inside the app. It has its own data folder, its own storage key, and its own iroh key, kept in your computer's secure key store, separate from your account's keys.
+
+**A mailbox of its own.** Friends' apps see it as just another mailbox: it's listed in your identity record with your anonymous inbox there, and they reach it by its key over iroh. It holds mail for your other devices, and for friends you choose, exactly like a mailbox server would.
+
+**Why it helps even though it's on your computer.** Your other devices, and friends you hold mail for, can be offline when this computer is on. The built-in mailbox fills that gap while this computer is running.
+
+**No GIF search.** It never offers GIF search, because a search from your own computer would show the GIF service your own address, which is what a mailbox server's GIF search avoids.
+
 </UnderTheHood>

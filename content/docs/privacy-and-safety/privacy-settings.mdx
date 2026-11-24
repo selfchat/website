@@ -17,5 +17,15 @@ description: Choose who can reach you if they aren't your friend, and who sees y
 | **Reset my link** | Old friend links and QR codes stop working for new requests. Friends you already have stay. |
 
 <UnderTheHood>
-These settings are enforced by your own devices, since there's no server deciding who reaches you. When a request arrives, your device checks it against your settings before showing anything. Slow down bots asks for a proof of work: a small puzzle that takes a real computer a moment but makes mass requests costly. Reset my link changes the invite token in your friend link, so requests carrying the old token are turned away.
+
+**Your devices are the gatekeeper.** With no server deciding who can reach you, these settings are checked by your own devices whenever something arrives from someone who isn't your friend. Anything that doesn't pass is dropped before you see it. Your settings sync between your devices as encrypted notes, so they all apply the same rules.
+
+**Friend requests.** **People in your groups** means anyone who's in a group with you right now. Your devices know, because they're in those groups' encryption groups too.
+
+**Who sees your profile.** Your picture, About me and status are only ever *sent* to the people allowed to see them. People outside that list never receive them, so there's nothing to leak.
+
+**Slow down bots.** A stranger's first request must carry a proof of work: their computer searches for a number that, hashed with BLAKE3 together with your identity and a recent time, starts with 20 zero bits. That takes about a second, once. A bot sending thousands of requests has to do it thousands of times. It's off by default until most people's apps send proofs.
+
+**Reset my link.** Your friend link carries an invite token derived from a counter all your devices share. Resetting raises the counter, which changes the token; requests carrying an older token are turned away. Friends and people you already share a chat with never need a token.
+
 </UnderTheHood>

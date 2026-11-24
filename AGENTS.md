@@ -16,6 +16,12 @@ writing or changing any page.** The short version:
   the exact steps. Technical detail (protocols, keys, file paths beyond a
   copy-paste command) goes at the end in an `<UnderTheHood>` box, which is
   folded by default.
+- **Under the hood explains how it really works, in depth.** Not a
+  one-paragraph summary: walk through what happens step by step, what each
+  party (your device, a friend, a relay, a mailbox, a server) can and can't
+  see, where things are stored, and why it's built that way. Check every
+  claim in the code (selfchat/client `crates/selfchat-core`, selfchat/server
+  `crates/selfchat-proto`); don't guess numbers or algorithms.
 - **One task per page**, titled with what people want to do or know: "Run a
   mailbox server", "App lock", not "Configuration" or "Advanced".
 - **Use the app's exact words.** Button and setting names in **bold**, paths
@@ -25,8 +31,12 @@ writing or changing any page.** The short version:
   server*, never *personal node*; *friend request*, never *invite* (for
   friends); *device code*, *recovery words*, *safety code*. The full list is
   in selfchat/client `.claude/skills/naming/SKILL.md`.
-- **Never claim what isn't shipped.** Write about what the released app does.
-  If something is coming, say "coming" without a date, or leave it out.
+- **Planned features are covered, and clearly marked.** The site describes
+  what's released and what's planned on the roadmap (calls, communities,
+  phones). A page about something unreleased starts with `<Coming>`; cards,
+  tables and lists mark it with `<ComingBadge />`. Never a date, and never
+  write a planned feature as if it's in the app today. When it ships, remove
+  the marks and check every label against the app.
 - **Plain words, no hype.** Second person ("you"), short sentences, no
   exclamation marks, no other products' names (describe the behaviour).
   Placeholder people are Alice, Bob, Carol and Dave.

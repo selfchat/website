@@ -1,42 +1,101 @@
 ---
 title: How selfchat works
-description: The whole picture, for people who want the technical details.
+description: The whole picture, for people who want to know exactly how selfchat is built before they trust it.
 ---
 
-This page is for the curious: how selfchat's pieces fit together. You don't need any of it to use selfchat.
+This page is for the curious: how selfchat's pieces fit together, and why they're built this way. You don't need any of it to use selfchat.
+
+## The idea
+
+Most messengers run a central service: it knows who you are, holds your contact list, passes every message along, and often keeps a copy. selfchat leaves that service out. Your account is a key on your own devices, your devices talk to your friends' devices directly, and the few servers involved (relays, mailboxes, community servers) are either run by you or your friends, or only ever handle data they can't read.
+
+<HowItFits />
 
 ## The pieces
 
-| Piece | What it is |
-| --- | --- |
-| **The app** | selfchat on your computer: a Rust core (encryption, storage, networking) with a web-view interface, built with Tauri. |
-| **Your account** | An Ed25519 identity key derived from your 24 recovery words (BIP-39). |
-| **Devices** | Each has its own key, certified by your identity key. Friends trust devices your identity signed. |
-| **Relays** | Servers that help two devices find each other and forward encrypted traffic when they can't connect directly. They can't read anything. |
-| **Mailboxes** | selfchat-server (or the same code inside the app) holding sealed messages for offline devices, under anonymous inbox ids. |
+| Piece | What it is | Who runs it |
+| --- | --- | --- |
+| **The app** | A Rust core (encryption, storage, networking) with a web-view interface, built with Tauri. Phones will use the same core. | You |
+| **Your account** | An Ed25519 identity key derived from 24 recovery words (BIP-39). | You |
+| **Devices** | Each has its own key, with a certificate signed by your identity key. | You |
+| **The DHT** | Mainline, a public peer-to-peer directory with millions of nodes and no owner, where accounts publish signed records of their devices. | Nobody in particular |
+| **Relays** | Servers that help two devices connect, and forward encrypted traffic when they can't connect directly. | Public iroh relays by default |
+| **Mailboxes** | selfchat-server, or the same code inside the app, holding sealed messages for offline devices. | You, or a friend |
+| **Community servers** <ComingBadge /> | selfchat-server hosting communities: rooms, roles, voice rooms. | Whoever runs the community |
+
+## Your account and devices
+
+Creating an account makes 256 bits of randomness on your computer and writes them as 24 recovery words. From the words come your **identity key**, which is your account, plus separate keys for backups and for your mailbox inboxes.
+
+Each device makes its own **device key**, and your identity key signs a certificate for it. Friends trust any device with a valid certificate, so adding a computer doesn't change anything for them. Your device key is also your device's network address: other devices connect to it by key, not by IP address.
+
+Each account publishes an **identity record** to the Mainline DHT, signed by the identity key: the list of its devices, and its mailboxes in the order to try them, each with an anonymous inbox id. Nobody can change it but you, and it never lists IP addresses.
+
+## Connecting
+
+Devices connect with [iroh](https://iroh.computer), over QUIC:
+
+1. **Finding the device.** Its current address is looked up on the DHT (published as relay addresses only, so no IPs go into a public table), or found on your local network by mDNS.
+2. **Connecting directly.** iroh tries to connect the two devices straight to each other, including through home routers, by having both sides reach out at once (hole punching). Most of the time it works.
+3. **Falling back to a relay.** If it can't, traffic goes through a relay. The connection is end-to-end encrypted with TLS 1.3 between the two device keys, so the relay forwards packets it can't read, and doesn't know whose devices they are.
+
+Connections stay open with keep-alives once two devices have talked, so messages appear on the other screen in a fraction of a second.
 
 ## Sending a message
 
-1. You type a message. The app encrypts it for the chat's MLS group (RFC 9420), so every device in the chat, and only those, can decrypt it.
-2. The app connects to each recipient device by its key using [iroh](https://iroh.computer): directly when it can (hole punching through home routers), through a relay when it can't. The connection is QUIC, encrypted again in transit.
-3. If a device is offline, the app seals the message to that person's identity and leaves it on their mailboxes, under their anonymous inbox id.
-4. The recipient's device collects it from the mailbox, decrypts it, and acknowledges it; once every device has it, the mailbox deletes it.
+1. You type a message. The app encrypts it for the chat's **MLS group** (Messaging Layer Security, RFC 9420), so every device in the chat, and only those, can decrypt it.
+2. It sends the encrypted message to each recipient device directly over iroh, in order, from an outbox per device.
+3. If a device is offline, the app wraps the message in an envelope for that person's inbox on one of their mailboxes, padded to a fixed size, without naming the sender.
+4. The recipient's device collects it, decrypts it, and sends back a receipt. Once all their devices have it, the mailbox deletes it (or after 30 days if nobody collects it).
 
-## Finding each other
+**Starting a chat while someone's offline** works because every device publishes a stock of MLS key packages to its mailboxes in advance. Your app takes one to add their device to the new chat.
 
-There's no central directory. A friend link carries your identity key and a way to reach one of your devices. Devices then publish where they can be reached, signed with their key, so friends can find them even after they move networks.
+## Encryption
 
-## Storage
+- **MLS** gives every chat, direct or group, forward secrecy (a key stolen today doesn't unlock old messages) and post-compromise security (the group heals once keys rotate). Every device is its own member, so removing one shuts it out of everything new.
+- **Ciphersuite:** X25519 for key agreement, Ed25519 for signatures, ChaCha20-Poly1305 for encryption. The MLS signature key is the device key.
+- **Files** get their own random key each, are padded to hide their exact size, and are encrypted in 1 MB pieces with XChaCha20-Poly1305. The message carries the key.
+- **Safety codes** are a hash of both identity keys (12 groups of 5 digits). Matching codes mean no one is in the middle.
 
-Each computer keeps your chats in an encrypted SQLite database (SQLCipher). Its key, your recovery words and the device key are in the system's secure key store. Files are stored encrypted, each with its own key.
+[How encryption works](/docs/privacy-and-safety/how-encryption-works) explains what this protects, and what it can't hide.
 
-## Mailbox servers
+## Mailboxes
 
-selfchat-server is a single binary or Docker image. It needs no domain name or open ports: it's reached by its key over iroh. Only the owner's devices can change its settings, with signed commands. It stores everything encrypted at rest, and keeps daily encrypted backups of its data. Source and setup: [selfchat/server](https://github.com/selfchat/server).
+selfchat-server is a single Rust program or Docker image. In mailbox mode it holds envelopes for inboxes its owner allowed, files and backups. It needs no domain name or open port: it's reached by its iroh key.
+
+- **Anonymous inboxes.** A person's inbox on each mailbox is derived from their recovery words and the mailbox's key. Every one of their devices can derive it; nobody else can. Different mailboxes see different inbox ids, so they can't link mail to the same person.
+- **Fixed sizes.** Envelopes are padded to 1, 4, 16, 64 or 256 KB, so a mailbox can't tell a "yes" from a paragraph.
+- **Owner-only control.** Only the owner's devices can change its settings, with commands signed by a device key. There are no passwords.
+- **Encrypted at rest** with a storage key kept outside the data folder, plus a daily encrypted backup of its own.
+
+[Mailboxes](/docs/mailboxes) explains them in plain words.
+
+## Calls <ComingBadge />
+
+- **Ringing** happens inside your existing encrypted connection to your friend's devices. Every device of theirs rings; the first to answer takes the call.
+- **Media** travels on its own iroh connection between the two devices: direct when possible, through a relay otherwise, encrypted end to end either way.
+- **Voice** is Opus in 20 ms packets, sent as unreliable QUIC datagrams so nothing waits on a late packet. A jitter buffer reorders and smooths over losses. Echo cancellation, noise suppression and level control run on your device, in Rust.
+- **Group calls** of up to 5 people are a mesh: every device sends straight to every other.
+
+[Calls](/docs/calls) has the details.
+
+## Communities <ComingBadge />
+
+- **A community is a key, not a server.** It has its own key pair; the server just hosts it, so it can move or be hosted by several.
+- **A signed history.** Every message, edit and moderation action is an event signed by its author and chained to the one before by hash. Servers store and serve the chain, but can't forge, change or drop an event without it showing. Your app checks it.
+- **The server** is selfchat-server in community mode: SQLite or PostgreSQL with full-text search, a REST API and one WebSocket for live updates, and uploads with server-made thumbnails.
+- **Rooms aren't end-to-end encrypted**, so the server can offer search, history for new members and moderation. Voice rooms are end-to-end encrypted through a media server that forwards audio it can't hear.
+- **Staying online.** Members can run backup servers holding a full copy. A signed list of a community's servers lives on the DHT, so apps can reconnect to the next one if a server disappears.
+
+[Communities](/docs/communities) has the details.
+
+## Storage on your computer
+
+Each computer keeps chats, friends and settings in an SQLite database encrypted with SQLCipher. Its key, your recovery words and the device key live in the system's secure key store (Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux). Files are stored encrypted, each with its own key.
 
 ## Security choices
 
-- **MLS** gives forward secrecy and post-compromise security, and lets every device be its own group member.
-- **Ciphersuite:** X25519, Ed25519 and ChaCha20-Poly1305.
-- **Updates** are signed; the app checks the signature before installing.
-- **No phone numbers or emails** means there's no directory to leak and nothing to link your account to your real identity unless you choose to.
+- **Standards over inventions.** MLS for group encryption, QUIC and TLS 1.3 for transport, BIP-39 for recovery words, Ed25519 and X25519 for keys.
+- **Nothing to leak centrally.** No phone numbers, emails or contact lists, and no server that holds everyone's account.
+- **Least knowledge.** Relays see encrypted packets; mailboxes see padded envelopes for anonymous inboxes; GIF searches can go through a server so the GIF service never sees you; link previews are made by the sender so readers never contact the site.
+- **Signed updates.** The app checks every update's signature before installing it.
