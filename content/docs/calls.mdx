@@ -1,17 +1,15 @@
 ---
 title: Calls
-description: Voice and video calls with a friend, and group calls, straight between your devices.
+description: Voice calls with a friend or a whole group, straight between your devices. Video is coming.
 ---
 
-<Coming>
-Calls are being built now. Voice calls in direct chats come first, then video, then group calls. This page describes how they'll work; small details may change before they're released.
-</Coming>
+You can call a friend from your direct chat with them, or call everyone in a group at once. Like your messages, calls are end-to-end encrypted, and they go straight between your devices whenever they can, without a company's server in the middle.
 
-You'll be able to call a friend from your direct chat with them, with your voice or with video. Like your messages, calls are end-to-end encrypted, and they go straight between your device and your friend's whenever they can, without a company's server in the middle.
+Voice calls work today, in direct chats and in groups of up to 5 people. Video calls are coming <ComingBadge />.
 
 ## Call a friend
 
-Open your direct chat with them and choose the call button at the top. You can call friends only, and only from your direct chat with them.
+Open your direct chat with them and choose **Voice call** at the top. You can call friends only, and only from your direct chat with them.
 
 - **All their devices ring at once.** Your friend answers on whichever computer is closest; the others stop ringing.
 - **While it rings**, the bar at the top of the chat says **Ringing…**. If nobody answers within 45 seconds, it stops.
@@ -34,21 +32,48 @@ The bar at the top shows:
 
 You can keep using selfchat while you talk: the bar stays at the top as you move between chats.
 
+## Call a group
+
+In a group chat, choose **Voice call** at the top (point at it and it says "Call everyone"). selfchat rings everyone in the group once. A group call has up to 5 people.
+
+- **Anyone in the group can join late.** If you missed the ring, a green **Join** appears in the chat list and at the top of the chat, with who's already there. While a call is going, the **Voice call** button says "A call is going. Join it."
+- **Hanging up only takes you out.** The call carries on for everyone else, and it ends when the last person leaves.
+- **A call can be full.** With 5 people in it, a sixth person sees "This call is full."
+
+### The Join button
+
+**Join** says who's in the call:
+
+| You see | It means |
+| --- | --- |
+| "Bob and Carol are in a call" | Bob and Carol are in it. With more people, it says "Bob, Carol and 2 more are in a call". |
+| "You're in a call" | You're in it already, on another one of your computers. |
+| "A call is going" | A call is going, but nobody else is in it right now. |
+
+Point at **Join** for a hint: "In the call: Bob and Carol", "You're already in a call" (you can be in one call at a time) or "This call is full".
+
+### During a group call
+
+- **The bar at the top** says "Alice is calling" while someone rings you, "Ringing…" while you wait for the others, then a line like "3:07 · 3 in the call · Direct". It has the same controls as a direct call.
+- **The pill in the title bar** says **Live · Weekend plans** (the group's name) while you're in a call. Choose it to go back to that group's chat.
+- **The bigger call view** has a tile for each person. A green ring shows who's talking, and badges show who has turned their microphone off and who has turned their sound off.
+- **Call details** has a **Connections** section with one entry for each person: whether you're connected **Direct** or **Through a relay** to them, and how the connection is doing.
+
+If something goes wrong, the bar tells you: "This call is full.", "This call has ended." (you tried to join after the last person left) or "Couldn't reach anyone in the call."
+
+There's no video in group calls yet. For bigger gatherings, voice rooms in [communities](/docs/communities) <ComingBadge /> are for more people than a group call.
+
 ## After a call
 
-Every call leaves a line in the chat, so you both know what happened: "Call, 3:07", **Missed call** or **Declined call**. Missed and declined calls have a **Call back** button. If your computer was off when someone called, you see the missed call when it's back.
+Every call leaves a line in the chat, so everyone knows what happened. In a direct chat: "Call, 3:07", **Missed call** or **Declined call**. Missed and declined calls have a **Call back** button. In a group: "Group call, 12:03", "Group call, no answer", "Missed group call" or "Group call declined". If your computer was off when someone called, you see the missed call when it's back.
 
-## Video calls
+## Video calls <ComingBadge />
 
-Video works the same way: start a call with your camera on, or turn it on during a voice call. Your video goes straight to your friend's device, encrypted like your voice.
-
-## Group calls
-
-In a group, you'll be able to call up to 5 people at once. Everyone's devices connect to each other directly, so there's still no server in the middle that could listen in.
+Video is planned to work the same way: start a call with your camera on, or turn it on during a voice call. Your video would go straight to your friend's device, encrypted like your voice. The video button is already in direct chats, but it's switched off until video arrives in a later update.
 
 ## Who can call you
 
-Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/blocking-and-ignoring). People who aren't your friends can't ring you, even if you set **Direct messages** to **On**.
+Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/blocking-and-ignoring). People who aren't your friends can't ring you, even if you set **Direct messages** to **On**. A group call rings only the people in that group.
 
 <UnderTheHood>
 
@@ -60,11 +85,23 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 
 **Sound quality.** Echo cancellation (so your friend doesn't hear themselves through your speakers), noise suppression and automatic level control run on your device, in Rust, before anything is sent. Nothing about your audio is processed anywhere else.
 
-**Video** (coming) is planned to travel the same way: encoded on your device, sent over the same encrypted connection, direct when possible.
+**Video** <ComingBadge /> is planned to travel the same way: encoded on your device, sent over the same encrypted connection, direct when possible.
 
-**Group calls** (coming) use a mesh: every device sends its audio and video straight to every other device in the call. That works well for a handful of people, which is why group calls are planned for up to 5. Bigger gatherings will use voice rooms in [communities](/docs/communities).
+**Group calls: a mesh.** A call is a set of connections, one to every other device in it. A direct call is the case with one connection. Every device sends its voice straight to every other device, so no server mixes or forwards anything. That works well for a handful of people, which is why a group call takes up to 5: with 5 people, each device keeps 4 connections open. Bigger gatherings will use voice rooms in [communities](/docs/communities), where a media server forwards each person's audio once to everyone.
 
-**Call records.** When a call ends, the caller's device writes the record ("Missed call", "Call, 3:07") into the chat as an encrypted message to everyone in it, so devices that were off get it later like any other message.
+**Group calls, step by step.**
+
+1. You choose **Voice call** in a group. Your device rings every device of everyone else in the group, once, inside the existing encrypted connections.
+2. Each device that answers connects to you, and to everyone already in the call, with the same path finding as a direct call: hole punching first, a relay only when that fails. Each connection is QUIC with TLS 1.3 between the two devices.
+3. Your voice is encoded once with Opus and sent to each person, so each person gets a copy but your device encodes only once. On your side, each person's voice gets its own jitter buffer and decoder, and the results are mixed into your speaker. The echo canceller listens to that mix, so it cancels everyone's voice, not just one.
+4. Whether your microphone or your sound is off, and "I'm hanging up", travel in the connection's status packet, in direct calls too. That's how the other tiles show their badges.
+5. A late joiner connects to every device already in the call. Hanging up closes your connections and nobody else's, and the call is over when the last device leaves.
+
+**Who's in a call.** Whenever someone joins or leaves, their device sends the whole group an encrypted message saying who's in the call, like any other group message, and repeats it every 20 minutes. The **Join** button and the chat list read from it. A call nobody has mentioned for an hour counts as over, so a call that ended while your computer was off doesn't stay on your screen. This isn't kept across a restart yet; it comes back with the next update.
+
+**What each side sees.** People in the call see each other's internet addresses when they connect directly, as in any direct call; going through a relay hides them from each other, at the cost of some delay. A relay sees encrypted packets between two devices and nothing else. Group members who aren't in the call see only the encrypted "who's in the call" message. No server ever has your voice.
+
+**Call records.** When a call ends, the device that started it writes the record ("Missed call", "Call, 3:07", "Group call, 12:03") into the chat as an encrypted message to everyone in it, so devices that were off get it later like any other message.
 
 **What others can see.** A relay, if one is used, sees that two devices are exchanging encrypted packets at a steady rate, the way it would for any call. It doesn't know whose devices they are, and it can't hear anything.
 

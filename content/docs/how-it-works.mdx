@@ -70,12 +70,13 @@ selfchat-server is a single Rust program or Docker image. In mailbox mode it hol
 
 [Mailboxes](/docs/mailboxes) explains them in plain words.
 
-## Calls <ComingBadge />
+## Calls
 
 - **Ringing** happens inside your existing encrypted connection to your friend's devices. Every device of theirs rings; the first to answer takes the call.
 - **Media** travels on its own iroh connection between the two devices: direct when possible, through a relay otherwise, encrypted end to end either way.
 - **Voice** is Opus in 20 ms packets, sent as unreliable QUIC datagrams so nothing waits on a late packet. A jitter buffer reorders and smooths over losses. Echo cancellation, noise suppression and level control run on your device, in Rust.
-- **Group calls** of up to 5 people are a mesh: every device sends straight to every other.
+- **Group calls** of up to 5 people are a mesh: every device sends its voice straight to every other, once to each person, and each person's voice is mixed into your speaker. Who is in the call goes to the group as an encrypted message.
+- **Video** is coming <ComingBadge />.
 
 [Calls](/docs/calls) has the details.
 
