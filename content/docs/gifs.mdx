@@ -15,9 +15,15 @@ The first time, the GIF button is greyed out. Click it and choose:
 | **What KLIPY sees** | Your internet address and what you search for | Only the mailbox server |
 | **What KLIPY never sees** | Your name, friends or chats | You, at all |
 
-selfchat always uses the most private way it has: your own mailbox server first, then a friend's that shares GIF search, then searching directly if you've turned that on. The bottom of the GIF picker always says which way it's searching.
+In **Settings › Files**, **Search GIFs** chooses how GIFs are found:
 
-Change your choice any time in **Settings › Files**. Turn **GIF button** off there if you don't want GIFs at all.
+- **Through a mailbox server**: yours, or a friend's that shares GIF search. KLIPY never sees your internet address. If no mailbox server can search, GIFs wait until one can. This is the starting choice.
+- **Mailbox server first, then directly**: uses a mailbox server when one can, and searches directly when none can.
+- **Directly from this device**: searches straight from your device, even if a mailbox server could, and needs no server.
+
+Searching directly, KLIPY sees your internet address and what you search for, never your name, friends or chats. The bottom of the GIF picker always says which way it's searching, and offers the same three choices when GIFs aren't set up yet. If you had **Search GIFs directly** on before, you now have **Mailbox server first, then directly**; otherwise **Through a mailbox server**.
+
+Turn **GIF button** off in **Settings › Files** if you don't want GIFs at all.
 
 You can always send GIFs you already have, too: paste, drag in or attach a `.gif` file.
 
@@ -92,7 +98,7 @@ KLIPY sees only the server's address and the search words, the same for everyone
 
 **Searching directly.** Your app calls KLIPY itself, with a key built into selfchat and a random id for your device. KLIPY sees your internet address and what you search for, but nothing about your account, friends or chats.
 
-**Which way is used.** Your app checks, every few minutes, for your own mailbox server with GIF search on, then a friend's that shares it, then whether you've turned on searching directly, and uses the first it finds. The built-in mailbox never offers GIF search, because searching from your own computer wouldn't hide you.
+**Which way is used.** Exactly the one you chose. With **Through a mailbox server** or **Mailbox server first, then directly**, your app checks every few minutes for your own mailbox server with GIF search on, then a friend's that shares it; only the second choice then falls back to searching directly. A GIF is always downloaded the same way it was found. The built-in mailbox never offers GIF search, because searching from your own computer wouldn't hide you.
 
 **Sending a GIF.** Whichever way you search, the GIF you pick is downloaded first and sent as an ordinary encrypted file. Your friends' apps never contact KLIPY, so it never learns who received it.
 

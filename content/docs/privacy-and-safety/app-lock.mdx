@@ -13,9 +13,9 @@ Open **Settings › App lock** and choose a PIN of 4 to 12 digits. Type it twice
 
 - **Lock again**: after 1, 5, 15 or 60 minutes away from selfchat, or **Never** (it still locks every time it opens). There's also **Lock now**.
 - **Lock when your network changes**: moving to another Wi-Fi, a VPN or another place locks selfchat until you unlock it. On by default.
-- **Change PIN** or turn the lock off.
+- **Change PIN** or turn the lock off. Both ask for your current PIN first.
 
-Five wrong PINs in a row mean a 30-second wait before the next try.
+Five wrong PINs in a row mean a 30-second wait before the next try, even if you restart selfchat.
 
 ## Unlock without typing
 
@@ -39,7 +39,7 @@ On the lock screen, choose **Forgot your PIN?**, then **Remove selfchat from thi
 
 **What it doesn't change.** It isn't an extra layer of encryption. selfchat's database is already encrypted on disk, with a key kept in the system's secure key store, which is protected by your computer's own sign-in. Someone who takes the disk out of your computer can't read your chats with or without app lock.
 
-**Your PIN** is never stored as typed: selfchat keeps a hash of it with a random salt, on this computer only. It isn't synced to your other devices or included in backups, so each computer can have its own. Wrong tries are counted on this computer, and after five there's a 30-second wait.
+**Your PIN** is never stored as typed: selfchat keeps a slow hash of it (Argon2id) with a random salt, on this computer only, so guessing it from a copy of the database takes a while for every try. It isn't synced to your other devices or included in backups, so each computer can have its own. Wrong tries are counted on this computer, and after five there's a 30-second wait.
 
 **While locked**, selfchat keeps running: messages still arrive and your built-in mailbox keeps working.
 
