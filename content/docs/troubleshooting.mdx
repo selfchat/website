@@ -5,7 +5,20 @@ description: What to do when messages don't arrive, GIFs don't work, or selfchat
 
 ## Start with Connection check
 
-**Settings › Connection check** shows what's working right now: your account, the network, relays, your mailboxes. Anything wrong comes with a suggestion.
+**Settings › Connection check** shows what's working right now, and why when something isn't. A line at the top sums it up, with **Check again**.
+
+| Part | What it tells you |
+| --- | --- |
+| **This device** | Your account; the **Internet**, including when a sign-in page (hotel or café Wi-Fi) is in the way; and the **Relay** in use and how far away it is |
+| **Reaching friends** | Whether friends can find you, and whether **Direct connections** work on this network |
+| **Mailboxes** | Each of your mailboxes, and whether it's answering, with **Open** on one that isn't |
+
+**Direct connections** explains why calls and messages might go through a relay instead of straight to your friend:
+
+- **UDP blocked:** a strict firewall, a work network or a VPN stops the traffic direct connections need, so everything goes through a relay. Try another network, or turn the VPN off.
+- **Strict or carrier-grade NAT:** your router (often on mobile data) gives each connection a different outside address. Friends behind a similar router reach you through a relay, so calls with them have more delay.
+
+When the relay is far away (over 150 ms), calls that can't go direct are slow. [Run your own relay](/docs/mailboxes/your-own-relay) on a mailbox server near you, and the check names it as yours.
 
 ## My message says Waiting
 
