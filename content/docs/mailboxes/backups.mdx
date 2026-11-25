@@ -1,29 +1,291 @@
 ---
 title: Backups
-description: A daily copy of your chats on your mailbox, so a new computer gets everything back.
+description: Locked copies of your chats on your mailbox or storage you choose, so a new computer gets everything back.
 ---
 
-A **backup** is a copy of your chats and friends, locked with your recovery words. It lives on your mailbox, so if you lose every computer, a new one gets everything back with just your recovery words.
+A **backup** is a copy of your chats and friends, locked with your recovery words before it leaves your computer. If you lose every computer, a new one gets everything back with your recovery words and one of these backups.
 
-## Turn it on
+## Backup storage
 
-You need a [mailbox](/docs/mailboxes) first. Then in **Settings › Backups**, turn on **Back up to your mailbox every day**. Choose **Back up now** to make one straight away.
+The places your backups go are your **backup storage**. **Settings › Backups** lists them:
+
+| Storage | What you need |
+| --- | --- |
+| Your [mailboxes](/docs/mailboxes) | Nothing more: each mailbox is listed once you have it |
+| [S3-compatible storage](#s3-compatible-storage) | A bucket from a storage provider or your own server, and its keys |
+| [Google Drive](#google-drive) | Your Google account, with your own Google app |
+| [OneDrive](#onedrive) | Your Microsoft account, with your own Microsoft app |
+
+You can use several at once. To add one, choose **Add storage**. You can add one Google Drive, one OneDrive, and S3-compatible storage in more than one bucket or folder.
+
+Each one shows when it last backed up, how many backups it holds and how much space they take. **Back up now** makes one straight away.
+
+## When to back up
+
+Each storage has its own **When to back up**:
+
+| Choice | When a backup is made |
+| --- | --- |
+| **Every hour** | An hour after the last one |
+| **Every 6 hours** | Six hours after the last one |
+| **Every day** | At the time you pick |
+| **Every week** | On the day and at the time you pick |
+| **Keep in sync** | Soon after something changes. Choose **At most every 15 minutes**, **At most every hour** or **At most every 6 hours** |
+| **Only when I ask** | Only when you choose **Back up now** |
+
+To begin with, every storage is backed up **Every day** at 03:00, your computer's time. (If you had turned daily mailbox backups off in an earlier version, your mailboxes start on **Only when I ask**.)
+
+selfchat backs up while it's running, also in the background. If a backup was due while your computer was off or asleep, it's made once, soon after it's back.
+
+## Backups to keep
+
+For storage you added, **Backups to keep** is 1, 3, 7, 14, 30 or 90, and 7 to begin with. Older backups are deleted from the storage.
+
+With **Keep in sync** the choice counts days: every backup from the last day stays, then one a day for as many days as you chose.
+
+A mailbox decides for itself how many it keeps, usually the last 3.
+
+## Your other computers
+
+Your list of backup storage, with when to back up and how many to keep, follows you to your other computers. **Keys and sign-ins never do.** They stay on the computer you typed them on.
+
+So on another computer, storage you added says **Added on another device**:
+
+- for S3-compatible storage, choose **Enter keys**;
+- for Google Drive or OneDrive, choose **Sign in**, and use the same client ID.
+
+Until you do, your other computers do the backing up there. Only one of your computers backs up to a storage at a time. If you choose **Back up now** while another one is busy there, selfchat tells you to try again in a few minutes.
+
+If one storage fails, it says why, and the others carry on. On a schedule, selfchat tries again by itself.
+
+## Change or remove storage
+
+For storage you added:
+
+- **Change keys** (S3-compatible storage): type new keys for this computer.
+- **Disconnect** (Google Drive and OneDrive): signs out this computer only. Your other computers stay signed in, and the backups stay where they are.
+- **Remove**: takes the storage off all your computers. The backups already in it stay there until you delete them.
+
+## S3-compatible storage
+
+Many storage providers, and servers you can run yourself, work the same way as Amazon S3. You get a **bucket** (a named box for files) and a pair of keys that open it.
+
+<Steps>
+<Step>
+### Make a bucket and a key
+At your provider, make a private bucket, and a key that can only use that bucket. [Backblaze B2, step by step](#backblaze-b2-step-by-step), or [the other providers](#give-the-key-only-what-it-needs).
+</Step>
+<Step>
+### Add it in selfchat
+Open **Settings › Backups**, choose **Add storage**, then **S3-compatible storage**.
+</Step>
+<Step>
+### Fill in the details
+Pick the **Provider** and fill in what it asks for (see the table below), the **Bucket**, a **Folder (optional)** inside it, and the two keys.
+</Step>
+<Step>
+### Test and add
+Choose **Test connection**. When it says **Connected. The key can list, write, read and delete.**, choose **Add storage**.
+</Step>
+</Steps>
+
+| **Provider** | Where it is | The two keys |
+| --- | --- | --- |
+| **Backblaze B2** | **Region**, like `us-west-004` | **keyID** and **applicationKey** |
+| **Amazon S3** | **Region**, like `us-east-1` | **Access key ID** and **Secret access key** |
+| **Cloudflare R2** | **Account ID** | **Access key ID** and **Secret access key** |
+| **Wasabi** | **Region**, like `us-east-1` | **Access key ID** and **Secret access key** |
+| **Other S3-compatible** | **Endpoint**, like `https://s3.example.com`, and **Region (optional)** | **Access key ID** and **Secret access key** |
+
+### Backblaze B2, step by step
+
+The names below are the ones on Backblaze's website, which may change them.
+
+<Steps>
+<Step>
+### Create a private bucket
+Under **Buckets**, create a bucket. Keep its files **Private**.
+</Step>
+<Step>
+### Keep only the last version
+In the bucket's **Lifecycle Settings**, choose to keep only the last version of the file. Otherwise backups that selfchat deletes stay as old versions and still take space.
+</Step>
+<Step>
+### Create an application key for that bucket
+Under **Application Keys**, add a new application key. Allow it access to your new bucket only, with **Read and Write** access. Copy the **keyID** and the **applicationKey**: the applicationKey is shown only once.
+</Step>
+<Step>
+### Find the region
+The bucket shows its S3 endpoint, like `s3.us-west-004.backblazeb2.com`. The region is the part in the middle: `us-west-004`.
+</Step>
+<Step>
+### Add it in selfchat
+Add **S3-compatible storage** with the **Provider** **Backblaze B2**, the region, the bucket's name and the two keys. Choose **Test connection**, then **Add storage**.
+</Step>
+</Steps>
+
+### Give the key only what it needs
+
+With any provider, keep the bucket private and use a key that works for that one bucket. selfchat needs to **list, read, write and delete** files in it, and nothing else. Don't use your account's main key.
+
+- **Amazon S3:** create a user for selfchat whose policy allows `s3:ListBucket` on the bucket, and `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject` and `s3:AbortMultipartUpload` on the files in it.
+- **Cloudflare R2:** create an API token with **Object Read & Write** access, applied to that bucket only.
+- **Wasabi:** create a sub-user with its own access key, and a policy limited to that bucket.
+- **Your own server:** create an access key that can only use that bucket.
+
+If the bucket keeps old versions of files, add a rule that deletes them, so deleted backups stop taking space.
+
+## Google Drive
+
+selfchat keeps its backups in a hidden folder of your Google Drive. It can't see anything else there.
+
+You sign in with **your own Google app**: a registration you make once, free of charge, in the Google Cloud console. selfchat doesn't come with one, so nobody else's app stands between you and your Drive. The names below are the ones on Google's website, which may change them.
+
+<Steps>
+<Step>
+### Create a project
+In the [Google Cloud console](https://console.cloud.google.com), create a project. Then open **APIs & Services › Library**, find the **Google Drive API** and enable it.
+</Step>
+<Step>
+### Set up the consent screen
+Open **APIs & Services › OAuth consent screen** (also called **Google Auth Platform**). Choose **External**, name the app `selfchat`, and fill in the email addresses it asks for. Add the scope `https://www.googleapis.com/auth/drive.appdata`, which allows only the app's own hidden folder. Add your own Google account as a test user.
+</Step>
+<Step>
+### Create the client ID
+Open **Credentials**, create an **OAuth client ID**, and choose the type **Desktop app**. Copy the **client ID** and the **client secret**.
+</Step>
+<Step>
+### Publish your app
+On the consent screen (under **Audience** in newer consoles), choose **Publish app**. While your project is still in **Testing**, Google signs you out after 7 days.
+</Step>
+<Step>
+### Sign in from selfchat
+Open **Settings › Backups**, choose **Add storage**, then **Google Drive**. Paste the **Client ID** and **Client secret**, and choose **Sign in**. Your browser opens: pick your account and allow selfchat.
+
+If Google says it hasn't verified this app, choose **Advanced › Go to selfchat**. It's your own app.
+</Step>
+</Steps>
+
+<Callout type="warn" title="Keep your client ID and secret">
+You need the same client ID on your other computers, and to restore: backups can only be seen by the app that made them. Don't delete the Google project while you rely on its backups.
+</Callout>
+
+If the browser doesn't open, selfchat offers **Open the page again** and **Copy link** while it waits.
+
+## OneDrive
+
+selfchat keeps its backups in a folder of its own in your OneDrive, under **Apps**. It can't see anything else there.
+
+You sign in with **your own Microsoft app**: a registration you make once in the Microsoft Entra admin center. selfchat doesn't come with one. The names below are the ones on Microsoft's website, which may change them.
+
+<Steps>
+<Step>
+### Register an app
+In the [Microsoft Entra admin center](https://entra.microsoft.com), open **App registrations** and choose **New registration**. Name it `selfchat`. Under **Supported account types**, choose **Accounts in any organizational directory and personal Microsoft accounts**. Register it.
+</Step>
+<Step>
+### Allow signing in from your computer
+Open the app's **Authentication** page. Add a platform: **Mobile and desktop applications**, with the redirect `http://localhost`. Turn on **Allow public client flows**, and save.
+</Step>
+<Step>
+### Add the permissions
+Under **API permissions**, add **Microsoft Graph** **delegated** permissions: `Files.ReadWrite.AppFolder` and `offline_access`.
+</Step>
+<Step>
+### Sign in from selfchat
+Copy the **Application (client) ID** from the app's overview. In selfchat, open **Settings › Backups**, choose **Add storage**, then **OneDrive**. Paste the ID and choose **Sign in**. Your browser opens: pick your account and allow selfchat.
+</Step>
+</Steps>
+
+<Callout type="warn" title="Keep your Application (client) ID">
+You need the same one on your other computers, and to restore: backups can only be seen by the app that made them. Don't delete the app registration while you rely on its backups.
+</Callout>
 
 ## Restore
 
-On a new computer, choose **Sign in with your recovery words**. selfchat finds your backup on your mailbox and brings back your chats and friends.
-
 Moving to a new computer while you still have the old one? [Adding a device](/docs/devices#add-a-computer) is quicker and doesn't need a backup.
+
+Otherwise, on the new computer, choose **Sign in with your recovery words**, type your 24 words, and pick where your chats come back from under **Restore from**:
+
+- **My mailbox**: selfchat finds the backup on your mailbox. All you need is your words.
+- **My backup storage**: Google Drive, OneDrive or an S3-compatible bucket you added (below).
+- **A backup file**: a file you saved yourself.
+
+Then choose **Restore my account**.
+
+### Restore from your backup storage
+
+<Steps>
+<Step>
+### Choose the storage
+Choose **My backup storage**, then pick the **Storage**: **Google Drive**, **OneDrive** or **S3-compatible storage**.
+</Step>
+<Step>
+### Reach it
+For S3-compatible storage, fill in the same provider, region (or account ID or endpoint), bucket and folder as before, with keys that open it. For Google Drive or OneDrive, paste the same client ID as before (and for Google, its client secret), choose **Sign in**, and use the same account.
+</Step>
+<Step>
+### Find your backups
+Choose **Find backups** (after signing in, selfchat looks by itself). Your backups are listed with the newest first and already picked. Choose an older one if you like.
+</Step>
+<Step>
+### Restore
+Choose **Restore my account**. The storage stays set up on this computer, so backups carry on.
+</Step>
+</Steps>
+
+## A backup file
+
+To keep a copy yourself, open **Settings › Backups** and, under **Backup file**, choose **Save a backup file**. Only your recovery words open it.
+
+## If something goes wrong
+
+| selfchat says | What to do |
+| --- | --- |
+| "The access key or secret key is wrong." | Check both keys, or make a new pair and choose **Change keys** |
+| "There's no bucket called … there." | Check the bucket's name, the region and the endpoint |
+| "The bucket is in another region." | Check the region and the endpoint |
+| "This key can't write to the bucket." (or look in, read from, delete from) | Give the key list, read, write and delete access to the bucket |
+| "The storage is full." or "Your Google Drive is full." or "Your OneDrive is full." | Free up space, or raise its limit |
+| "This computer's clock is wrong." | Set your computer's clock, then try again |
+| "Google signed selfchat out after 7 days…" | **Publish app** in your Google project, then choose **Sign in again** |
+| "The Google Drive API is off in your Google project." | Enable the Google Drive API there |
+| "Google doesn't know that client ID and secret." | Check both, and that the client is a **Desktop app** |
+| "Your app registration doesn't allow this account." | Under **Supported account types**, choose organizational directories and personal Microsoft accounts |
+| "…add http://localhost under Mobile and desktop applications…" | Check the app's **Authentication** page, including **Allow public client flows** |
+| "Your organization needs an administrator to allow your app." | Ask your work or school's administrator, or use a personal account |
+| "This Microsoft account has no OneDrive yet." | Open OneDrive once in your browser, then try again |
 
 <UnderTheHood>
 
-**What's in a backup.** Your friends, chats and their messages, your settings, and the list of your mailboxes. Everything needed to pick up where you left off on a new computer.
+**What's in a backup.** Your friends, chats and their messages, your settings, the list of your mailboxes, and your list of backup storage (where each one is, when to back up, how many to keep). Never storage keys or sign-ins. A backup file you save yourself is exactly the same thing, in a file.
 
-**How it's locked.** Your computer encrypts the backup with your backup key, derived from your recovery words, using XChaCha20-Poly1305. Without the words, nobody can open it: not the mailbox, not the people who make selfchat. A backup file you save yourself is exactly the same thing, in a file.
+**How it's locked.** Your computer encrypts the backup with your backup key, derived from your recovery words, using XChaCha20-Poly1305 with a fresh random nonce, before anything is sent. Without the words, nobody can open it: not the mailbox, not a storage provider, not the people who make selfchat.
 
-**Where it goes.** The encrypted backup is uploaded to your mailbox in parts, over the same encrypted connection as your mail. The mailbox keeps your latest backups and can't read any of them.
+**A backup to storage you added, step by step:**
 
-**Restoring, step by step:** you type your recovery words on a new computer; it derives your identity and backup key; it finds your mailboxes in your identity record on the DHT; it fetches your latest backup, opens it, and becomes a new device on your account.
+1. selfchat looks at the backups already there. If another of your computers made one recent enough for the schedule, it stops (**Back up now** makes one anyway).
+2. It takes its turn: it writes a small lock file saying this computer is backing up, waits two seconds and reads it back. If another computer's write is there, that one goes ahead. A turn lasts 10 minutes and is renewed during a long upload, so a computer that stops halfway doesn't block the others for good.
+3. It makes the locked backup and uploads it: in 8 MB parts to S3-compatible storage and Google Drive, and in 10 MB parts to OneDrive for anything over 4 MB.
+4. It lists the folder again to check the file arrived whole, then deletes the backups you no longer keep, never the new one. Files that aren't selfchat's backups are left alone.
+
+A dropped connection or a busy storage is tried again, up to 5 times for each request. A scheduled backup that fails is retried after a minute, then after longer and longer waits, up to an hour.
+
+**Schedules.** Times of day are your computer's. **Keep in sync** looks at most once a minute for a change to what a backup holds, and sends one when something changed and the time you chose has passed since the last.
+
+**Where it goes.** To a mailbox, in parts, over the same encrypted connection as your mail. In storage you added (for S3-compatible storage, inside the folder you chose, if any), in a folder named `selfchat-` and 16 characters derived from your recovery words, the same on all your computers. Each backup is a file named `selfchat-backup-`, the time it was made (UTC), a short tag for the computer, and `.selfchat`. In Google Drive these are in the app data folder Drive keeps for your app; in OneDrive, in your app's folder.
+
+**What each side sees.** A mailbox or storage provider sees locked files, their sizes and times, which of your computers sent them (as a short tag), your internet address, and, for a provider, the account or key you use. It can't read them. The folder and file names say nothing about who you are on selfchat. It can delete or lose them, which is why more than one storage is a good idea.
+
+**Keys and sign-ins.** S3 keys, and the client ID, client secret and sign-in for Google Drive and OneDrive, are kept in the computer's secure key store only (Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux). They aren't in the database, in backups, on a mailbox or sent to your other computers. If a storage's place is changed from another computer, the keys here are deleted and asked for again, so they're never sent somewhere new.
+
+**Signing in** uses OAuth with PKCE: your browser goes to Google or Microsoft, which sends you back to a small listener on your own computer (`127.0.0.1` or `localhost`) that selfchat opens for this one sign-in and gives up on after 15 minutes. selfchat asks only for `drive.appdata` (Google) or `Files.ReadWrite.AppFolder` with `offline_access` (Microsoft), and then talks to the storage directly. Your password never passes through selfchat.
+
+**S3 requests** are signed on your computer with your keys and name only your bucket, which is why a key limited to one bucket works. **Test connection** lists, writes, reads and deletes a small file.
+
+**Restoring, step by step:** you type your recovery words on a new computer; it derives your identity and backup key; it finds the backup (on your mailboxes, listed in your identity record on the DHT, or in the storage folder derived from your words); it downloads it, opens it on your computer, and becomes a new device on your account. Your words are never sent anywhere. A backup up to 1 GB can be restored from a mailbox or storage.
+
+**New recovery words.** If you replace your words, backups go to a new folder under the new ones, and once the first has arrived, the backups the old words open are deleted from that storage.
 
 **The server's own backup.** Separately, a mailbox server makes a daily encrypted backup of its own data, so a broken disk doesn't lose everyone's waiting mail. It can send that copy to other storage you choose, such as S3-compatible storage, SFTP or WebDAV.
 
