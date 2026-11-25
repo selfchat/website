@@ -78,7 +78,7 @@ const ways: {
     title: 'Communities',
     coming: true,
     body: 'Bigger places for clubs, teams and open groups, on a community server anyone can run, so a community belongs to its people.',
-    points: ['Rooms, announcement rooms and voice rooms', 'Roles, moderators and one-click invites', 'Backup servers keep it online'],
+    points: ['Channels, announcement channels and voice channels', 'Roles, moderators and one-click invites', 'Backup servers keep it online'],
     href: '/docs/communities',
   },
 ];
@@ -144,13 +144,13 @@ const features: { icon: Icon; title: string; body: string; coming?: boolean }[] 
   { icon: Users, title: 'All your computers', body: 'Add another computer with a short code, and your friends and chats come along.' },
   { icon: Smile, title: 'Feels like home', body: 'Light and dark themes, your own picture and banner, your own message sound.' },
   { icon: Phone, title: 'Voice calls', body: 'Call a friend, or everyone in a group of up to 5 people. Video is coming.' },
-  { icon: Hash, title: 'Communities', body: 'Rooms, roles and voice rooms on a server anyone can run.', coming: true },
+  { icon: Hash, title: 'Communities', body: 'Channels, roles and voice channels on a server anyone can run.', coming: true },
 ];
 
 const roadmap = [
   { when: 'Now', title: 'Chats, groups, mailboxes and voice calls', body: 'Everyday messaging and calls on Windows, macOS and Linux.' },
   { when: 'Next', title: 'Video calls', body: 'Your camera in direct chats and groups, on top of voice calls.' },
-  { when: 'Then', title: 'Communities', body: 'Rooms, roles and voice rooms on community servers.' },
+  { when: 'Then', title: 'Communities', body: 'Channels, roles and voice channels on community servers.' },
   { when: 'Later', title: 'Phones', body: 'iPhone and Android, on the same core.' },
 ];
 
