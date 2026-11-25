@@ -1,0 +1,54 @@
+---
+title: Friend requests
+description: Choose who can send you a friend request, and how requests and group invites arrive.
+---
+
+A **friend request** is how someone who isn't your friend gets in touch. **Settings › Privacy › Friend requests** decides who is allowed to send you one.
+
+## Who can send you a request
+
+Three switches. Someone can send you a request if any switch that fits them is on.
+
+| Switch | Who it lets in |
+| --- | --- |
+| **Anyone with your link or code** | Anyone who has your friend link or friend code. |
+| **Friends of friends** | Someone who shares a friend with you. Their request says who you both know, for example "Alice and Carol". |
+| **People in your groups** | Someone who's in a group with you. |
+
+All three are on to start with.
+
+With all three off, your link and code stop working for new people. You can still add others yourself with **Add friend**, and friends you already have stay.
+
+[How to add friends](/docs/getting-started/add-friends)
+
+## What a request shows
+
+**Request previews** shows the note a request comes with. Off, you see only the name until you open it.
+
+## Group invites
+
+**Group invites from anyone** lets people who aren't your friends invite you to groups. You still choose whether to join. Off, only friends can add you to a group.
+
+## Reset my link
+
+If your link got shared too widely, open **Add a friend** and choose **Reset my link**. Links and QR codes you shared before stop working for new friend requests, and you get a new link. Friends you already have stay.
+
+## Slow down bots
+
+**Slow down bots** makes friend requests come from an up-to-date selfchat, which costs a bot real work. Turn it on once your friends have updated their apps. It's off to start with.
+
+<UnderTheHood>
+
+**Checked on your devices.** When a request arrives, your device looks at which switch lets the sender in. If none does, the request is dropped before you see it. Someone who's already your friend never needs any of this.
+
+**Anyone with your link or code.** Your friend link carries an invite token derived from a counter all your devices share. With this switch off, a request that arrives only with that token is turned away.
+
+**Friends of friends.** When two people become friends, each gives the other a *vouch*: "this person is my friend", signed with the voucher's identity key and sent in their direct chat. Your device keeps the vouches your friends give you, and your friends renew theirs every 30 days; a vouch counts for 180 days. Your first request to someone carries up to 50 of your vouches, but not as names. Each vouch is replaced by a short hint made with BLAKE3 from the voucher and the person the request is for. The person receiving it makes the same hint for each of their own friends, so they find, and can check, exactly the vouches from people they know. They learn nothing about your other friends, and a vouch from someone they don't know tells them nothing. A request with a valid vouch from one of your friends gets in without your link's invite token. Blocking or removing a friend drops their vouch.
+
+**People in your groups.** Anyone in a group with you right now. Your devices know who they are because they're members of the same encryption groups.
+
+**Slow down bots.** A stranger's first request must carry a proof of work: their computer searches for a number that, hashed with BLAKE3 together with your identity and a recent time, starts with 20 zero bits. That takes about a second, once. A bot sending thousands of requests has to do it thousands of times. It's off by default until most people's apps send proofs.
+
+**Reset my link.** Your friend link carries an invite token derived from a counter all your devices share. Resetting raises the counter, which changes the token; requests carrying an older token are turned away. Friends and people you already share a chat with never need a token.
+
+</UnderTheHood>

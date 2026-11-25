@@ -1,31 +1,43 @@
 ---
 title: Privacy settings
-description: Choose who can reach you if they aren't your friend, and who sees your profile.
+description: Choose who can reach you if they aren't your friend, and what they see of you.
 ---
 
-**Settings › Privacy** decides what people who aren't your friends can do. These settings follow you to all your devices.
+**Settings › Privacy** decides what people who aren't your friends can do: who can send you a friend request or a message, who sees your profile and when you're online, and how their pictures and files arrive. Your choices apply on all your devices.
 
-| Setting | What it does |
+Privacy opens to an overview of five pages. Each one shows its current setting, so you can see where you stand at a glance. The settings search finds each page too.
+
+| Page | What you choose |
 | --- | --- |
-| **Friend requests** | Who can send you a request with your link or code: **Everyone**, **People in your groups**, or **Nobody**. |
-| **Messages from anyone** | People who aren't your friends can write to you without sending a request first. Off by default. |
-| **Group invites from anyone** | People who aren't your friends can invite you to groups. You still choose to join. |
-| **Who sees your profile** | Who sees your picture, About me and status. Everyone else sees your username. |
-| **Request previews** | Show the first message of a friend request in the list, or only their name. |
-| **Pictures from anyone** | Show the pictures of people who aren't your friends, or just their initials. |
-| **Slow down bots** | A stranger's first friend request has to do a little work first, which stops people sending thousands. |
-| **Reset my link** | Old friend links and QR codes stop working for new requests. Friends you already have stay. |
+| [Friend requests](/docs/privacy-and-safety/friend-requests) | Who can send you a request: anyone with your link or code, friends of friends, or people in your groups. Also request previews, group invites and **Slow down bots**. |
+| [Direct messages](/docs/privacy-and-safety/direct-messages) | What happens when someone who isn't your friend writes to you: **On**, **As a request** or **Off**. |
+| [Who sees your profile](/docs/privacy-and-safety/who-sees-your-profile) | Whether your picture, About me and status go to friends and groups, friends and small groups, or friends only. |
+| [Pictures and files](/docs/privacy-and-safety/pictures-and-files) | Whether pictures and files show, blur until clicked, or don't download, for friends and for everyone else. |
+| [Online and typing](/docs/privacy-and-safety/online-and-typing) | Who sees when you're online, and whether you show when you're typing. |
+
+People you've blocked or ignored are listed in **Settings › Blocked and ignored**. See [Blocking and ignoring](/docs/privacy-and-safety/blocking-and-ignoring).
+
+## What new accounts start with
+
+| Setting | Starts as |
+| --- | --- |
+| Who can send you a friend request | Anyone with your link or code, friends of friends and people in your groups |
+| Direct messages from people who aren't your friends | **As a request** |
+| Who sees your profile | **Friends and small groups** |
+| Pictures and files from friends | **Show** |
+| Pictures and files from people who aren't your friends | **Blur until clicked** |
+| **Show when I'm online** | **Everyone** |
+| **Show when I'm typing** | On |
+| **Slow down bots** | Off |
+
+If you used selfchat before these pages, your earlier choices carry over with the same meaning.
 
 <UnderTheHood>
 
 **Your devices are the gatekeeper.** With no server deciding who can reach you, these settings are checked by your own devices whenever something arrives from someone who isn't your friend. Anything that doesn't pass is dropped before you see it. Your settings sync between your devices as encrypted notes, so they all apply the same rules.
 
-**Friend requests.** **People in your groups** means anyone who's in a group with you right now. Your devices know, because they're in those groups' encryption groups too.
+**Older versions.** Earlier versions saved fewer choices: friend requests as **Everyone**, **People in your groups** or **Nobody**, direct messages as on or off, and your profile as friends only or friends and groups. When your settings are saved, selfchat writes both the new choices and the older ones they stand for, so a device on an older version reads your settings the same way. A setting that was never saved in the new form is read from the old one.
 
-**Who sees your profile.** Your picture, About me and status are only ever *sent* to the people allowed to see them. People outside that list never receive them, so there's nothing to leak.
-
-**Slow down bots.** A stranger's first request must carry a proof of work: their computer searches for a number that, hashed with BLAKE3 together with your identity and a recent time, starts with 20 zero bits. That takes about a second, once. A bot sending thousands of requests has to do it thousands of times. It's off by default until most people's apps send proofs.
-
-**Reset my link.** Your friend link carries an invite token derived from a counter all your devices share. Resetting raises the counter, which changes the token; requests carrying an older token are turned away. Friends and people you already share a chat with never need a token.
+**Nothing is scanned.** Chats are end-to-end encrypted, so none of these settings look at what a message or picture contains. They only look at who sent it.
 
 </UnderTheHood>

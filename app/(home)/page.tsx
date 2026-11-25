@@ -18,7 +18,6 @@ import {
   Smile,
   UserPlus,
   Users,
-  Video,
   Waypoints,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
@@ -69,10 +68,9 @@ const ways: {
   },
   {
     icon: Phone,
-    title: 'Voice and video calls',
-    coming: true,
-    body: 'Call a friend from your direct chat with them. Every device of theirs rings, and the call goes straight between your devices.',
-    points: ['Voice and video in direct chats', 'Group calls with up to 5 people', 'Shows whether you’re direct or through a relay'],
+    title: 'Voice calls',
+    body: 'Call a friend from your direct chat, or everyone in a group. The call goes straight between your devices.',
+    points: ['Group calls with up to 5 people, and Join if you were late', 'See who’s talking, and who’s muted', 'Shows whether you’re direct or through a relay'],
     href: '/docs/calls',
   },
   {
@@ -80,7 +78,7 @@ const ways: {
     title: 'Communities',
     coming: true,
     body: 'Bigger places for clubs, teams and open groups, on a community server anyone can run, so a community belongs to its people.',
-    points: ['Rooms, announcement rooms and voice rooms', 'Roles, moderators and one-click invites', 'Backup servers keep it online'],
+    points: ['Channels, announcement channels and voice channels', 'Roles, moderators and one-click invites', 'Backup servers keep it online'],
     href: '/docs/communities',
   },
 ];
@@ -145,14 +143,14 @@ const features: { icon: Icon; title: string; body: string; coming?: boolean }[] 
   { icon: ShieldCheck, title: 'App lock', body: 'A PIN keeps people who use your device out, on every system. Windows Hello today; Touch ID and more coming.' },
   { icon: Users, title: 'All your computers', body: 'Add another computer with a short code, and your friends and chats come along.' },
   { icon: Smile, title: 'Feels like home', body: 'Light and dark themes, your own picture and banner, your own message sound.' },
-  { icon: Video, title: 'Voice and video calls', body: 'Call friends directly, and group calls with up to 5 people.', coming: true },
-  { icon: Hash, title: 'Communities', body: 'Rooms, roles and voice rooms on a server anyone can run.', coming: true },
+  { icon: Phone, title: 'Voice calls', body: 'Call a friend, or everyone in a group of up to 5 people. Video is coming.' },
+  { icon: Hash, title: 'Communities', body: 'Channels, roles and voice channels on a server anyone can run.', coming: true },
 ];
 
 const roadmap = [
-  { when: 'Now', title: 'Chats, groups and mailboxes', body: 'Everyday messaging on Windows, macOS and Linux.' },
-  { when: 'Next', title: 'Calls', body: 'Voice and video in direct chats, then group calls.' },
-  { when: 'Then', title: 'Communities', body: 'Rooms, roles and voice rooms on community servers.' },
+  { when: 'Now', title: 'Chats, groups, mailboxes and voice calls', body: 'Everyday messaging and calls on Windows, macOS and Linux.' },
+  { when: 'Next', title: 'Video calls', body: 'Your camera in direct chats and groups, on top of voice calls.' },
+  { when: 'Then', title: 'Communities', body: 'Channels, roles and voice channels on community servers.' },
   { when: 'Later', title: 'Phones', body: 'iPhone and Android, on the same core.' },
 ];
 
@@ -175,7 +173,7 @@ export default async function HomePage() {
             Nobody in the middle.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">
-            selfchat is a private messenger for chats, groups, and soon calls and communities. There’s no phone number,
+            selfchat is a private messenger for chats, groups, voice calls, and soon video and communities. There’s no phone number,
             no email and no company server holding your conversations: your devices talk straight to your friends’
             devices, end-to-end encrypted.
           </p>
