@@ -88,6 +88,8 @@ selfchat-server backup list     # its backups
 
 **No ports, no domain.** On first start the server makes its own iroh key. It connects out to iroh's relays and is reached by that key, with a direct connection through hole punching when possible. Nothing has to listen on an open port, and there's no certificate to renew.
 
+**Sharing a server.** <ComingBadge /> More than one person can pair with the same server. Each person's devices can only change their own things there: the friends they hold mail for, their devices and their files, and each sees only their own in **Settings › Mailbox**. The server's name, its limits, GIF sharing and the other servers it copies to belong to whoever paired first, and only their mail and backups are copied to those servers.
+
 **What the setup command does.** It downloads the latest server release (checking its checksum), installs it as a system service, and starts it with the one-time setup token from your app. The server uses the token to find your app and pair: your device proves it's you with a certificate signed by your identity key, and the server remembers your identity as its owner.
 
 **Only you control it.** Every change to its settings (who it holds mail for, GIF search, backups) is a command signed by one of your devices and timestamped; the server refuses one signed before the last it accepted, so an old command can't be replayed. There's no admin password to guess or steal.
