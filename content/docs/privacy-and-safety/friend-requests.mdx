@@ -29,6 +29,10 @@ With all three off, your link and code stop working for new people. You can stil
 
 **Group invites from anyone** lets people who aren't your friends invite you to groups. You still choose whether to join. Off, only friends can add you to a group.
 
+## Reset my link
+
+If your link got shared too widely, open **Add a friend** and choose **Reset my link**. Links and QR codes you shared before stop working for new friend requests, and you get a new link. Friends you already have stay.
+
 ## Slow down bots
 
 **Slow down bots** makes friend requests come from an up-to-date selfchat, which costs a bot real work. Turn it on once your friends have updated their apps. It's off to start with.
@@ -44,5 +48,7 @@ With all three off, your link and code stop working for new people. You can stil
 **People in your groups.** Anyone in a group with you right now. Your devices know who they are because they're members of the same encryption groups.
 
 **Slow down bots.** A stranger's first request must carry a proof of work: their computer searches for a number that, hashed with BLAKE3 together with your identity and a recent time, starts with 20 zero bits. That takes about a second, once. A bot sending thousands of requests has to do it thousands of times. It's off by default until most people's apps send proofs.
+
+**Reset my link.** Your friend link carries an invite token derived from a counter all your devices share. Resetting raises the counter, which changes the token; requests carrying an older token are turned away. Friends and people you already share a chat with never need a token.
 
 </UnderTheHood>
