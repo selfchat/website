@@ -3,7 +3,7 @@ title: GIFs
 description: Turn on GIF search, choose how private it is, and share it with friends.
 ---
 
-The **GIF** button in the chat bar searches GIFs and sends the one you pick as a normal, end-to-end encrypted picture. GIF search comes from a GIF service called KLIPY, so selfchat lets you choose how it's reached.
+The **GIF** button in the chat bar searches GIFs and sends the one you pick as a normal, end-to-end encrypted picture. GIF search comes from a GIF service (KLIPY, or GIPHY with your own key), so selfchat lets you choose how it's reached.
 
 ## Turn on GIFs
 
@@ -27,6 +27,31 @@ Turn **GIF button** off in **Settings › Files** if you don't want GIFs at all.
 
 You can always send GIFs you already have, too: paste, drag in or attach a `.gif` file.
 
+## Your own GIF key
+
+No mailbox server? Set GIF search up in the app with your own free key, and your computer's [built-in mailbox](/docs/mailboxes/built-in-mailbox) searches with it.
+
+<Steps>
+<Step>
+
+### Get a key
+
+Sign up at [partner.klipy.com](https://partner.klipy.com) for a KLIPY key, or at [developers.giphy.com](https://developers.giphy.com) for a GIPHY API key, and copy it.
+
+</Step>
+<Step>
+
+### Add it to selfchat
+
+In **Settings › Files**, under **GIF button**, choose **Add key** next to **Your GIF key**. Pick **KLIPY** or **GIPHY**, paste the key and choose **Save**. selfchat checks the key works first.
+
+</Step>
+</Steps>
+
+The key stays in this computer's key store. It's never synced to your other devices or put in a backup, so add it on each device you want it on. **Remove** forgets it. With **Search GIFs** set to **Directly from this device**, searches use your key too. The GIF picker says **Powered by GIPHY** or **Powered by KLIPY**.
+
+You can share it with friends whose mail your built-in mailbox holds: turn on **Share GIF search with friends** on its page in **Settings › Mailbox**.
+
 ## GIFs on your mailbox server
 
 If you run a [mailbox server](/docs/mailboxes/mailbox-server), give it a free GIF key and your searches go through it:
@@ -36,7 +61,7 @@ If you run a [mailbox server](/docs/mailboxes/mailbox-server), give it a free GI
 
 ### Get a key
 
-Sign up at [partner.klipy.com](https://partner.klipy.com) and copy your app key.
+Sign up at [partner.klipy.com](https://partner.klipy.com) and copy your app key, or get a GIPHY API key at [developers.giphy.com](https://developers.giphy.com) and use `SELFCHAT_GIPHY_KEY` instead of `SELFCHAT_KLIPY_KEY` below.
 
 </Step>
 <Step>
@@ -96,7 +121,9 @@ KLIPY sees only the server's address and the search words, the same for everyone
 
 **Through a friend's server.** Your app asks your friend's mailbox server the same way, and proves it's allowed with the inbox key it already uses to collect your mail there. So your friend's server learns nothing new about you, and only friends it holds mail for can use it. Each friend is limited to 120 GIF searches a minute, so nobody can run up the owner's key. Your friend can turn sharing off at any time.
 
-**Searching directly.** Your app calls KLIPY itself, with a key built into selfchat and a random id for your device. KLIPY sees your internet address and what you search for, but nothing about your account, friends or chats.
+**Your own key.** The key is checked with one search, then kept in the OS key store (Keychain, Credential Manager or Secret Service). The built-in mailbox runs the same GIF search code as a mailbox server, in the app, with your key: the service sees your computer's address and your searches, never your name, friends or chats.
+
+**Searching directly.** Your app calls the GIF service itself, with your own key (or a key built into selfchat) and a random id for your device. KLIPY sees your internet address and what you search for, but nothing about your account, friends or chats.
 
 **Which way is used.** Exactly the one you chose. With **Through a mailbox server** or **Mailbox server first, then directly**, your app checks every few minutes for your own mailbox server with GIF search on, then a friend's that shares it; only the second choice then falls back to searching directly. A GIF is always downloaded the same way it was found. The built-in mailbox never offers GIF search, because searching from your own computer wouldn't hide you.
 
