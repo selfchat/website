@@ -3,7 +3,7 @@ title: GIFs
 description: Turn on GIF search, choose how private it is, and share it with friends.
 ---
 
-The **GIF** button in the chat bar searches GIFs and sends the one you pick as a normal, end-to-end encrypted picture. GIF search comes from a GIF service (KLIPY, or GIPHY with your own key), so selfchat lets you choose how it's reached.
+The **GIF** button in the chat bar searches GIFs and sends the one you pick as a normal, end-to-end encrypted picture. GIF search comes from a GIF service (KLIPY, GIPHY or both, with your own keys), so selfchat lets you choose how it's reached.
 
 ## Turn on GIFs
 
@@ -43,14 +43,20 @@ Sign up at [partner.klipy.com](https://partner.klipy.com) for a KLIPY key, or at
 
 ### Add it to selfchat
 
-In **Settings › Files**, under **GIF button**, choose **Add key** next to **Your GIF key**. Pick **KLIPY** or **GIPHY**, paste the key and choose **Save**. selfchat checks the key works first.
+In **Settings › Files**, under **GIF button**, choose **Add key** next to **KLIPY key** or **GIPHY key**, paste the key and choose **Save**. selfchat checks the key works first. Add both to search both: their GIFs come mixed together.
 
 </Step>
 </Steps>
 
-The key stays in this computer's key store. It's never synced to your other devices or put in a backup, so add it on each device you want it on. **Remove** forgets it. With **Search GIFs** set to **Directly from this device**, searches use your key too. The GIF picker says **Powered by GIPHY** or **Powered by KLIPY**.
+Keys stay in this computer's key store. They're never synced to your other devices or put in a backup, so add them on each device you want them on. **Remove** forgets one. With **Search GIFs** set to **Directly from this device**, searches use your key too. The GIF picker says which service the GIFs came from (**Powered by KLIPY**, **GIPHY**, or both).
 
 You can share it with friends whose mail your built-in mailbox holds: turn on **Share GIF search with friends** on its page in **Settings › Mailbox**.
+
+## Find GIFs faster
+
+Under the search box, the GIF picker has a row of categories: **Favourites**, **Trending**, and common reactions like **Happy**, **Love**, **Thank you** and **Facepalm**. Typing still searches for anything.
+
+Point at a GIF and click its **star** to keep it in **Favourites**. Favourites are kept whole on this computer, up to 100, so they send straight away without searching again. They aren't shared with your other devices yet.
 
 ## GIFs on your mailbox server
 
@@ -61,7 +67,7 @@ If you run a [mailbox server](/docs/mailboxes/mailbox-server), give it a free GI
 
 ### Get a key
 
-Sign up at [partner.klipy.com](https://partner.klipy.com) and copy your app key, or get a GIPHY API key at [developers.giphy.com](https://developers.giphy.com) and use `SELFCHAT_GIPHY_KEY` instead of `SELFCHAT_KLIPY_KEY` below.
+Sign up at [partner.klipy.com](https://partner.klipy.com) and copy your app key, or get a GIPHY API key at [developers.giphy.com](https://developers.giphy.com) and use `SELFCHAT_GIPHY_KEY` instead of `SELFCHAT_KLIPY_KEY` below. Set both to search both.
 
 </Step>
 <Step>
