@@ -23,14 +23,23 @@ In **Do not disturb**, calls don't ring, unless you turn on **Ring on Do not dis
 
 ## During a call
 
-The bar at the top shows:
+The bar at the top shows who you're talking to, with a green ring around whoever's talking, how long you've been talking, and **Direct** when your devices are connected straight to each other or **Through a relay** when they can't be (point at it to see the delay). Click the bar for a bigger view of the call.
 
-- how long you've been talking;
-- **Direct** when your devices are connected straight to each other, or **Through a relay** when they can't be (point at it to see the delay);
-- **Turn off microphone** and **Turn on microphone**;
+The call's buttons are in the bigger view, and in the bottom left corner of your chats, above your own card:
+
+- **Mute microphone** and **Unmute microphone**;
+- **Turn off sound** and **Turn on sound**, which silences the call and your microphone;
 - **Hang up**.
 
+The small arrow next to each of the first two opens its menu: pick the **Microphone** or **Speaker** and set its volume. The microphone's menu also shows your **Microphone level** and switches between **Voice activity** and **Push to talk**. Both menus lead to **Voice and video settings**.
+
 You can keep using selfchat while you talk: the bar stays at the top as you move between chats.
+
+### If the connection drops
+
+If a call's connection drops, you see **Reconnecting…** and selfchat tries to get it back for about 20 seconds. When it's back you hear a sound and carry on; otherwise the call ends. In a group call, the others keep talking, and the person who dropped shows **Reconnecting…** under their picture.
+
+When a connection is poor but still there, a short notice under the bar says so, such as "The connection is unstable" or "Bob's connection is unstable".
 
 ## Call a group
 
@@ -54,14 +63,70 @@ Point at **Join** for a hint: "In the call: Bob and Carol", "You're already in a
 
 ### During a group call
 
-- **The bar at the top** says "Alice is calling" while someone rings you, "Ringing…" while you wait for the others, then a line like "3:07 · 3 in the call · Direct". It has the same controls as a direct call.
+- **The bar at the top** says "Alice is calling" while someone rings you, "Ringing…" while you wait for the others, then a line like "3:07 · 3 in the call · Direct". The call's buttons are the same as in a direct call.
 - **The pill in the title bar** says **Live · Weekend plans** (the group's name) while you're in a call. Choose it to go back to that group's chat.
-- **The bigger call view** has a tile for each person. A green ring shows who's talking, and badges show who has turned their microphone off and who has turned their sound off.
-- **Call details** has a **Connections** section with one entry for each person: whether you're connected **Direct** or **Through a relay** to them, and how the connection is doing.
+- **The bigger call view** has a picture for each person, with bars for how your connection to them is doing. A green ring shows who's talking, and badges show who has turned their microphone off and who has turned their sound off.
+- **You set each person's volume.** In the bigger view, click someone's picture (or right-click it) and move the slider, from 0% to 200%. It only changes what you hear, and this computer remembers it. **Back to 100%** undoes it.
 
 If something goes wrong, the bar tells you: "This call is full.", "This call has ended." (you tried to join after the last person left) or "Couldn't reach anyone in the call."
 
 There's no video in group calls yet. For bigger gatherings, voice channels in [communities](/docs/communities) <ComingBadge /> are for more people than a group call.
+
+## Voice and video settings
+
+**Settings › Voice and video** is where you set up how you sound and what you hear. It's the same on Windows, macOS and Linux, and changes apply to a call that's on straight away.
+
+### Microphone and speaker
+
+- **Microphone** and **Speaker**: pick a device, or leave **Same as the system**. You can switch during a call. selfchat follows your computer when its default device changes or the one in use is unplugged, and goes back to the one you picked when you plug it in again.
+- **Microphone volume** and **Speaker volume**: from 0% to 200%. At 100%, sound is as it comes.
+
+### Test your microphone
+
+Choose **Start test**, say something and watch the meter. Turn on **Hear yourself** to play your microphone back while testing (use headphones, or you may hear an echo). **Stop test** ends it; it also stops when you leave the page or a call starts. During a call, the meter shows what the call hears.
+
+### How you talk
+
+**Send your voice** has two choices:
+
+- **Voice activity** (the one you start with): your voice is sent while you're talking. **Automatic sensitivity** works out how loud you need to be from the noise around you. Turn it off to set **Sensitivity** yourself: anything quieter than the marker on the meter isn't sent.
+- **Push to talk**: your voice is sent while you hold your push to talk key. Choose the key under **Shortcuts**.
+
+### Sound processing
+
+All three are on to begin with:
+
+- **Noise suppression** takes background noise, like a fan, out of your voice. **Noise suppression strength** is **Low**, **Medium**, **High** or **Highest**: higher takes out more, and can make your voice sound thinner.
+- **Echo cancellation** stops others hearing themselves back through your speakers.
+- **Automatic gain control** brings a quiet voice up to a normal level.
+
+With all three off, your voice is sent as your microphone gives it. If your microphone looks like another app's output, selfchat suggests **Turn off processing**, so your sound isn't processed twice.
+
+### Shortcuts
+
+| Shortcut | Windows | macOS | Linux |
+| --- | --- | --- | --- |
+| **Mute microphone** | Ctrl+Shift+M | ⇧⌘M | Ctrl+Shift+M |
+| **Turn off sound** | Ctrl+Shift+D | ⇧⌘D | Ctrl+Shift+D |
+| **Push to talk** | A key you choose | A key you choose | A key you choose |
+
+They work during a call, while selfchat is the window you're using. Press **Mute microphone** or **Turn off sound** again to turn it back on.
+
+To change one, click its keys and press the new ones (**Esc** cancels). The first two need Ctrl or Alt (⌘, Control or Option on a Mac), or a function key such as F8. The push to talk key can be almost any key, even one like Ctrl on its own. While you're typing in a text box, a push to talk key that types stays with the text box. The × next to a shortcut removes it.
+
+## Sounds in a call
+
+selfchat plays a short sound when a call starts and ends, when you or others join or leave a group call, when you turn your microphone or sound off and on, when a connection is lost and when it's back, and a tiny tick when you start and stop talking with push to talk. You can turn these off, and hear each one first, under **Calls** in **Settings › Sounds**.
+
+## Call details
+
+During a call, click the signal bars in the bottom left corner to open **Call details**:
+
+- how good the connection is, whether it's **Direct** or **Through a relay**, and the delay, with graphs of the last minute;
+- in a group call, **People**: a line for each person, which opens to all their numbers;
+- on a direct connection, your network and theirs (such as **Local network** or **Internet**), and otherwise the relay in use;
+- **End-to-end encrypted**, with the safety code you share with each person. Compare it out loud to check it's really them: you both see the same one;
+- **Copy as text**, to paste into a bug report. Names and addresses are left out.
 
 ## After a call
 
@@ -83,7 +148,17 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 
 **Voice.** Your voice is encoded with Opus, a speech codec built for the internet, in 20-millisecond packets. Each packet is sent as an unreliable QUIC datagram: for live audio, a late packet is a useless packet, so nothing waits for retries. On the other side, a jitter buffer puts packets back in order and smooths over lost ones, and a resampler matches whatever rate your speakers run at.
 
-**Sound quality.** Echo cancellation (so your friend doesn't hear themselves through your speakers), noise suppression and automatic level control run on your device, in Rust, before anything is sent. Nothing about your audio is processed anywhere else.
+**Sound quality.** Echo cancellation (so your friend doesn't hear themselves through your speakers), noise suppression and automatic gain control run on your device, in Rust, before anything is sent, each with its own switch. Nothing about your audio is processed anywhere else.
+
+**When your voice is sent.** With **Voice activity**, selfchat sends your voice while it's louder than the sensitivity, and for 0.3 seconds longer so word endings aren't cut. The automatic sensitivity sits 10 dB above the background noise, kept between -60 and -35 dB. With **Push to talk**, it sends while the key is held and for about a quarter of a second after. The rest of the time, silence is sent in its place.
+
+**Adapting to the connection.** selfchat watches each call's delay, jitter and lost packets, and picks the Opus bitrate to match: from 128 kbps on an excellent connection down to 16 kbps on a poor one, preparing for more loss as the connection gets worse.
+
+**Reconnecting.** A connection that has sent nothing for 8 seconds, or that breaks without anyone hanging up, counts as lost. One of the two devices keeps dialling the other for 20 seconds, while the other waits a little longer. If it gets through, the call carries on.
+
+**Where your choices are kept.** Your devices, volumes (including each person's), how you talk, processing and shortcuts are about this computer's hardware and keys, so they stay on it and aren't synced to your other computers.
+
+**Call details** are measured by your own device from its connections. The text you copy numbers the people in a group call instead of naming them, and leaves their addresses out.
 
 **Video** <ComingBadge /> is planned to travel the same way: encoded on your device, sent over the same encrypted connection, direct when possible.
 
