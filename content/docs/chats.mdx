@@ -10,6 +10,29 @@ A **chat** is any conversation: a **direct chat** with one friend, or a **group*
 - **With one friend:** open **Friends** and choose them, or press **Ctrl K** (**⌘ K** on a Mac) and type their name.
 - **A group:** choose **New group**, give it a name and pick friends. You can add more people later from the group's details.
 
+## Who can change a group
+
+Whoever starts a group is its **owner** and can do everything: add and remove people, rename it, pin messages and delete it. Everyone else can talk and leave.
+
+The owner can let others do more. In the group's details, point at someone and choose **Permissions**:
+
+- **Add people**
+- **Remove people**
+- **Rename the group and pin messages**
+- **Delete the group for everyone**
+
+Anyone with at least one of these shows an **Admin** badge; point at it to see what they may do.
+
+## Leave or delete a group
+
+Open the group's details (or right-click the group in your list). At the bottom:
+
+- **Leave group:** it's removed from all your devices, with its messages and files, and the others see you've gone. To come back, someone has to add you again. The owner can't leave; they delete the group instead.
+- **Delete group** (the owner, or someone they allowed): the group and all its messages and files are removed for everyone in it, on all their devices. This can't be undone.
+- **Remove from list:** for a group you were removed from, to take it off your list.
+
+Each one asks first.
+
 ## What you can do with a message
 
 Hover over a message to see its quick actions:
@@ -72,5 +95,7 @@ Press **Ctrl K** (**⌘ K**) to jump to any chat or friend, or use the search bu
 **Link previews.** Your device fetches the page when you send, reads its title, description and picture (Open Graph tags), shrinks the picture, and attaches the preview to the encrypted message. Your friends' apps never contact the site, so it can't see who read your link.
 
 **Search** runs on your device, over your own encrypted database. Nothing is indexed anywhere else.
+
+**Leaving and deleting.** No server decides who's in a group, so these are messages inside the group, checked by every member's app. **Delete group** sends a "group deleted" message; each member's app checks the sender is the owner or was given **Delete the group for everyone**, then drops the group: its messages, files and MLS keys, and it ignores anything more from it. **Leave group** sends a "left" message and drops the group on your devices. The others take you off the member list, and a device allowed to remove people commits your devices' removal, so the group's keys change and nothing new reaches you. Older versions of the app don't know these messages, so someone on one keeps the group until they update.
 
 </UnderTheHood>
