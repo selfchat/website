@@ -13,9 +13,23 @@ Earlier versions couldn't open the ports a relay needs when run with Docker or t
 
 ## What you need
 
-- A mailbox server on a **rented server on the internet** (a VPS), with a public IP address. A server at home behind your router won't work: the relay has to be reachable from anywhere.
+- A mailbox server that can be **reached from anywhere on the internet**. A rented server (a VPS) with a public IP address is the easy way. A server at home, Docker included, can work too, but only with the extra steps in [At home](#at-home).
 - **Ports 80 and 443** open to the internet on that server (in its firewall and your provider's).
 - A **name** pointing at the server's address. No domain? Use one made from its address: for `203.0.113.7`, the name `203-0-113-7.sslip.io` works with nothing to set up.
+
+### At home
+
+A mailbox server at home holds your messages and backups just fine behind your router: it only connects out. A relay is different, because your friends' devices have to connect *in* to it. That needs all three of these:
+
+1. **A public IP address of your own.** Many internet providers share one address between many homes (called carrier-grade NAT), especially on mobile, fixed wireless and some fibre. Then nothing from outside can reach your home, whatever you set. To check, compare the internet (WAN) address on your router's status page with the one a "what's my IP" website shows. If they're different, your address is shared and a relay at home won't work. Some providers give you your own address if you ask.
+2. **Ports 80 and 443 forwarded** on your router to the computer running the mailbox server. Port 443 from the internet must reach the relay itself: it gets its certificate through that port. If another program at home already uses 443 on that address, such as a web server or reverse proxy, the relay can't share it.
+3. **A name that points at your home**, kept up to date if your home address changes (dynamic DNS, which many routers have built in). Use it for `SELFCHAT_RELAY_HOSTNAME`.
+
+Calls through a relay at home use your home internet's upload speed.
+
+The [built-in mailbox](/docs/mailboxes/built-in-mailbox) can't run a relay: it runs inside the app, on a computer that's usually behind a router and not always on.
+
+If a relay at home can't be reached, nothing breaks: your devices keep using iroh's public relays, and calls that can't go direct just aren't faster.
 
 ## Turn it on
 
