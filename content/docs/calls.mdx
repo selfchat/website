@@ -112,7 +112,7 @@ With all three off, your voice is sent as your microphone gives it. If your micr
 
 They work during a call, while selfchat is the window you're using. Press **Mute microphone** or **Turn off sound** again to turn it back on.
 
-**Push to talk in other apps** <ComingBadge />: on a computer, your push to talk key also works while you're in another app, such as a game, during a call. It's on to begin with. While the call is on, the key only talks, and does nothing else in other apps; when the call ends, it's yours again. Turn it off in **Settings › Voice and video** under **Shortcuts** if you'd rather keep the key for other apps. If another app already uses the key, or your computer doesn't let apps use keys while they're not in front (some Linux desktops), selfchat says so there, and the key still works inside selfchat. Phones and iPad keep push to talk inside the app.
+**Push to talk in other apps**: on a computer, your push to talk key also works while you're in another app, such as a game, during a call. It's on to begin with. While the call is on, the key only talks, and does nothing else in other apps; when the call ends, it's yours again. Turn it off in **Settings › Voice and video** under **Shortcuts** if you'd rather keep the key for other apps. If another app already uses the key, or your computer doesn't let apps use keys while they're not in front (some Linux desktops), selfchat says so there, and the key still works inside selfchat. Phones and iPad keep push to talk inside the app.
 
 To change one, click its keys and press the new ones (**Esc** cancels). The first two need Ctrl or Alt (⌘, Control or Option on a Mac), or a function key such as F8. The push to talk key can be almost any key, even one like Ctrl on its own. While you're typing in a text box, a push to talk key that types stays with the text box. The × next to a shortcut removes it.
 
@@ -130,7 +130,7 @@ During a call, click the signal bars in the bottom left corner to open **Call de
 - **End-to-end encrypted**, with the safety code you share with each person. Compare it out loud to check it's really them: you both see the same one;
 - **Copy as text**, to paste into a bug report. Names and addresses are left out.
 
-### Why a call goes through a relay <ComingBadge />
+### Why a call goes through a relay
 
 When a call goes **Through a relay**, Call details says why, under the connection line (and under **Why** in each person's numbers in a group call):
 
@@ -175,9 +175,9 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 
 **Where your choices are kept.** Your devices, volumes (including each person's), how you talk, processing and shortcuts are about this computer's hardware and keys, so they stay on it and aren't synced to your other computers.
 
-**Why a call is relayed** <ComingBadge />. Every second, each device in a call sends the others two bytes inside the call's encrypted connection: whether UDP gets out of its network, whether its router is a strict NAT (iroh's network report: the outside address changes with the destination), and whether it's on Tailscale. Nothing about where it is. Each side puts that together with its own to choose the reason; older apps ignore the message, so their calls say **Not known yet**.
+**Why a call is relayed**. Every second, each device in a call sends the others two bytes inside the call's encrypted connection: whether UDP gets out of its network, whether its router is a strict NAT (iroh's network report: the outside address changes with the destination), and whether it's on Tailscale. Nothing about where it is. Each side puts that together with its own to choose the reason; older apps ignore the message, so their calls say **Not known yet**.
 
-**Push to talk in other apps** <ComingBadge />. Only while a call is on and you talk by push to talk, selfchat registers your key with the system as a global shortcut, and lets it go when the call ends or you switch to voice activity. Holding and letting go are handled in Rust and go straight to the call, in order, without going through the app's window; the key repeating while held is ignored. The window only hears of it to play the tick.
+**Push to talk in other apps**. Only while a call is on and you talk by push to talk, selfchat registers your key with the system as a global shortcut, and lets it go when the call ends or you switch to voice activity. Holding and letting go are handled in Rust and go straight to the call, in order, without going through the app's window; the key repeating while held is ignored. The window only hears of it to play the tick.
 
 **Call details** are measured by your own device from its connections. The text you copy numbers the people in a group call instead of naming them, and leaves their addresses out.
 
