@@ -25,6 +25,8 @@ If someone who isn't your friend adds you to a group, it waits on the Friends pa
 
 Every friend has a **safety code**: a short set of numbers in their chat's details. If yours matches what they see on their device, you're really talking to them, with nobody in the middle. Compare it in person or on a call once; you don't need to again.
 
+If a friend replaces their [recovery words](/docs/privacy-and-safety/recovery-words), their safety code changes, and your chat with them tells you so: compare it again. If someone else also tries to replace their words (someone who got hold of their old ones), the first change is kept and you see a warning instead. Check with your friend in person or on a call.
+
 ## Remove a friend
 
 From their profile card (click their picture) or their chat's details, choose **Remove friend**. Your chat stays, but they no longer see your status, and you'd need a new request to be friends again.
@@ -40,6 +42,8 @@ A friend with a mailbox server can offer to **hold your messages** while you're 
 **Why requests are quiet.** A friend request arrives as an encrypted first message, but your devices treat it with suspicion until you approve: no notification or sound, no read receipt, links shown as plain text, and files not downloaded. That stops strangers from using a request to track whether and when you read it.
 
 **Safety codes.** The code is 12 groups of 5 digits made by hashing your two identity keys together (BLAKE3), in a fixed order, so you both see the same code. It changes only if one of you gets a different identity key, which is exactly what a person in the middle would need. Once you've compared it, you don't need to again, even when either of you adds a device: new devices are certified by the same identity key.
+
+**Replaced words.** A change of recovery words is signed with both the old key and the new one, and your devices keep the first change they see. A second, different change signed with the same old words can only come from someone else who has those words, so it isn't applied: your devices keep the first, and mark your friend with a warning in their chat and under their safety code.
 
 **Declining and blocking** happen only on your devices. Nothing is sent back, so the other person can't tell whether you declined, blocked, or just haven't looked.
 

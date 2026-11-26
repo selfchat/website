@@ -63,6 +63,23 @@ A file someone sends you shows as what its name says it is. One that claims to b
 | Two coloured ticks | **Read** |
 | Red | **Not sent**: choose **Resend** |
 
+In a group, a message shows as **Read** once everyone in it has read it.
+
+### See who has it and who read it
+
+Right-click one of your messages (or press and hold it on a touch screen) and choose **Message info**. In a group you see:
+
+- **Read by**: each person, with when they read it, newest first.
+- **Delivered to**: people whose device has it but who haven't read it yet, with when it arrived.
+- **Waiting**: people it hasn't reached yet. **On their mailbox server** means it's waiting there until their device comes online.
+
+In a direct chat you see the two times for your friend: **Delivered** and **Read**, or **Not yet**. The panel updates while it's open.
+
+What it can't tell you:
+
+- Only the device you sent from knows the times for each person. Your other devices, and messages sent before your app had **Message info**, show only the message's overall status.
+- Someone who hasn't approved your friend request never shows as having read it: their app doesn't send read receipts until they do.
+
 ## Links
 
 Paste a link and your message gets a preview: the page's title and picture, or a playable video for YouTube. A link straight to a picture shows the picture. A link to a GIF or a video file (an .mp4 or the like) is downloaded and sent as a file, so it plays in the chat; if your message is only that link, the file goes instead of it.
@@ -95,6 +112,8 @@ Press **Ctrl K** (**⌘ K**) to jump to any chat or friend, or use the search bu
 3. For each device that's online, it sends it straight there over iroh (direct, or through a relay).
 4. For a device that's offline, it leaves a sealed copy on that person's mailbox. If they have no mailbox, it keeps the message and retries, backing off gradually. Your friends' apps are told when you come back online, so waiting messages go at once.
 5. Each device sends back a receipt, which is how your ticks change to **Delivered** and **Read**.
+
+**Message info.** When you send a message, your device starts a row for each person it's going to, in its own encrypted database. When one of their devices takes the message, or their mailbox server holds it for them, your device gets a delivery result and fills in the time; the first of their devices counts. Their read receipt says "read up to here", so it fills in every earlier message of yours in that chat at once. Nothing new is sent to anyone: it only uses the delivery results and read receipts that already make your ticks work. The rows stay on the device you sent from.
 
 **Everything else is a message too.** Reactions, replies, edits, deletions, pins and typing are small encrypted messages of their own, sent the same way. **Delete for everyone** sends a deletion that your friends' apps follow; it can't reach a copy someone already saved elsewhere.
 
