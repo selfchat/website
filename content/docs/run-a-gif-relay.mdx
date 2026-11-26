@@ -1,0 +1,105 @@
+---
+title: Run your own GIF relay
+description: Search GIFs for yourself and your friends with a key of your own, without anyone seeing who searches.
+---
+
+<Coming>
+GIF relays come in the next version of selfchat. This page describes how running one will work; details may change before it's released.
+</Coming>
+
+A **GIF relay** is a small server that searches GIFs for people who have no GIF key of their own. The GIF service (KLIPY or GIPHY) only ever sees the GIF relay, never the people searching. selfchat runs one for everyone, and it's the default in **Settings › Files › GIF relay**. Run your own if you'd rather not rely on it, or you want one for a group of friends.
+
+A GIF relay isn't a [mailbox server](/docs/mailboxes/mailbox-server): it holds no messages and knows nothing about your chats. If you already run a mailbox server, [GIFs on your mailbox server](/docs/gifs#gifs-on-your-mailbox-server) is simpler.
+
+## What you need
+
+- A computer that's always on and runs Docker: a small rented server, a Raspberry Pi or a NAS.
+- A GIF key, which is free: a KLIPY app key from [partner.klipy.com](https://partner.klipy.com), a GIPHY API key from [developers.giphy.com](https://developers.giphy.com), or both.
+
+## Set it up
+
+<Steps>
+<Step>
+
+### Put your key in a settings file
+
+In the `deploy` folder of [selfchat/gif-relay](https://github.com/selfchat/gif-relay), copy the example settings and open the copy:
+
+```sh
+cp .env.example .env
+```
+
+Put your key in it: `SELFCHAT_KLIPY_KEY=` for KLIPY, `SELFCHAT_GIPHY_KEY=` for GIPHY. Set both to search both.
+
+</Step>
+<Step>
+
+### Start it
+
+```sh
+docker compose up -d
+```
+
+</Step>
+<Step>
+
+### Get its address
+
+```sh
+docker compose exec gif-relay selfchat-gif-relay address
+```
+
+This prints the GIF relay's address.
+
+</Step>
+<Step>
+
+### Paste it in selfchat
+
+In **Settings › Files**, under **GIF relay**, choose **Your own GIF relay**, paste the address and choose **Save**. selfchat shows **Checking…** while it makes sure the GIF relay answers. Friends can do the same with the address.
+
+</Step>
+</Steps>
+
+<Callout type="warn" title="Keep the data volume">
+The address comes from a key kept in the GIF relay's data volume. Keep the volume to keep the address. If you lose it, the address changes and everyone has to paste the new one.
+</Callout>
+
+### Open the port
+
+Open the UDP port `SELFCHAT_PORT` (7481 in the example) in your firewall, and on your router if the server is at home, so devices can connect to it directly. If they can't, they reach it through an iroh relay instead, which still works but hides each device's address from the GIF relay, so only the per-account limit applies.
+
+## Limits
+
+So nobody can run up your key, the GIF relay limits how much each account and each internet address can do per hour. Change them with these settings in `.env`. `0` means no limit.
+
+| Setting | Default | What it limits |
+| --- | --- | --- |
+| `SELFCHAT_SEARCHES_PER_HOUR` | 200 | Searches for each account |
+| `SELFCHAT_SEARCHES_PER_HOUR_PER_ADDRESS` | 400 | Searches from each internet address |
+| `SELFCHAT_GIFS_PER_HOUR` | 6000 | GIFs fetched for each account |
+| `SELFCHAT_GIFS_PER_HOUR_PER_ADDRESS` | 12000 | GIFs fetched from each internet address |
+| `SELFCHAT_SEARCHES_PER_HOUR_TOTAL` | 0 | Searches from everyone together. Keep it under your key's own limit. |
+| `SELFCHAT_CACHE_MB` | 256 | How much memory it uses to keep GIFs it already fetched |
+
+Someone over a limit sees **Too many GIF searches. Try again in N minutes.** in the GIF picker, with a **Show favourites** button.
+
+Keys can also come from files instead of `.env`: set `SELFCHAT_KLIPY_KEY_FILE` or `SELFCHAT_GIPHY_KEY_FILE` to a file that holds the key. The image is `ghcr.io/selfchat/gif-relay`.
+
+<UnderTheHood>
+
+**What it is.** A GIF relay answers the mailbox protocol's GIF requests over iroh. The app reaches it the way it reaches a mailbox server, by its iroh id: that's what the address you paste holds. The id comes from the key in the data volume, which is why keeping the volume keeps the address.
+
+**What each side sees:**
+
+- **The GIF service** (KLIPY or GIPHY) sees only the GIF relay's address, and one id for all its searches. It can't tell people apart, and never learns who searches.
+- **The GIF relay** sees what's searched, and which account asked, because every request carries the device's certificate. It sees the device's internet address when the device connects directly.
+- **It never sees** a name, a friend or a chat.
+
+**What it keeps.** Nothing about people. It counts searches per account and per internet address for an hour, in memory, and logs only hourly totals. IPv6 addresses are counted by their /64, so changing the last part of an address doesn't start a new count. Trending GIFs and GIFs it has fetched are kept in memory for a while (up to `SELFCHAT_CACHE_MB`), so repeats are quick and the GIF service is asked less often. Restarting forgets all of it.
+
+**Why direct matters.** When a device connects through an iroh relay, the GIF relay sees the relay's address instead of the device's, so it can only limit per account.
+
+**Why it exists.** A GIF service has to receive each search, and whoever sends it shows its internet address. A GIF relay takes that place, so the GIF service sees one server instead of everyone. You choose which GIF relay you trust with your searches. See [GIFs](/docs/gifs) for how the app picks between a mailbox server, a GIF relay and your own key.
+
+</UnderTheHood>
