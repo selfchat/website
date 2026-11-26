@@ -1,6 +1,6 @@
 ---
 title: Profile and status
-description: Your username, picture, banner and About me, and the status friends see.
+description: Your username, name colour, picture, banner and About me, and the status friends see.
 ---
 
 ## Your profile
@@ -11,8 +11,11 @@ In **Settings › Profile** you can change:
 - **Picture**: shown next to your messages. Click it in Settings to choose an image.
 - **Banner**: the top of your profile card, a colour, a gradient or your own picture.
 - **About me**: a few lines friends see on your profile card.
+- **Name colour**: the colour friends see your username in, in direct chats and groups. Pick one of the colours, or **Usual colour** for none.
 
 Click anyone's picture or name to see their profile card.
+
+**Your own messages**: in **Settings › Appearance › My messages colour**, pick a colour to tint the messages you send, so they're easy to spot in a busy chat. It's only on the device where you pick it, and nobody else sees it.
 
 **Who sees your profile:** in **Settings › Privacy › Who sees your profile**, choose whether your picture, About me and status go to friends and your groups, friends and small groups, or friends only. Everyone else sees just your name and a plain avatar. [Who sees your profile](/docs/privacy-and-safety/who-sees-your-profile)
 
@@ -36,6 +39,8 @@ You can also add a **custom status**, a short line and an emoji like "🏕️ Pa
 <UnderTheHood>
 
 **Where your profile lives.** Your username, picture, banner and About me are stored on your devices and sent to people as encrypted messages, only when they change. There's no profile server, so there's nowhere for someone to look you up. Who sees what is decided by your devices: people outside **Who sees your profile** are simply never sent those details.
+
+**Colours stay readable.** Your name colour is sent with your profile as a plain `#rrggbb` value. Each device then adjusts it for the theme it's showing (Graphite or Paper): if it would be too light or too dark to read, it's lightened or darkened, keeping its hue, until the text has at least 4.5:1 contrast with what's behind it, the level the web's accessibility guidelines ask for. So a friend can't pick a colour that makes their name hard for you to read. Like your username, your name colour goes to everyone who sees your name, including people outside **Who sees your profile**. My messages colour is checked the same way, so your messages' text stays readable on the tint. It's a setting on that device, never sent anywhere.
 
 **How status works.** There's no server keeping track of who's online. Each of your devices tells your friends' devices directly when your status changes, over the encrypted connections they already have. If a friend's device is offline, it just doesn't hear; it asks again when it's back.
 
