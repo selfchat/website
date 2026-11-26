@@ -21,7 +21,7 @@ Most messengers run a central service: it knows who you are, holds your contact 
 | **The DHT** | Mainline, a public peer-to-peer directory with millions of nodes and no owner, where accounts publish signed records of their devices. | Nobody in particular |
 | **Relays** | Servers that help two devices connect, and forward encrypted traffic when they can't connect directly. | Public iroh relays by default |
 | **Mailboxes** | selfchat-server, or the same code inside the app, holding sealed messages for offline devices. | You, or a friend |
-| **Community servers** <ComingBadge /> | selfchat-server hosting communities: channels, roles, voice channels. | Whoever runs the community |
+| **Community servers** <ComingBadge /> | selfchat-community, a program anyone can run with Docker, hosting communities: channels, roles, voice channels. | Whoever runs the community |
 
 ## Your account and devices
 
@@ -84,8 +84,8 @@ selfchat-server is a single Rust program or Docker image. In mailbox mode it hol
 
 - **A community is a key, not a server.** It has its own key pair; the server just hosts it, so it can move or be hosted by several.
 - **A signed history.** Every message, edit and moderation action is an event signed by its author and chained to the one before by hash. Servers store and serve the chain, but can't forge, change or drop an event without it showing. Your app checks it.
-- **The server** is selfchat-server in community mode: SQLite or PostgreSQL with full-text search, a REST API and one WebSocket for live updates, and uploads with server-made thumbnails.
-- **Channels aren't end-to-end encrypted**, so the server can offer search, history for new members and moderation. Voice channels are end-to-end encrypted through a media server that forwards audio it can't hear.
+- **The server** is selfchat-community, its own program: SQLite or PostgreSQL, reached over iroh by its key (so no domain or open port), with one connection per app for requests and live updates. You join with your selfchat identity: no accounts or passwords.
+- **Channels aren't end-to-end encrypted**, so the server can offer search, history for new members and moderation. Voice channels are end-to-end encrypted, with the community server forwarding audio it can't hear.
 - **Staying online.** Members can run backup servers holding a full copy. A signed list of a community's servers lives on the DHT, so apps can reconnect to the next one if a server disappears.
 
 [Communities](/docs/communities) has the details.
