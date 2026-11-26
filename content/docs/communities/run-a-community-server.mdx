@@ -1,0 +1,147 @@
+---
+title: Run a community server
+description: Host communities on a home server, a NAS or a rented server, with Docker.
+---
+
+<Coming>
+The community server isn't published yet, so these steps work from its first release. Communities themselves come after calls; details may change.
+</Coming>
+
+A **community server** holds your communities: their channels, members and roles. It runs on a computer that stays on, like a home server, a NAS or a small rented server, and it needs [Docker](https://docs.docker.com/get-started/get-docker/). It needs no domain name and no open ports: selfchat finds it by its key, even behind a home router.
+
+<Callout title="Whoever runs the server can read its channels">
+Community channels aren't end-to-end encrypted, so the server can offer search, history for new members and moderation. Direct chats and groups never go through a community server.
+</Callout>
+
+## Start it
+
+In selfchat, **Create a community › Your own server** shows these same commands with **Copy** buttons.
+
+<Tabs items={['Docker Compose', 'Docker']}>
+<Tab value="Docker Compose">
+
+Save this as `docker-compose.yml` on the server:
+
+```yaml
+services:
+  selfchat-community:
+    image: ghcr.io/selfchat/community:latest
+    container_name: selfchat-community
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - selfchat-community-data:/var/lib/selfchat-community
+volumes:
+  selfchat-community-data:
+```
+
+Then, in the same folder:
+
+```sh
+docker compose up -d
+```
+
+</Tab>
+<Tab value="Docker">
+
+```sh
+docker run -d --name selfchat-community --restart unless-stopped --network host -v selfchat-community-data:/var/lib/selfchat-community ghcr.io/selfchat/community:latest
+```
+
+</Tab>
+</Tabs>
+
+It keeps running after the server restarts.
+
+## Become the owner
+
+<Steps>
+<Step>
+
+### Get the owner link
+
+On its first start, the server shows an **owner link** in its log. For a new one any time:
+
+```sh
+docker exec selfchat-community selfchat-community owner-link
+```
+
+It works once, for an hour.
+
+</Step>
+<Step>
+
+### Paste it into selfchat
+
+Choose **Next** after the commands (or **Create a community › A friend's server** if someone else runs it), paste the link, and name your community. [Create a community](/docs/communities/create-a-community) explains the rest.
+
+</Step>
+</Steps>
+
+Whoever opens an owner link first becomes the owner, so share it only with the person who should.
+
+## See what it holds
+
+```sh
+docker exec selfchat-community selfchat-community status
+```
+
+shows the server's key, its relay, the database and its size, and the owner links still waiting.
+
+## Back it up
+
+<Callout type="warn" title="Back up the data volume">
+`selfchat-community-data` holds the server's key and, by default, its database. Every invite link carries the key: if it's lost, nobody can reach the server at that address again, even with the database.
+</Callout>
+
+Copy the volume while the server is stopped (`docker compose stop`, or `docker stop selfchat-community`), then start it again.
+
+## Update it
+
+<Tabs items={['Docker Compose', 'Docker']}>
+<Tab value="Docker Compose">
+
+```sh
+docker compose pull && docker compose up -d
+```
+
+</Tab>
+<Tab value="Docker">
+
+```sh
+docker pull ghcr.io/selfchat/community:latest
+docker rm -f selfchat-community
+```
+
+Then run the `docker run` command from [Start it](#start-it) again. Your communities and key stay in the volume.
+
+</Tab>
+</Tabs>
+
+## A large community: PostgreSQL
+
+SQLite, one file in the data volume, is enough for most communities. For a large one, the server can use PostgreSQL instead: set `SELFCHAT_DATABASE_URL` to a `postgres://` address. The server's key stays in the data volume either way, so back up both. Moving an existing server from SQLite to PostgreSQL comes later.
+
+## Settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `SELFCHAT_DATABASE_URL` | none (SQLite) | A `postgres://` address to use PostgreSQL |
+| `SELFCHAT_NO_RELAYS` | off | Don't use public relays: only apps that can reach the server directly can connect |
+| `RUST_LOG` | `info` | More detail in the logs, like `debug` |
+
+<UnderTheHood>
+
+**The program.** The community server is `selfchat-community`, from the selfchat/community repository, published as the Docker image `ghcr.io/selfchat/community` for x86-64 and ARM64. It's a separate program from the [mailbox server](/docs/mailboxes/mailbox-server); to run both, run both containers.
+
+**Reached by its key.** On first start, the server makes a random 32-byte key and keeps it in `server.key` in its data folder (`/var/lib/selfchat-community`), readable only by the server. That key is its iroh id: the server publishes where it can be reached to the Mainline DHT and answers on the `selfchat/community/1` protocol over QUIC. Apps connect directly when they can, through a relay when they can't, encrypted either way. That's why it needs no domain, certificate or port forwarding, and why the key matters more than the machine: move the volume to a new machine and the same invites keep working.
+
+**Why the machine's own network.** The setup uses the host's network (`network_mode: host`), so apps on the same local network find the server by themselves and connect directly at once, instead of through a relay first. The server only connects out, so nothing is opened.
+
+**Where it's stored.** With SQLite, everything is in `community.db` next to the key. With PostgreSQL, communities live in that database and only the key stays in the data folder. Channel messages are stored as they are, readable by whoever runs the server; every message is still signed by its author, so the server can't change what someone said without it showing.
+
+**Owner links.** `selfchat-community owner-link` makes a one-time owner token (32 random bytes, valid for an hour) and stores only its BLAKE3 hash. The link carries the server's key, its current relay and the token. The first one is printed in the log when the server starts for the first time.
+
+**What it logs.** That it started, its key, and problems. Owner links appear in the log only on first start.
+
+</UnderTheHood>
