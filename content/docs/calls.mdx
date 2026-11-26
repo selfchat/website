@@ -130,6 +130,21 @@ During a call, click the signal bars in the bottom left corner to open **Call de
 - **End-to-end encrypted**, with the safety code you share with each person. Compare it out loud to check it's really them: you both see the same one;
 - **Copy as text**, to paste into a bug report. Names and addresses are left out.
 
+### Why a call goes through a relay <ComingBadge />
+
+When a call goes **Through a relay**, Call details says why, under the connection line (and under **Why** in each person's numbers in a group call):
+
+| It says | What it means |
+| --- | --- |
+| Your network blocks UDP | A strict firewall, a work network or a VPN stops direct connections on your side. **Open Connection check** shows more. |
+| Their network blocks UDP | The same, on the other person's side. |
+| Both routers are strict | You're both behind a router that gives each connection a different outside address (common on mobile data), so no direct path could be found. |
+| Your router is strict, or Their router is strict | One side's router makes a direct path less likely. It may still be found. |
+| Still trying to go direct | Both networks allow it. selfchat switches to direct when it can. |
+| Not known yet | The other person has an older selfchat, or your device hasn't checked its network yet. |
+
+Relayed calls work just as well for privacy; they only add delay. A [relay of your own](/docs/mailboxes/your-own-relay) near you keeps that short.
+
 ## After a call
 
 Every call leaves a line in the chat, so everyone knows what happened. In a direct chat: "Call, 3:07", **Missed call** or **Declined call**. Missed and declined calls have a **Call back** button. In a group: "Group call, 12:03", "Group call, no answer", "Missed group call" or "Group call declined". If your computer was off when someone called, you see the missed call when it's back.
@@ -159,6 +174,8 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 **Reconnecting.** A connection that has sent nothing for 8 seconds, or that breaks without anyone hanging up, counts as lost. One of the two devices keeps dialling the other for 20 seconds, while the other waits a little longer. If it gets through, the call carries on.
 
 **Where your choices are kept.** Your devices, volumes (including each person's), how you talk, processing and shortcuts are about this computer's hardware and keys, so they stay on it and aren't synced to your other computers.
+
+**Why a call is relayed** <ComingBadge />. Every second, each device in a call sends the others two bytes inside the call's encrypted connection: whether UDP gets out of its network, whether its router is a strict NAT (iroh's network report: the outside address changes with the destination), and whether it's on Tailscale. Nothing about where it is. Each side puts that together with its own to choose the reason; older apps ignore the message, so their calls say **Not known yet**.
 
 **Push to talk in other apps** <ComingBadge />. Only while a call is on and you talk by push to talk, selfchat registers your key with the system as a global shortcut, and lets it go when the call ends or you switch to voice activity. Holding and letting go are handled in Rust and go straight to the call, in order, without going through the app's window; the key repeating while held is ignored. The window only hears of it to play the tick.
 
