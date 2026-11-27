@@ -9,7 +9,7 @@ Communities are planned after calls. This section describes how they'll work; de
 
 Direct chats and groups are for people you know. A **community** is for something bigger: a club, a gaming group, a class, a project, an open group of strangers with a shared interest. It has **channels** to talk in, **voice channels** to hang out in, and **roles** that decide who can do what.
 
-A community lives on a **community server**: the same selfchat-server program that runs mailboxes, set up to host communities. Anyone can run one, on their own computer, a home server or a rented server. So a community belongs to the people who run it, not to selfchat.
+A community lives on a **community server**: a program anyone can run with Docker, on a home server, a NAS or a rented server. So a community belongs to the people who run it, not to selfchat. [Run a community server](/docs/communities/run-a-community-server) shows how.
 
 ## What's in a community
 
@@ -23,9 +23,9 @@ Communities appear as tabs at the top of selfchat, next to **Direct messages**, 
 
 ## Join a community
 
-Someone sends you an invite link. Open it, and selfchat shows the community and asks you to join. You join with your selfchat account; there's no new sign-up.
+Someone sends you an invite link. In selfchat, choose **Join a community** (the **+** under your communities) and paste it. Before you join, selfchat shows the community's name and description, how many members it has, and the community server it's stored on. You join with your selfchat account: there's no new sign-up and no password.
 
-People without selfchat will be able to join from a web browser too, with an account on that community server.
+People will be able to join from a web browser too.
 
 ## How private is a community?
 
@@ -51,7 +51,10 @@ Private channels, encrypted so even the server can't read them, are being consid
 
 <Cards>
   <Card title="Create a community" href="/docs/communities/create-a-community">
-    Run one on this computer, on a server of your own, or on a friend's server.
+    On a server of your own or a friend's, with its owner link.
+  </Card>
+  <Card title="Run a community server" href="/docs/communities/run-a-community-server">
+    Start one with Docker, back it up, and keep it up to date.
   </Card>
   <Card title="Keep a community online" href="/docs/communities/keep-a-community-online">
     Backup servers, signed history, and what happens if a server goes away.
@@ -64,11 +67,13 @@ Private channels, encrypted so even the server can't read them, are being consid
 
 **The signed history.** Everything that happens in a community (a message posted, edited or deleted, a member joining, a moderator removing someone) is an **event**. Each event names the community key, its position in the log, the hash of the event before it, its author's identity key, and is signed by that author. Together they form a chain: a server can store and serve it, but it can't forge an event, change one, or quietly leave one out without breaking the chain. Your app checks signatures and the chain as it reads.
 
-**The server.** A community server is selfchat-server in community mode. It keeps communities, channels, roles, members and invites in SQLite or PostgreSQL, with full-text search. The app talks to it over a REST API plus one WebSocket for live messages, typing, presence and voice state. Uploads go to the server's storage (a disk, or object storage), and it makes the thumbnails. One server can host several communities.
+**The server.** A community server is its own program, selfchat-community, from the selfchat/community repository. It keeps communities, channels, roles, members and invites in SQLite (one file in its data folder) or PostgreSQL, with full-text search. One server can host several communities.
 
-**Accounts.** You join with your selfchat identity, so moderators and other members see the same you everywhere. A community server can also give out its own accounts (one per server, passwords hashed with Argon2id) for people in a web browser; those can be linked to a selfchat identity later.
+**Reached by its key.** The app connects to the server over iroh (QUIC), by the server's own key, which every invite carries: directly when it can, through a relay when it can't, encrypted either way. So a community server needs no domain, certificate or open port. Requests and live updates (messages, typing, presence, voice state) go over that one connection.
 
-**Voice channels** run on a media server that sits next to the community server. Each person sends their audio once, and the media server passes it to everyone else in the channel, which scales to far more people than a group call. Voice is end-to-end encrypted with a key the media server never gets, so it forwards audio it can't listen to. The community server only hands out short-lived tokens that say who may join which voice channel.
+**No accounts.** You join with your selfchat identity: your app proves it with a signature from one of your devices, so moderators and other members see the same you everywhere, on every device, and there's no password to forget.
+
+**Voice channels** are planned to go through the community server itself. Each person sends their audio once, and the server passes it to everyone else in the channel, which scales to far more people than a group call. Voice is end-to-end encrypted with a key the server never gets, so it forwards audio it can't listen to.
 
 **Why channels aren't end-to-end encrypted.** End-to-end encryption means the server can't read anything, so it couldn't search, show history to new members, or help moderators, which are what make big communities work. The signed history keeps the server honest about *what* was said; it just isn't secret from the server. Optional encrypted private channels, using the same MLS encryption as groups, would trade those features away for privacy.
 

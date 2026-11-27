@@ -1,37 +1,56 @@
 ---
 title: Create a community
-description: Run a community on this computer, on a server of your own, or on a friend's server.
+description: Start a community on a server of your own or a friend's, and become its owner.
 ---
 
 <Coming>
-Communities are planned after calls. This page describes how creating one will work; details may change before they're released.
+Creating a community arrives in an upcoming update of selfchat, together with the first release of the community server. Details may change before then.
 </Coming>
 
-Choose **Create a community** in selfchat, give it a name, and pick where it runs. You become its **owner**: you set up channels and roles, and choose moderators.
+A community lives on a **community server**, a program that's on all the time. Whoever opens the server's **owner link** first creates a community there and becomes its **owner**: you set up channels and roles, and choose moderators.
+
+In selfchat, open **Communities** and choose **+ › Create a community** (or **File › Create a community…** on a Mac), then pick where it runs.
 
 ## Choose where it runs
 
-<Tabs items={['This computer', 'A server of your own', 'A friend’s server']}>
-<Tab value="This computer">
+<Tabs items={['Your own server', 'A friend’s server', 'This computer']}>
+<Tab value="Your own server">
 
-The quickest way to start. selfchat runs the community itself, with nothing to install.
-
-The community is online only while this computer is on and selfchat is running, so it suits small communities, or trying things out. You can move it to a server later without starting over.
-
-</Tab>
-<Tab value="A server of your own">
-
-For a community that's always online. selfchat shows one command with a copy button: paste it into a terminal on your server (a Raspberry Pi, a NAS, or a small rented Linux server) and it sets everything up.
-
-If you already run a [mailbox server](/docs/mailboxes/mailbox-server), the same server can host communities too.
+For a community that's always online, on a home server, a NAS or a small rented server with Docker. Choose **Your own server**: selfchat shows what to paste on the server, with **Copy** buttons, and the command that shows its owner link. [Run a community server](/docs/communities/run-a-community-server) has the same steps in full.
 
 </Tab>
 <Tab value="A friend’s server">
 
-A friend who runs a community server can let you host your community there. You stay the owner; they keep the server running.
+A friend who runs a community server can make an owner link for you. Choose **A friend's server** and paste it. You're the community's owner; they keep the server running, and they can read its channels, like anyone who runs a community server.
+
+</Tab>
+<Tab value="This computer">
+
+<ComingBadge /> Later, selfchat will be able to run a small community itself, with nothing to install. It will be online only while this computer is on.
 
 </Tab>
 </Tabs>
+
+## Become the owner
+
+<Steps>
+<Step>
+
+### Paste the owner link
+
+It starts with `selfchat://community-owner/`. selfchat shows the community server it points to, by its key. The link works once, for an hour; you can make a new one on the server any time.
+
+</Step>
+<Step>
+
+### Name your community
+
+Type a **Community name** and choose **Create community**. You become its owner, and the community opens with its first channel, **general**.
+
+</Step>
+</Steps>
+
+Pasted an invite link by mistake? selfchat says so and offers **Join with it**. And if you paste an owner link into **Join a community**, it offers **Create a community with it**.
 
 ## Set it up
 
@@ -40,21 +59,21 @@ A friend who runs a community server can let you host your community there. You 
 
 ### Add channels
 
-Start with a couple of text channels and a voice channel. You can add, rename and reorder them any time.
+Open the menu under the community's name and choose **Add a channel**, or use the **+** beside a category. To group channels under a heading, choose **Add a category**. Drag channels and categories to put them in order.
 
 </Step>
 <Step>
 
 ### Make roles
 
-**Owner** and **moderator** come ready-made. Add your own roles to give people a colour and permissions, like who can post in announcement channels.
+**Owner** and **moderator** come ready-made. <ComingBadge /> Later, you'll be able to add your own roles, to give people a colour and permissions.
 
 </Step>
 <Step>
 
 ### Invite people
 
-Copy an invite link and share it. Anyone with the link joins in one click.
+Choose **Invite people** in the community's menu and copy the link. Anyone with the link can join.
 
 </Step>
 </Steps>
@@ -65,9 +84,13 @@ Moderators can delete messages and remove people from the community. Members wil
 
 <UnderTheHood>
 
-**What "create" does.** Your app makes a new community key pair and signs the community's first event with it. The server you chose then hosts the community: it stores the signed history and serves it to members. Because the community is its key, moving to a different server later means copying the history across; members' apps follow the key, not the address.
+**The owner link.** `selfchat://community-owner/` followed by base64url JSON: the version (`v: 1`), the community server's key (`server`, 32 bytes, its iroh id), a relay it was reachable through (`relay`, a hint so the first connection is quick), and a one-time **owner token** (`token`, 32 random bytes). The server keeps only a BLAKE3 hash of the token, so its database alone can't be used to take a community, and using it up is a single database statement, so two people opening the same link can't both win. A token works for an hour.
 
-**This computer** runs the community server code inside the app, the same way the [built-in mailbox](/docs/mailboxes/built-in-mailbox) runs mailbox code. **A server of your own** runs selfchat-server in community mode; the one-line setup installs it and connects it to your app, so the app can prove you're the owner with your identity key. Like a mailbox server, it's reached by its key, so it needs no domain name.
+**Signing in.** Your app reaches the community server over iroh by its key (protocol `selfchat/community/1`), so the server needs no domain or open port. iroh proves which device connected. The app's first request is that device's certificate, signed by your selfchat identity, so from then on the server knows the connection is you. All your devices are the same member, with no account or password.
+
+**What "create" does.** Your app makes a new key pair for the community and keeps its secret key on your device. It sends the server the owner token, the community's public key and its name. In one transaction, the server uses up the token, creates the community with you as its owner, and adds a first channel, **general**. A community is its key, not its server. That's what will let a community move to another server later, once its history is signed (see [Keep a community online](/docs/communities/keep-a-community-online)).
+
+**Staying up to date.** Every change in a community is an event with a number. Your app keeps one connection to each community server you're in and gets changes live. After being offline, it asks for everything since the last number it saw. Typing isn't kept: it's only sent live.
 
 **Roles and permissions** are events in the signed history too, signed by the owner or a moderator allowed to change them. That way, every member's app can check that a moderator really had the right to remove a message.
 
