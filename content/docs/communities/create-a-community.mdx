@@ -4,7 +4,7 @@ description: Start a community on a server of your own or a friend's, and become
 ---
 
 <Coming>
-Communities are planned after calls. You can already set up a community server and get its owner link; creating the community itself comes in a later update, and details may change.
+Creating a community arrives in an upcoming update of selfchat, together with the first release of the community server. Details may change before then.
 </Coming>
 
 A community lives on a **community server**, a program that's on all the time. Whoever opens the server's **owner link** first creates a community there and becomes its **owner**: you set up channels and roles, and choose moderators.
@@ -45,7 +45,7 @@ It starts with `selfchat://community-owner/`. selfchat shows the community serve
 
 ### Name your community
 
-Type a **Community name** and choose **Create community**. You become its owner.
+Type a **Community name** and choose **Create community**. You become its owner, and the community opens with its first channel, **general**.
 
 </Step>
 </Steps>
@@ -59,21 +59,21 @@ Pasted an invite link by mistake? selfchat says so and offers **Join with it**. 
 
 ### Add channels
 
-Start with a couple of text channels and a voice channel. You can add, rename and reorder them any time.
+Choose **Add a channel** in the community's menu, or the **+** beside a category. Drag channels and categories to put them in order.
 
 </Step>
 <Step>
 
 ### Make roles
 
-**Owner** and **moderator** come ready-made. Add your own roles to give people a colour and permissions.
+**Owner** and **moderator** come ready-made. <ComingBadge /> Later, you'll be able to add your own roles, to give people a colour and permissions.
 
 </Step>
 <Step>
 
 ### Invite people
 
-Copy an invite link and share it. Anyone with the link can join.
+Choose **Invite people** in the community's menu and copy the link. Anyone with the link can join.
 
 </Step>
 </Steps>
@@ -86,9 +86,11 @@ Moderators can delete messages and remove people from the community. Members wil
 
 **The owner link.** `selfchat://community-owner/` followed by base64url JSON: the version (`v: 1`), the community server's key (`server`, 32 bytes, its iroh id), a relay it was reachable through (`relay`, a hint so the first connection is quick), and a one-time **owner token** (`token`, 32 random bytes). The server keeps only a BLAKE3 hash of the token, so its database alone can't be used to take a community, and using it up is a single database statement, so two people opening the same link can't both win. A token works for an hour.
 
-**What "create" does.** Your app makes a new community key pair and signs the community's first event with it, and proves your selfchat identity to the server with a signature from your device. The server then hosts the community: it stores the signed history and serves it to members. Because the community is its key, moving to a different server later means copying the history across; members' apps follow the key, not the address.
+**Signing in.** Your app reaches the community server over iroh by its key (protocol `selfchat/community/1`), so the server needs no domain or open port. iroh proves which device connected. The app's first request is that device's certificate, signed by your selfchat identity, so from then on the server knows the connection is you. All your devices are the same member, with no account or password.
 
-**What selfchat checks today.** The app reads the owner link on your device and shows the server's key. It doesn't send the token anywhere until creating a community arrives.
+**What "create" does.** Your app makes a new key pair for the community and keeps its secret key on your device. It sends the server the owner token, the community's public key and its name. In one transaction, the server uses up the token, creates the community with you as its owner, and adds a first channel, **general**. A community is its key, not its server. That's what will let a community move to another server later, once its history is signed (see [Keep a community online](/docs/communities/keep-a-community-online)).
+
+**Staying up to date.** Every change in a community is an event with a number. Your app keeps one connection to each community server you're in and gets changes live. After being offline, it asks for everything since the last number it saw. Typing isn't kept: it's only sent live.
 
 **Roles and permissions** are events in the signed history too, signed by the owner or a moderator allowed to change them. That way, every member's app can check that a moderator really had the right to remove a message.
 
