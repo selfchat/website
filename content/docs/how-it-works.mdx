@@ -76,7 +76,7 @@ selfchat-server is a single Rust program or Docker image. In mailbox mode it hol
 - **Media** travels on its own iroh connection between the two devices: direct when possible, through a relay otherwise, encrypted end to end either way.
 - **Voice** is Opus in 20 ms packets, sent as unreliable QUIC datagrams so nothing waits on a late packet. A jitter buffer reorders and smooths over losses. Echo cancellation, noise suppression and gain control run on your device, in Rust.
 - **Group calls** of up to 5 people are a mesh: every device sends its voice straight to every other, once to each person, and each person's voice is mixed into your speaker. Who is in the call goes to the group as an encrypted message.
-- **Video** is coming <ComingBadge />.
+- **Video and screen sharing** are encoded by your own device, on its graphics card where it can, in the best codec both sides can play (AV1, HEVC, VP9, H.264 or VP8), and travel over the same encrypted connection as your voice. Quality adjusts to the connection by itself.
 
 [Calls](/docs/calls) has the details.
 
