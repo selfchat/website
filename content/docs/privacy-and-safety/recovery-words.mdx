@@ -23,9 +23,69 @@ Open **Settings › Recovery words** and choose **Show words**. Do it somewhere 
 
 If selfchat is on two computers, losing one doesn't matter: [add a device](/docs/devices#add-a-computer) and you're protected even without paper.
 
+## Friends who can help
+
+Paper gets lost. With **friend recovery**, friends you trust each keep a **piece** of your recovery words, and enough of them together can help you back in. One piece on its own opens nothing, and neither does any group smaller than the number you choose.
+
+<Steps>
+<Step>
+### Choose your friends
+Open **Settings › Recovery words** and, under **Friend recovery**, choose **Choose friends**. Tick the friends who should keep a piece: two to ten of them.
+</Step>
+<Step>
+### Choose how many are needed
+Under **Friends needed to help**, pick how many of them must help you, at least two. Choose people who don't all know each other well, and whom you can reach on a call or in person.
+</Step>
+<Step>
+### Save
+Each friend's app keeps their piece. It never shows up in your chat with them.
+</Step>
+</Steps>
+
+To change who keeps a piece, choose **Change**: everyone you pick gets a new piece, and friends you left out are asked to delete theirs. **Turn off** asks everyone to delete theirs.
+
 ## Get your account back
 
 On a new computer, choose **Sign in with your recovery words** and type them. Your friends come back straight away; your chats come back from a backup if you have one: on your mailbox, in your own storage or in a file. [Backups](/docs/mailboxes/backups#restore)
+
+### Without your words: ask friends for help
+
+If you chose friends who can help, you can get your words back without the paper.
+
+<Steps>
+<Step>
+### Open the help link
+On the new computer, choose **Sign in with your recovery words**, then **Don't have your words? Ask friends for help**. selfchat shows a **help link** (and a QR code) and a **help code**.
+</Step>
+<Step>
+### Send the link, then call
+Send the link to the friends you chose, any way you like. Then call them or meet them, and read out the help code.
+</Step>
+<Step>
+### Wait for enough friends
+Keep the window open. Once enough friends have helped, your recovery words are filled in, and you carry on as if you'd typed them.
+</Step>
+</Steps>
+
+### When a friend asks you for help
+
+Open **Settings › Recovery words** and choose **Open a help link** next to **Help a friend get back in**. Paste the link your friend sent. Ask them to read out the help code on their new device: help only if it matches the one you see, and only if you're sure it's them. Then choose **It matches**, and your piece goes to their new device.
+
+<Callout type="warn" title="Only help someone you've checked">
+Anyone can send you a link and say they're your friend. Compare the help code with them on a call or in person, never only in a message.
+</Callout>
+
+## If someone saw your words
+
+If someone else may have seen your recovery words, replace them. Open **Settings › Recovery words** and choose **Replace words**, then **Make new words**.
+
+- You get 24 new words. Save them as you did the first ones; selfchat asks you to confirm three of them.
+- Your friends, chats and devices stay. Your other devices switch to the new words by themselves.
+- Your old words stop working: your friends' apps and your mailboxes refuse them from then on.
+- Your friends see that you replaced your recovery words, and your safety code with them changes. Compare it again with them.
+- Friends who keep a piece of your words get new pieces.
+
+When a friend replaces theirs, your chat with them says so, and their safety code changes. Compare the new one with them in person or on a call.
 
 <UnderTheHood>
 
@@ -42,5 +102,30 @@ That's why the words alone can bring everything back on a new computer: your ide
 **Where they're kept.** Each of your computers keeps the words in the system's secure key store (Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux), next to that computer's device key and the key for its encrypted database. They're never sent to a server, and they're only sent to another device of yours when you add it, encrypted with the device code.
 
 **Device keys aren't derived from the words.** Each device makes its own at random. That way, a device that's removed can't come back by itself.
+
+**Friend recovery, step by step.**
+
+1. The 32 bytes behind your words (the BIP-39 entropy) are split with Shamir's secret sharing over GF(2^8), byte by byte: a random polynomial of degree *needed − 1* for each byte, with the secret as its constant term. Each friend gets the polynomial's value at their own point. Any *needed* pieces rebuild the bytes; fewer are consistent with every possible set of words, so they reveal nothing.
+2. Each piece goes to its friend as a message inside your direct chat with them, so it's end-to-end encrypted with MLS, and a mailbox that holds it can't read it. Their app keeps your newest piece in its encrypted database and in their backups, and never shows it.
+3. A piece names the account it belongs to. A friend's app keeps a piece only if it came from that same account, so nobody can plant a piece of someone else's.
+4. Choosing again makes a new split (a new set): old pieces don't combine with new ones, and friends left out get a message asking them to delete theirs.
+
+**Getting back in.** The new device makes a one-time device key and a one-time X25519 key, and listens for friends under its own connection protocol (`selfchat/recovery/1`). The help link carries the device's address, that key and a relay hint. The help code is 12 digits from a BLAKE3 hash of the device and the key, so it changes if anyone swaps the link. A friend's app seals their piece to the one-time key (X25519, then XChaCha20-Poly1305) and sends it with their device's certificate. With enough pieces from one set, the new device rebuilds the words and checks they open the account the pieces name.
+
+**What friend recovery doesn't protect against.** Enough of your chosen friends working together could open your account. That's why the number needed is yours to choose, and why a friend should help only after checking the help code with you.
+
+**Replacing your words, step by step.**
+
+1. Your device makes new words, and so a new identity key, and signs a key change ("the account that was the old key is now the new one") with both the old and the new key. Neither key alone can make one.
+2. Every chat gets the key change, still under the old key. Then your device switches: the new words go into the key store, and its place in each chat's MLS group gets a certificate from the new key (an MLS update; the device key itself doesn't change).
+3. Your other devices get the new words in a note sealed with the old words' key, and switch too.
+4. Your mailbox servers check both signatures, move you to the new key, and delete the backups made under the old one, because those open with the old words. A new backup follows.
+5. Your old identity record on the DHT is replaced by one saying where you moved, so friends who were away find out when they next look you up.
+
+**What friends' apps do.** They accept the change only when both signatures check out and it comes from your old key. From then on they treat your new key as you, keep your messages as yours, and show that your words were replaced. Anything from the old key is refused, except from devices they already knew as yours, which may still be catching up. A new device made from the old words gets nowhere.
+
+**What's kept.** Your devices keep the old words for 30 days, so mail that friends sent to your old key before they heard still opens.
+
+**What it doesn't protect against.** If someone with your old words replaces them before you do, friends' apps follow their change, just as they would yours. Replace your words as soon as you think someone saw them.
 
 </UnderTheHood>

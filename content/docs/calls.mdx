@@ -1,25 +1,37 @@
 ---
 title: Calls
-description: Voice calls with a friend or a whole group, straight between your devices. Video is coming.
+description: Voice and video calls with a friend or a whole group, and sharing your screen, straight between your devices.
 ---
 
 You can call a friend from your direct chat with them, or call everyone in a group at once. Like your messages, calls are end-to-end encrypted, and they go straight between your devices whenever they can, without a company's server in the middle.
 
-Voice calls work today, in direct chats and in groups of up to 5 people. Video calls are coming <ComingBadge />.
+Calls work in direct chats and in groups of up to 5 people, with your voice, your camera and your screen.
 
 ## Call a friend
 
-Open your direct chat with them and choose **Voice call** at the top. You can call friends only, and only from your direct chat with them.
+Open your direct chat with them and choose **Voice call** at the top, or **Video call** to start with your camera on. You can call friends only, and only from your direct chat with them.
 
 - **All their devices ring at once.** Your friend answers on whichever computer is closest; the others stop ringing.
 - **While it rings**, the bar at the top of the chat says **Ringing…**. If nobody answers within 45 seconds, it stops.
 - **If they're already on a call**, you're told they're busy.
+
+### When their devices are off <ComingBadge />
+
+<Coming>
+If none of your friend's devices answer, selfchat won't give up at once. You leave word of the call on your friend's mailbox servers, which wake their phone to ring, and the call keeps ringing while it wakes. The phone answers one of the rings that follow. This works when something can hold mail for them, such as a mailbox server; if nothing can, the call fails at once, as before.
+</Coming>
 
 ## When someone calls you
 
 A bar appears at the top of selfchat with **Answer** and **Decline**, and your ringtone plays. If selfchat is in the background, you get a notification too.
 
 In **Do not disturb**, calls don't ring, unless you turn on **Ring on Do not disturb** in **Settings › Sounds**. That's also where you choose your **Ringtone** and **Ringing volume**.
+
+### On a closed Android phone <ComingBadge />
+
+<Coming>
+When your mailbox server wakes your phone for a call, a ringing notification shows over the lock screen with **Decline** and **Open**, and plays your selfchat ringtone from **Settings › Sounds**. Choose **Open** to answer in selfchat. It's quiet on Do not disturb, unless **Ring on Do not disturb** is on.
+</Coming>
 
 ## During a call
 
@@ -29,6 +41,8 @@ The call's buttons are in the bigger view, and in the bottom left corner of your
 
 - **Mute microphone** and **Unmute microphone**;
 - **Turn off sound** and **Turn on sound**, which silences the call and your microphone;
+- **Turn on camera** and **Turn off camera**;
+- **Share screen** and **Stop sharing**, in the bigger view;
 - **Hang up**.
 
 The small arrow next to each of the first two opens its menu: pick the **Microphone** or **Speaker** and set its volume. The microphone's menu also shows your **Microphone level** and switches between **Voice activity** and **Push to talk**. Both menus lead to **Voice and video settings**.
@@ -67,14 +81,24 @@ Point at **Join** for a hint: "In the call: Bob and Carol", "You're already in a
 - **The pill in the title bar** says **Live · Weekend plans** (the group's name) while you're in a call. Choose it to go back to that group's chat.
 - **The bigger call view** has a picture for each person, with bars for how your connection to them is doing. A green ring shows who's talking, and badges show who has turned their microphone off and who has turned their sound off.
 - **You set each person's volume.** In the bigger view, click someone's picture (or right-click it) and move the slider, from 0% to 200%. It only changes what you hear, and this computer remembers it. **Back to 100%** undoes it.
+- **With cameras on**, the bigger view shows everyone in a grid: their video, or their picture if their camera is off. Click someone's video to see it big, and **Back to the usual view** to return to the grid. Right-click still sets their volume.
 
 If something goes wrong, the bar tells you: "This call is full.", "This call has ended." (you tried to join after the last person left) or "Couldn't reach anyone in the call."
 
-There's no video in group calls yet. For bigger gatherings, voice channels in [communities](/docs/communities) <ComingBadge /> are for more people than a group call.
+For bigger gatherings, voice channels in [communities](/docs/communities) <ComingBadge /> are for more people than a group call.
 
 ## Voice and video settings
 
 **Settings › Voice and video** is where you set up how you sound and what you hear. It's the same on Windows, macOS and Linux, and changes apply to a call that's on straight away.
+
+### Camera
+
+- **Camera**: pick one, or leave **Same as the system**. If the one you picked is unplugged, selfchat uses the system's and says so.
+- **Resolution** and **Frame rate**: **Automatic** sends the best your camera and your connection allow, up to 4K at 60 frames a second. Pick a value to set a limit, for example to save data.
+- **Video encoding** says which kinds of video your graphics card can encode. selfchat uses it when it can, which is smoother and uses less of your computer.
+- **Show preview** shows you, as others will see you. Your camera is only on while the preview shows, and stops when you leave the page.
+
+The first time, your system asks whether selfchat may use the camera. If you said no, selfchat says where to allow it: on Windows, **Settings › Privacy & security › Camera**; on a Mac, **System Settings › Privacy & Security › Camera**.
 
 ### Microphone and speaker
 
@@ -149,9 +173,28 @@ Relayed calls work just as well for privacy; they only add delay. A [relay of yo
 
 Every call leaves a line in the chat, so everyone knows what happened. In a direct chat: "Call, 3:07", **Missed call** or **Declined call**. Missed and declined calls have a **Call back** button. In a group: "Group call, 12:03", "Group call, no answer", "Missed group call" or "Group call declined". If your computer was off when someone called, you see the missed call when it's back.
 
-## Video calls <ComingBadge />
+## Video calls
 
-Video is planned to work the same way: start a call with your camera on, or turn it on during a voice call. Your video would go straight to your friend's device, encrypted like your voice. The video button is already in direct chats, but it's switched off until video arrives in a later update.
+Start a call with **Video call** in a direct chat, or turn your camera on during any call with **Turn on camera**. Your video goes straight to the other devices, encrypted like your voice.
+
+- **In a direct call**, your friend's video fills the bigger view, and yours shows small in a corner. Drag it out of the way if it covers something.
+- **In a group call**, everyone shows in a grid. Click someone's video to see it big.
+- **Quality adjusts by itself.** Video starts as sharp and smooth as your camera, your [settings](#camera) and the connection allow. If the connection struggles, it lowers the sharpness or smoothness first, and your voice always comes first. It goes back up when things improve. In a call of 3 or more, your camera sends at most 720p, because it goes to each person separately.
+- **When someone turns their camera off**, or their video stops arriving, their picture shows again.
+
+## Share your screen
+
+In the bigger call view, **Share screen** shares straight away: your system asks what to share, a whole screen or one window (and a browser tab, where your system offers it). While you share, a bar says **You're sharing your screen** with **Stop sharing**.
+
+The small arrow next to **Share screen** opens its options, which this computer remembers and which apply straight away, even while you share:
+
+- **Resolution**: **As it is**, **4K**, **1440p**, **1080p** or **720p**.
+- **Frame rate**: 60, 30, 15 or 5 frames a second.
+- **Best for**: **Text and detail** keeps writing sharp, for documents and code, and lowers the frame rate first on a slow connection. **Motion and video** keeps it smooth, for videos and games, and lowers the sharpness first.
+
+When someone shares, their screen fills the bigger view, with their camera small beside it if it's on. If two people share at once, the other screen shows under it with everyone else: click it to see it big. **Fill the window** in the corner makes a shared screen or someone's video take your whole screen. A sound plays when someone starts or stops sharing; turn it off under **Screen sharing** in **Settings › Sounds**.
+
+On a Mac, the system asks the first time whether selfchat may record your screen. If you said no, allow it in **System Settings › Privacy & Security › Screen & System Audio Recording**, then open selfchat again.
 
 ## Who can call you
 
@@ -169,7 +212,9 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 
 **When your voice is sent.** With **Voice activity**, selfchat sends your voice while it's louder than the sensitivity, and for 0.3 seconds longer so word endings aren't cut. The automatic sensitivity sits 10 dB above the background noise, kept between -60 and -35 dB. With **Push to talk**, it sends while the key is held and for about a quarter of a second after. The rest of the time, silence is sent in its place.
 
-**Adapting to the connection.** selfchat watches each call's delay, jitter and lost packets, and picks the Opus bitrate to match: from 128 kbps on an excellent connection down to 16 kbps on a poor one, preparing for more loss as the connection gets worse.
+**Adapting to the connection.** selfchat watches each call's delay, jitter and lost packets, and picks the Opus bitrate to match: from 128 kbps on an excellent connection down to 16 kbps on a poor one, preparing for more loss as the connection gets worse. <ComingBadge /> Through iroh's shared public relays, which limit how fast each device may send, an excellent connection is held at the 64 kbps of a good one. Through your own mailbox server's relay there's no such limit, so the voice keeps its full quality.
+
+**Calling a device that's off.** <ComingBadge /> A device that didn't answer gets word of the call on its person's mailboxes, marked as a ring, so their mailbox server wakes it to ring instead of only to collect mail. The call then rings it again every few seconds while it rings, and each device that answers joins the ones that rang. It only does this when something can hold mail for that device: its person's inboxes or mailbox servers.
 
 **Reconnecting.** A connection that has sent nothing for 8 seconds, or that breaks without anyone hanging up, counts as lost. One of the two devices keeps dialling the other for 20 seconds, while the other waits a little longer. If it gets through, the call carries on.
 
@@ -181,7 +226,7 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 
 **Call details** are measured by your own device from its connections. The text you copy numbers the people in a group call instead of naming them, and leaves their addresses out.
 
-**Video** <ComingBadge /> is planned to travel the same way: encoded on your device, sent over the same encrypted connection, direct when possible.
+**Video and screens.** Your camera and screen are captured and encoded by selfchat's own window, with the encoders your computer has: the graphics card's where it has one (NVENC on NVIDIA, Quick Sync on Intel, AMF on AMD, VideoToolbox on a Mac), in software otherwise. Each device tells the others which codecs it can play, and the sender picks the best they all share: AV1, then HEVC, VP9 and H.264, with H.264 or VP8 for anyone on an older version. Encoded frames go over the same encrypted QUIC connection as your voice, each on a stream of its own, so a late frame can be given up without holding up the next one or your voice. If a connection can't keep up, frames are skipped until the next keyframe and the sender lowers the bitrate, then the resolution, and raises them again after a few clean seconds. The status packet says whose camera is on and who is sharing. Video never goes through a server that can see it; a relay, if one is used, sees encrypted packets, now at a video's rate.
 
 **Group calls: a mesh.** A call is a set of connections, one to every other device in it. A direct call is the case with one connection. Every device sends its voice straight to every other device, so no server mixes or forwards anything. That works well for a handful of people, which is why a group call takes up to 5: with 5 people, each device keeps 4 connections open. Bigger gatherings will use voice channels in [communities](/docs/communities), where the community server forwards each person's voice to everyone else in the channel.
 
@@ -190,7 +235,7 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 1. You choose **Voice call** in a group. Your device rings every device of everyone else in the group, once, inside the existing encrypted connections.
 2. Each device that answers connects to you, and to everyone already in the call, with the same path finding as a direct call: hole punching first, a relay only when that fails. Each connection is QUIC with TLS 1.3 between the two devices.
 3. Your voice is encoded once with Opus and sent to each person, so each person gets a copy but your device encodes only once. On your side, each person's voice gets its own jitter buffer and decoder, and the results are mixed into your speaker. The echo canceller listens to that mix, so it cancels everyone's voice, not just one.
-4. Whether your microphone or your sound is off, and "I'm hanging up", travel in the connection's status packet, in direct calls too. That's how the other tiles show their badges.
+4. Whether your microphone or your sound is off, whether your camera is on and whether you're sharing your screen, and "I'm hanging up", travel in the connection's status packet, in direct calls too. That's how the other tiles show their badges. Your video, like your voice, is encoded once and sent to each person.
 5. A late joiner connects to every device already in the call. Hanging up closes your connections and nobody else's, and the call is over when the last device leaves.
 
 **Who's in a call.** Whenever someone joins or leaves, their device sends the whole group an encrypted message saying who's in the call, like any other group message, and repeats it every 20 minutes. The **Join** button and the chat list read from it. A call nobody has mentioned for an hour counts as over, so a call that ended while your computer was off doesn't stay on your screen. This isn't kept across a restart yet; it comes back with the next update.

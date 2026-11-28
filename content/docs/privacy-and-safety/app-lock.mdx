@@ -23,9 +23,9 @@ Instead of typing the PIN, you can unlock with your device's own sign-in, where 
 
 | Device | Unlock with | |
 | --- | --- | --- |
-| **Windows** | **Windows Hello**: your face, fingerprint or Windows PIN. Turn it on in **Settings › App lock**. | Available |
-| **Mac** | Touch ID, or your Mac's password | <ComingBadge /> |
-| **Linux** | Your desktop's own unlock, such as a fingerprint, where it has one | <ComingBadge /> |
+| **Windows** | **Windows Hello**: your face, fingerprint or Windows PIN. Turn on **Use Windows Hello** in **Settings › App lock**. | Available |
+| **Mac** | **Touch ID**, or **your Mac's password** on a Mac without Touch ID. Turn on **Use Touch ID** (or **Use your Mac's password**) in **Settings › App lock**. | Available |
+| **Linux** | **Your computer's password**, or a fingerprint where your system is set up for one. Turn on **Use your computer's password** in **Settings › App lock**. Comes with the .deb and .rpm packages; the AppImage uses the PIN. | Available |
 | **iPhone and iPad** | Face ID or Touch ID, with the phone app | <ComingBadge /> |
 | **Android** | Your fingerprint or face unlock, with the phone app | <ComingBadge /> |
 
@@ -43,7 +43,14 @@ On the lock screen, choose **Forgot your PIN?**, then **Remove selfchat from thi
 
 **While locked**, selfchat keeps running: messages still arrive and your built-in mailbox keeps working.
 
-**Unlocking with your device.** selfchat asks the system to check it's you (Windows Hello on Windows today) and only receives "yes" or "no". Your face, fingerprint and system password never reach selfchat. On a Mac this will be the system's LocalAuthentication (Touch ID or your password); on Linux, polkit or fprintd where the desktop has them; on phones, the platform's own biometric prompt. Where none is available, the PIN is used.
+**Unlocking with your device.** selfchat asks the system to check it's you and only receives "yes" or "no". Your face, fingerprint and system password never reach selfchat.
+
+- **Windows:** Windows Hello (`UserConsentVerifier`), with the prompt over selfchat's window.
+- **Mac:** the system's LocalAuthentication, with the "device owner" policy: Touch ID, or your Mac's password where there's no Touch ID.
+- **Linux:** polkit, through `pkcheck`. The .deb and .rpm packages install a polkit action, `app.selfchat.unlock`, that asks for your own password (`auth_self`) and grants nothing else; polkit goes through PAM, so a system set up for fingerprints (fprintd) offers that instead. An AppImage can't install the action, so it uses the PIN.
+- **Phones:** the platform's own biometric prompt, with the phone app.
+
+Where none is available, the PIN is used.
 
 **Network changes.** selfchat makes a fingerprint (a hash) of your computer's network addresses and compares it with the last one. It never stores or sends the addresses themselves.
 

@@ -31,6 +31,29 @@ Your friends, chats and settings come over to the new computer.
 </Step>
 </Steps>
 
+## Add a phone or tablet <ComingBadge />
+
+The phone scans a QR code instead of you typing anything.
+
+<Steps>
+<Step>
+
+### On a device you already use
+
+Open **Settings › Your devices** and choose **Add a device**. It shows a QR code and the same code as 8 characters, like `H4TP-8WQN`, for 10 minutes.
+
+</Step>
+<Step>
+
+### On the new phone or tablet
+
+Install selfchat and choose **Sign in with your phone or computer**. The camera opens: allow it the first time, then point it at the QR code. Your friends, chats and settings come over.
+
+</Step>
+</Steps>
+
+No camera, or it won't scan? Choose **Type a code instead** and type the 8 characters. **Show a code on this device instead** works the other way round, as for a computer: the phone shows a code and you type it, or scan it with **Scan its code** on another phone, under **Add a device**.
+
 Lost every device? Choose **Sign in with your recovery words** instead. [Recovery words](/docs/privacy-and-safety/recovery-words)
 
 ## See your devices
@@ -56,6 +79,8 @@ Lost every device? Choose **Sign in with your recovery words** instead. [Recover
 2. You type the code on a computer you already use. It finds the new computer, connects over iroh, and proves it knows the code. After 5 wrong tries, the new computer stops listening.
 3. Your computer sends your account (recovery words, friends, chats and settings), encrypted with a key made from the code and both devices' keys, and signs a certificate for the new device.
 4. The new device sends back a key package for each chat, and your computer adds it to every chat's MLS group. It's added to your identity record, so friends send to it too.
+
+**Scanning a QR code** is the same exchange started from the other end: the device that has your account makes the code and shows it, and keeps looking for it on the DHT for 10 minutes. The new device scans it and listens under it, as if it had made the code itself. Both know the code and nobody else does, so the rest is the same. The QR code holds only the 8 characters. The camera is used only while the scanner is on screen.
 
 **Staying in sync.** Your devices tell each other about changes (a setting, a friend, a chat you closed) with small encrypted notes, so they all agree.
 

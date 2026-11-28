@@ -76,7 +76,7 @@ selfchat-server is a single Rust program or Docker image. In mailbox mode it hol
 - **Media** travels on its own iroh connection between the two devices: direct when possible, through a relay otherwise, encrypted end to end either way.
 - **Voice** is Opus in 20 ms packets, sent as unreliable QUIC datagrams so nothing waits on a late packet. A jitter buffer reorders and smooths over losses. Echo cancellation, noise suppression and gain control run on your device, in Rust.
 - **Group calls** of up to 5 people are a mesh: every device sends its voice straight to every other, once to each person, and each person's voice is mixed into your speaker. Who is in the call goes to the group as an encrypted message.
-- **Video** is coming <ComingBadge />.
+- **Video and screen sharing** are encoded by your own device, on its graphics card where it can, in the best codec both sides can play (AV1, HEVC, VP9, H.264 or VP8), and travel over the same encrypted connection as your voice. Quality adjusts to the connection by itself.
 
 [Calls](/docs/calls) has the details.
 
@@ -84,7 +84,7 @@ selfchat-server is a single Rust program or Docker image. In mailbox mode it hol
 
 - **A community is a key, not a server.** It has its own key pair; the server just hosts it, so it can move or be hosted by several.
 - **A signed history.** Every message, edit and moderation action is an event signed by its author and chained to the one before by hash. Servers store and serve the chain, but can't forge, change or drop an event without it showing. Your app checks it.
-- **The server** is selfchat-server in community mode: SQLite or PostgreSQL with full-text search, a REST API and one WebSocket for live updates, and uploads with server-made thumbnails.
+- **The server** is selfchat-community: SQLite or PostgreSQL with full-text search, a REST API and one WebSocket for live updates, and uploads with server-made thumbnails.
 - **Channels aren't end-to-end encrypted**, so the server can offer search, history for new members and moderation. Voice channels are end-to-end encrypted through a media server that forwards audio it can't hear.
 - **Staying online.** Members can run backup servers holding a full copy. A signed list of a community's servers lives on the DHT, so apps can reconnect to the next one if a server disappears.
 

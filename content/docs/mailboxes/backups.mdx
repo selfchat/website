@@ -213,6 +213,8 @@ Otherwise, on the new computer, choose **Sign in with your recovery words**, typ
 
 Then choose **Restore my account**.
 
+Restoring from **My mailbox** asks each of your mailbox servers and uses the newest backup, then tells you when it was made: anything after that isn't in it. If one of your mailbox servers had an older backup than another, you see a warning. Check that server is working.
+
 ### Restore from your backup storage
 
 <Steps>
@@ -284,6 +286,8 @@ A dropped connection or a busy storage is tried again, up to 5 times for each re
 **S3 requests** are signed on your computer with your keys and name only your bucket, which is why a key limited to one bucket works. **Test connection** lists, writes, reads and deletes a small file.
 
 **Restoring, step by step:** you type your recovery words on a new computer; it derives your identity and backup key; it finds the backup (on your mailboxes, listed in your identity record on the DHT, or in the storage folder derived from your words); it downloads it, opens it on your computer, and becomes a new device on your account. Your words are never sent anywhere. A backup up to 1 GB can be restored from a mailbox or storage.
+
+**The backup's time is sealed in.** Each backup records when it was made inside the locked part, so a mailbox server can't pass an older backup off as the latest without it showing. When you restore from your mailboxes, every one of them is asked, each backup is opened on your computer to read its time, and the newest is used. What this can't catch: if every mailbox server you have hands back the same old backup, you see its date, but nothing can tell that a newer one existed. Backups made by versions before this have no time, and restore as before.
 
 **New recovery words.** If you replace your words, backups go to a new folder under the new ones, and once the first has arrived, the backups the old words open are deleted from that storage.
 

@@ -23,13 +23,17 @@ The owner can let others do more. In the group's details, point at someone and c
 
 Anyone with at least one of these shows an **Admin** badge; point at it to see what they may do.
 
+### Hand a group to someone else
+
+The owner can make another member the owner: right-click them in the group's details, or open their **Permissions**, and choose **Transfer ownership…**. After you confirm, they can do everything you could, and you become a member like the others, who can then leave. Everyone's app follows the change; someone on an older version of the app keeps seeing you as the owner until they update.
+
 ## Leave or delete a group
 
 Open the group's details (or right-click the group in your list). At the bottom:
 
-- **Leave group:** it's removed from all your devices, with its messages and files, and the others see you've gone. To come back, someone has to add you again. The owner can't leave; they delete the group instead.
-- **Delete group** (the owner, or someone they allowed): the group and all its messages and files are removed for everyone in it, on all their devices. This can't be undone.
-- **Remove from list:** for a group you were removed from, to take it off your list.
+- **Leave group:** it's removed from all your devices, with its messages and files, and the others see you've gone. To come back, someone has to add you again. The owner can't leave: they hand the group to someone else first (see above), or delete it.
+- **Delete group** (the owner, or someone they allowed): the group ends for everyone in it, and goes from all your devices with its messages and files. This can't be undone. The dialog closes straight away and a note at the bottom of the window says when it's done, or what went wrong with **Try again**. The others see who deleted it ("Alice deleted this group") and can still read what was said until they remove it.
+- **Remove from list:** for a group you were removed from, or one someone deleted, to take it off your list with its messages and files.
 
 Each one asks first.
 
@@ -63,6 +67,23 @@ A file someone sends you shows as what its name says it is. One that claims to b
 | Two coloured ticks | **Read** |
 | Red | **Not sent**: choose **Resend** |
 
+In a group, a message shows as **Read** once everyone in it has read it.
+
+### See who has it and who read it
+
+Right-click one of your messages (or press and hold it on a touch screen) and choose **Message info**. In a group you see:
+
+- **Read by**: each person, with when they read it, newest first.
+- **Delivered to**: people whose device has it but who haven't read it yet, with when it arrived.
+- **Waiting**: people it hasn't reached yet. **On their mailbox server** means it's waiting there until their device comes online.
+
+In a direct chat you see the two times for your friend: **Delivered** and **Read**, or **Not yet**. The panel updates while it's open.
+
+What it can't tell you:
+
+- Only the device you sent from knows the times for each person. Your other devices, and messages sent before your app had **Message info**, show only the message's overall status.
+- Someone who hasn't approved your friend request never shows as having read it: their app doesn't send read receipts until they do.
+
 ## Links
 
 Paste a link and your message gets a preview: the page's title and picture, or a playable video for YouTube. A link straight to a picture shows the picture. A link to a GIF or a video file (an .mp4 or the like) is downloaded and sent as a file, so it plays in the chat; if your message is only that link, the file goes instead of it.
@@ -84,6 +105,10 @@ From a chat's menu (or right-click it in the list):
 
 Press **Ctrl K** (**⌘ K**) to jump to any chat or friend, or use the search button in a chat to find its messages and files.
 
+## Get back to the newest messages
+
+When you scroll back through a chat, or go to an older message from a reply, a pin or search, a button at the bottom says **You're viewing older messages · Jump to latest**. If new messages arrive while you're up there, it says **New messages · Jump to latest** instead. Click it, or press **Ctrl J** (**⌘ J**, also in **View** on a Mac), or **End** while the message box is empty.
+
 <UnderTheHood>
 
 **Every chat is an encryption group.** Each chat, even a direct chat with one friend, is an MLS group (Messaging Layer Security, RFC 9420). Every device of every person in it is a member with its own keys: if Alice has two computers and Bob has one, the chat has three members. Adding or removing a device or a person changes the group's keys, so a removed device can't read anything new. MLS also rotates keys as you talk, so a key stolen today doesn't unlock yesterday's messages.
@@ -96,12 +121,16 @@ Press **Ctrl K** (**⌘ K**) to jump to any chat or friend, or use the search bu
 4. For a device that's offline, it leaves a sealed copy on that person's mailbox. If they have no mailbox, it keeps the message and retries, backing off gradually. Your friends' apps are told when you come back online, so waiting messages go at once.
 5. Each device sends back a receipt, which is how your ticks change to **Delivered** and **Read**.
 
+**Message info.** When you send a message, your device starts a row for each person it's going to, in its own encrypted database. When one of their devices takes the message, or their mailbox server holds it for them, your device gets a delivery result and fills in the time; the first of their devices counts. Their read receipt says "read up to here", so it fills in every earlier message of yours in that chat at once. Nothing new is sent to anyone: it only uses the delivery results and read receipts that already make your ticks work. The rows stay on the device you sent from.
+
 **Everything else is a message too.** Reactions, replies, edits, deletions, pins and typing are small encrypted messages of their own, sent the same way. **Delete for everyone** sends a deletion that your friends' apps follow; it can't reach a copy someone already saved elsewhere.
 
 **Link previews.** Your device fetches the page when you send, reads its title, description and picture (Open Graph tags), shrinks the picture, and attaches the preview to the encrypted message. Your friends' apps never contact the site, so it can't see who read your link.
 
 **Search** runs on your device, over your own encrypted database. Nothing is indexed anywhere else.
 
-**Leaving and deleting.** No server decides who's in a group, so these are messages inside the group, checked by every member's app. **Delete group** sends a "group deleted" message; each member's app checks the sender is the owner or was given **Delete the group for everyone**, then drops the group: its messages, files and MLS keys, and it ignores anything more from it. **Leave group** sends a "left" message and drops the group on your devices. The others take you off the member list, and a device allowed to remove people commits your devices' removal, so the group's keys change and nothing new reaches you. Older versions of the app don't know these messages, so someone on one keeps the group until they update.
+**Leaving and deleting.** No server decides who's in a group, so these are messages inside the group, checked by every member's app. **Delete group** sends a "group deleted" message; each member's app checks the sender is the owner or was given **Delete the group for everyone**, then ends the group: it throws away the group's MLS keys, ignores anything more from it, and marks it ended, remembering who deleted it. The messages and files stay on each member's devices until they choose **Remove from list**. Your own devices drop the group entirely, as before. Members on older versions of the app drop it entirely, as before, without saying who deleted it. **Leave group** sends a "left" message and drops the group on your devices. The others take you off the member list, and a device allowed to remove people commits your devices' removal, so the group's keys change and nothing new reaches you. Older versions of the app don't know these messages, so someone on one keeps the group until they update.
+
+**Transferring ownership.** Who owns a group travels in the group's details, which the owner's app sends to everyone whenever they change (its name, members and permissions). Each member's app accepts a new owner only from the current owner, and only if the new owner is in the group, so nobody else can claim it and an old owner can't take it back. The new owner's permissions entry is dropped, since the owner may do everything.
 
 </UnderTheHood>
