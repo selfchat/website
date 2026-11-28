@@ -83,7 +83,7 @@ The server's log (`journalctl -u selfchat` or `docker compose logs`) shows `rela
 
 ### Let the app find it
 
-selfchat looks at what your mailbox servers can do when it opens and every hour after. Restart selfchat to pick the relay up straight away. Nothing else to set.
+selfchat looks at what your mailbox servers can do when it opens and every hour after. Restart selfchat to pick the relay up straight away. Nothing else to set. A server's page then shows **Your relay** as **On** under **What it does**; until it has a web address, it says **Not set up** and how to fix that.
 
 </Step>
 </Steps>
@@ -94,6 +94,12 @@ Start a call that goes through a relay and open **Call details**. **Route** says
 
 Your devices keep iroh's public relays as a fallback, and use whichever answers fastest. A call that can connect directly still does: a relay is only for when it can't.
 
+<Coming>
+**Your relay takes over while it answers.** Once a minute, selfchat checks the relays your mailbox servers run. While one answers, the shared public relays are set aside and your own relay is the one friends reach you through. If none answers, the public relays come back, so you're never left without one. Friends on a public relay can still reach you.
+
+**Calls keep their full quality.** Through the shared public relays, a call's voice is held at a lower bitrate, because those relays limit how fast each device may send. Through your own server's relay there's no such limit, so the voice stays at full quality.
+</Coming>
+
 <UnderTheHood>
 
 **What runs.** With `SELFCHAT_RELAY_HOSTNAME` set, selfchat-server also starts an iroh relay (`iroh-relay`) inside the same program. It listens on port 80 (plain HTTP, for checks) and 443 (HTTPS), changeable with `SELFCHAT_RELAY_HTTP_PORT` and `SELFCHAT_RELAY_HTTPS_PORT`.
@@ -102,8 +108,8 @@ Your devices keep iroh's public relays as a fallback, and use whichever answers 
 
 **Ports without root.** The server runs as its own `selfchat` user. The system service and the Docker image give it one extra permission (`CAP_NET_BIND_SERVICE`) so it can open ports below 1024, and nothing else.
 
-**How your apps use it.** Your apps ask each mailbox server what it can do when they open and every hour. A server with a relay says so, and your apps add it to their list of relays, next to iroh's. Each device picks as its home relay whichever answers fastest, and friends reaching that device go through it too.
+**How your apps use it.** Your apps ask each mailbox server what it can do when they open and every hour. A server with a relay says so, and your apps add it to their list of relays, next to iroh's. Each device picks as its home relay whichever answers fastest, and friends reaching that device go through it too. <ComingBadge /> While one of your own relays answers (checked once a minute at its `/ping`), the shared public relays are set aside, and come back if none does. A device always dials the other device's own relay, so friends on a public relay still reach you.
 
-**What the relay sees.** Everything through it is encrypted end to end (QUIC with TLS 1.3, keyed to each device), so it passes bytes along without being able to read messages or hear calls. It does see which devices' keys are talking and how much, like any relay. Each connected app is limited to 4 MiB a second, so one can't use up the server.
+**What the relay sees.** Everything through it is encrypted end to end (QUIC with TLS 1.3, keyed to each device), so it passes bytes along without being able to read messages or hear calls. It does see which devices' keys are talking and how much, like any relay. Each connected app is limited to 4 MiB a second, so one can't use up the server. <ComingBadge /> That limit is the server's own: a call through your relay isn't held to a lower voice bitrate, as it is through the shared public relays.
 
 </UnderTheHood>
