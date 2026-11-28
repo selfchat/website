@@ -7,6 +7,12 @@ description: Choose which sounds play, use your own message sound, and keep thin
 
 When a message arrives while selfchat is in the background, you get a notification and the taskbar button flashes (the Dock icon bounces on a Mac). Click the notification to open the chat. Friend requests stay quiet on purpose.
 
+## When selfchat is closed on a phone <ComingBadge />
+
+<Coming>
+On Android, with a mailbox server, **Settings › Running in the background › Stay connected in the background** will keep one quiet connection to that server instead of running the whole network, which uses less battery. Your mailbox server tells the phone the moment a message or call arrives, so messages still show up straight away with selfchat closed. Without a mailbox server, nothing changes. Opening selfchat hands the connection back to the app.
+</Coming>
+
 ## Sounds
 
 **Settings › Sounds** has two groups, **Messages** and **Calls**. Each sound has a switch and a **Play** button to hear it first.
@@ -15,7 +21,7 @@ When a message arrives while selfchat is in the background, you get a notificati
 - **Mentions**: a brighter chime when someone @-mentions you, even in a muted chat.
 - **Chat you're reading**: one quiet note for messages in the chat you have open. Off until you turn it on.
 - **Not sent**: a low note if one of your messages couldn't be sent.
-- **Ringtone** and **Ringing volume** for calls, and **Ring on Do not disturb** if you want calls to ring anyway.
+- **Ringtone** and **Ringing volume** for calls, and **Ring on Do not disturb** if you want calls to ring anyway. <ComingBadge /> On Android, a call to a closed phone rings with this ringtone too, and stays quiet on Do not disturb unless **Ring on Do not disturb** is on. [Calls](/docs/calls#when-their-devices-are-off)
 - **No answer or declined**: a falling phrase when nobody answers, and a short double tone when they decline or are on another call.
 - **Connection lost and back**: a low falling tone when a call drops because the connection was lost.
 - **Missed call**: a lower version of the message chime, with a notification. Quiet on Do not disturb and in muted chats.

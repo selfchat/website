@@ -15,11 +15,23 @@ Open your direct chat with them and choose **Voice call** at the top, or **Video
 - **While it rings**, the bar at the top of the chat says **Ringing…**. If nobody answers within 45 seconds, it stops.
 - **If they're already on a call**, you're told they're busy.
 
+### When their devices are off <ComingBadge />
+
+<Coming>
+If none of your friend's devices answer, selfchat won't give up at once. You leave word of the call on your friend's mailbox servers, which wake their phone to ring, and the call keeps ringing while it wakes. The phone answers one of the rings that follow. This works when something can hold mail for them, such as a mailbox server; if nothing can, the call fails at once, as before.
+</Coming>
+
 ## When someone calls you
 
 A bar appears at the top of selfchat with **Answer** and **Decline**, and your ringtone plays. If selfchat is in the background, you get a notification too.
 
 In **Do not disturb**, calls don't ring, unless you turn on **Ring on Do not disturb** in **Settings › Sounds**. That's also where you choose your **Ringtone** and **Ringing volume**.
+
+### On a closed Android phone <ComingBadge />
+
+<Coming>
+When your mailbox server wakes your phone for a call, a ringing notification shows over the lock screen with **Decline** and **Open**, and plays your selfchat ringtone from **Settings › Sounds**. Choose **Open** to answer in selfchat. It's quiet on Do not disturb, unless **Ring on Do not disturb** is on.
+</Coming>
 
 ## During a call
 
@@ -200,7 +212,9 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 
 **When your voice is sent.** With **Voice activity**, selfchat sends your voice while it's louder than the sensitivity, and for 0.3 seconds longer so word endings aren't cut. The automatic sensitivity sits 10 dB above the background noise, kept between -60 and -35 dB. With **Push to talk**, it sends while the key is held and for about a quarter of a second after. The rest of the time, silence is sent in its place.
 
-**Adapting to the connection.** selfchat watches each call's delay, jitter and lost packets, and picks the Opus bitrate to match: from 128 kbps on an excellent connection down to 16 kbps on a poor one, preparing for more loss as the connection gets worse.
+**Adapting to the connection.** selfchat watches each call's delay, jitter and lost packets, and picks the Opus bitrate to match: from 128 kbps on an excellent connection down to 16 kbps on a poor one, preparing for more loss as the connection gets worse. <ComingBadge /> Through iroh's shared public relays, which limit how fast each device may send, an excellent connection is held at the 64 kbps of a good one. Through your own mailbox server's relay there's no such limit, so the voice keeps its full quality.
+
+**Calling a device that's off.** <ComingBadge /> A device that didn't answer gets word of the call on its person's mailboxes, marked as a ring, so their mailbox server wakes it to ring instead of only to collect mail. The call then rings it again every few seconds while it rings, and each device that answers joins the ones that rang. It only does this when something can hold mail for that device: its person's inboxes or mailbox servers.
 
 **Reconnecting.** A connection that has sent nothing for 8 seconds, or that breaks without anyone hanging up, counts as lost. One of the two devices keeps dialling the other for 20 seconds, while the other waits a little longer. If it gets through, the call carries on.
 
