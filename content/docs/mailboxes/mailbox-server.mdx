@@ -62,7 +62,7 @@ Use the host's network (**host** network mode) if your NAS offers it, so the app
 <Tab value="Docker Compose">
 
 ```sh
-curl -fsSLO https://github.com/selfchat/server-releases/releases/latest/download/docker-compose.yml
+curl -fsSLO https://github.com/selfchat/mailbox-server-releases/releases/latest/download/docker-compose.yml
 docker compose up -d
 docker compose exec selfchat selfchat-server pair
 ```
@@ -145,6 +145,6 @@ selfchat-server backup list     # its backups
 
 **Its own backups.** Once a day it makes an encrypted backup of its data in `/var/lib/selfchat-backups`, and can also copy it to S3-compatible storage, SFTP or WebDAV.
 
-**Settings** go in `/etc/selfchat/selfchat.env` (installer) or the container's environment. The [server reference](https://github.com/selfchat/server/blob/main/docs/mailbox-server.md) lists every option.
+**Settings** go in `/etc/selfchat/selfchat.env` (installer) or the container's environment. The [server reference](https://github.com/selfchat/mailbox-server/blob/main/docs/mailbox-server.md) lists every option.
 
 </UnderTheHood>

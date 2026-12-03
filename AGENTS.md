@@ -3,7 +3,7 @@
 This repository is selfchat's landing page (`/`) and its guides (`/docs`),
 built with Next.js and [Fumadocs](https://fumadocs.dev) and exported as a
 static site (`next build` writes `out/`). The app is in selfchat/client and
-the server in selfchat/server; this site explains both to the people who use
+the server in selfchat/mailbox-server; this site explains both to the people who use
 them.
 
 ## Writing the docs
@@ -20,7 +20,7 @@ writing or changing any page.** The short version:
   one-paragraph summary: walk through what happens step by step, what each
   party (your device, a friend, a relay, a mailbox, a server) can and can't
   see, where things are stored, and why it's built that way. Check every
-  claim in the code (selfchat/client `crates/selfchat-core`, selfchat/server
+  claim in the code (selfchat/client `crates/selfchat-core`, selfchat/mailbox-server
   `crates/selfchat-proto`); don't guess numbers or algorithms.
 - **One task per page**, titled with what people want to do or know: "Run a
   mailbox server", "App lock", not "Configuration" or "Advanced".
@@ -43,7 +43,7 @@ writing or changing any page.** The short version:
 
 ## Keeping the docs up to date
 
-- When a selfchat/client or selfchat/server pull request changes something
+- When a selfchat/client or selfchat/mailbox-server pull request changes something
   people see or do, open a pull request here in the same session that updates
   the affected pages (or adds one), and link the two.
 - New page: add it to the folder's `meta.json` so it shows in the sidebar.

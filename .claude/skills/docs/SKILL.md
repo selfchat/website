@@ -53,7 +53,7 @@ Rules:
    - **why** it's built this way, and what it doesn't protect against.
    Every number and algorithm comes from the code, not memory:
    `crates/selfchat-core` in selfchat/client and `crates/selfchat-proto`,
-   `crates/selfchat-node` in selfchat/server (module docs at the top of each
+   `crates/selfchat-node` in selfchat/mailbox-server (module docs at the top of each
    file are the quickest source).
 3. **Steps are numbered and exact.** Use `<Steps>`/`<Step>` for anything done in
    order. Each step starts with a short heading (`###`).
