@@ -19,6 +19,16 @@ A community lives on a **community server**: the same selfchat-server program th
 - **Roles** like **owner** and **moderator**, plus any you make ("Artists", "Team"), each with its own colour and permissions.
 - **Invites**: a link that brings someone in with one click.
 
+## In a channel
+
+A channel works like a chat: reply, react, edit and delete your messages, and @-mention people, who get a notification even when the channel is muted for them. You can send **files, pictures and GIFs** the same way as in a chat: attach them, drop them on the window or paste them, up to 10 at a time and 100 MB each.
+
+**Owners and moderators can pin messages.** Click the pin at the top of a channel to see what's pinned in it.
+
+<UnderTheHood>
+A file sent in a channel is uploaded to the community server, which keeps it with its message and deletes it when the message or channel is deleted. Like channel messages, files aren't end-to-end encrypted: the server can read them. selfchat fetches a channel's files from the server when it shows them, and keeps them only until you close the app, encrypted with a key that's never written to disk.
+</UnderTheHood>
+
 Communities appear as tabs at the top of selfchat, next to **Direct messages**, and each one shows which server it's on.
 
 ## Join a community
@@ -37,6 +47,7 @@ Communities work differently from your chats, and it's worth knowing how:
 | **Search** | On your devices | On the server, across the whole community |
 | **Moderation** | People in the chat | Moderators, with the server's help |
 | **Where messages live** | On your devices | On the community server (and its backup servers) |
+| **Files and pictures** | End-to-end encrypted, on your devices | On the community server |
 | **Voice** | End-to-end encrypted calls | End-to-end encrypted voice channels |
 
 Channels aren't end-to-end encrypted, because the server needs to read them to offer search, to show history to people who join later, and to let moderators remove messages. Every message is still **signed** by whoever wrote it, so a server can't fake or change what someone said without it showing.
