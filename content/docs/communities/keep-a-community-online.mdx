@@ -17,7 +17,9 @@ If the main server goes away, the owner can choose **Make this the main server**
 
 ## If the server goes offline
 
-Your app notices, finds the community's other servers, and reconnects to the next one by itself. You see a short **Reconnected** message, and keep talking.
+When a community's server stops answering, its picture in your list of communities turns grey with a red cross. You can still open it: it says **This community isn't responding**, because its server may be offline or down for maintenance. Messages you'd already loaded stay on screen, but you can't send until the server is back. Choose **Try again** to check straight away; your app also keeps checking by itself, and the community comes back as soon as its server does.
+
+With backup servers <ComingBadge />, your app will instead find the community's other servers and reconnect to the next one by itself. You'll see a short **Reconnected** message, and keep talking.
 
 ## Nothing can be quietly changed
 
@@ -26,6 +28,8 @@ Every message in a community is signed by the person who wrote it, and each one 
 <UnderTheHood>
 
 **Copies anyone can serve.** Because the community's history is a chain of signed events, any server can hold a full copy and serve it, and members' apps can check every event themselves. A backup server doesn't need to be trusted to be honest, only to be online.
+
+**Noticing a server is gone.** Your app keeps one live connection to each community server you're in, which brings new messages and typing as they happen. When that connection drops, the app asks the server for each of its communities again; if the server doesn't answer within 8 seconds, the community shows as not responding. Every 15 seconds the app tries to connect again, and the moment it does, it catches up on everything it missed and the community opens as usual.
 
 **Finding the servers.** The community publishes a list of the servers that host it, signed with the community key, to the Mainline DHT, the same public directory accounts use to list their devices. When a server stops answering, your app looks the community up, checks the list's signature, and connects to the next server on it. Members' apps help republish the signed list, so it stays findable even while the main server is down.
 
