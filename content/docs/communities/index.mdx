@@ -48,9 +48,9 @@ Communities work differently from your chats, and it's worth knowing how:
 | **Moderation** | People in the chat | Moderators, with the server's help |
 | **Where messages live** | On your devices | On the community server (and its backup servers) |
 | **Files and pictures** | End-to-end encrypted, on your devices | On the community server |
-| **Voice** | End-to-end encrypted calls | End-to-end encrypted voice channels |
+| **Voice** | End-to-end encrypted calls | Voice channels, through the community server |
 
-Channels aren't end-to-end encrypted, because the server needs to read them to offer search, to show history to people who join later, and to let moderators remove messages. Every message is still **signed** by whoever wrote it, so a server can't fake or change what someone said without it showing.
+Channels and voice channels aren't end-to-end encrypted. In a voice channel your voice goes to the community server, which passes it on to everyone else, so whoever runs the server could listen. Channels aren't either, because the server needs to read them to offer search, to show history to people who join later, and to let moderators remove messages. Every message is still **signed** by whoever wrote it, so a server can't fake or change what someone said without it showing.
 
 <Callout title="For anything private, use a direct chat or group">
 Treat a community channel like a club noticeboard: fine for the club, not for secrets. Your direct chats and groups stay end-to-end encrypted, wherever you meet people.
@@ -79,7 +79,7 @@ Private channels, encrypted so even the server can't read them, are being consid
 
 **Accounts.** You join with your selfchat identity, so moderators and other members see the same you everywhere. A community server can also give out its own accounts (one per server, passwords hashed with Argon2id) for people in a web browser; those can be linked to a selfchat identity later.
 
-**Voice channels** run on a media server that sits next to the community server. Each person sends their audio once, and the media server passes it to everyone else in the channel, which scales to far more people than a group call. Voice is end-to-end encrypted with a key the media server never gets, so it forwards audio it can't listen to. The community server only hands out short-lived tokens that say who may join which voice channel.
+**Voice channels** go through the community server, over the same encrypted connection as everything else. Each person sends their audio to the server once, and the server passes it to everyone else in the channel, which scales to far more people than a group call. The connection is encrypted (QUIC with TLS 1.3, and the app checks the server's key), so nobody between you and the server can listen, but the server itself handles the audio and could. Call details says so: in a voice channel the route reads "Through the community server", and it doesn't show the server's address.
 
 **Why channels aren't end-to-end encrypted.** End-to-end encryption means the server can't read anything, so it couldn't search, show history to new members, or help moderators, which are what make big communities work. The signed history keeps the server honest about *what* was said; it just isn't secret from the server. Optional encrypted private channels, using the same MLS encryption as groups, would trade those features away for privacy.
 
