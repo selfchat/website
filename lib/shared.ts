@@ -28,7 +28,7 @@ export const appStores: { ios: string | null; android: string | null } = {
   android: null,
 };
 /** The latest server downloads. */
-export const serverDownloadUrl = 'https://github.com/selfchat/server-releases/releases/latest';
+export const serverDownloadUrl = 'https://github.com/selfchat/mailbox-server-releases/releases/latest';
 
 const getImageUrl = createGetUrl(docsImageRoute);
 
