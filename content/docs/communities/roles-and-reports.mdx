@@ -1,0 +1,107 @@
+---
+title: Roles, permissions and reports
+description: Decide who can do what in your community, channel by channel, and deal with what people report.
+---
+
+<Coming>
+Communities are planned after calls. This page describes how roles, permissions and reports will work; details may change before they're released.
+</Coming>
+
+A community's **roles** decide what people in it may do: who can post, who can delete other people's messages, who can make invites. You give people roles, and you can change what a role allows in one channel or category without changing it everywhere.
+
+## Roles
+
+Every community has two roles to start with:
+
+- **everyone**, which every member has. It decides what a new member may do: see channels, send messages and files, react, join voice channels and talk, and invite people.
+- **Moderators**, who may also delete and pin other people's messages, see reports, mention everyone, manage channels, turn off others' microphones, move people between voice channels, and remove or ban people.
+
+The **owner**, who created the community, is above every role and may do everything.
+
+You can make as many other roles as you like ("Artists", "Team", "Helpers"), each with a name, a colour and its own permissions. Someone with several roles may do everything any of their roles allows.
+
+**Roles have an order.** Higher roles come first in the list, and you can only change roles below your highest one, or give and take them. A moderator can't remove an owner, or someone with a role above theirs. Someone's name takes the colour of their highest role that has one.
+
+<Steps>
+<Step>
+### Open Roles
+In a community, open its menu and choose **Roles** (or **Community settings › Roles**).
+</Step>
+<Step>
+### Make a role
+Click **Create role**, give it a name and a colour, and switch on what it may do. Turn on **Show separately in the members list** if people with this role should be listed under its name.
+</Step>
+<Step>
+### Put roles in order
+Drag roles up or down, or move one with the arrow keys. The higher a role, the more it can change.
+</Step>
+<Step>
+### Give it to people
+Click someone's name, choose **Roles**, and tick the roles they should have.
+</Step>
+</Steps>
+
+### What a role can allow
+
+| Permission | What it lets people do |
+| --- | --- |
+| **See channels** | See channels and read their messages. |
+| **Send messages** | Write in channels. |
+| **Send files** | Send pictures, videos and other files. |
+| **Add reactions** | React to messages with emoji. |
+| **Mention everyone** | Notify every member at once. |
+| **Manage messages** | Delete and pin other people's messages, and see reports. |
+| **Join voice channels** | Go into voice channels and listen. |
+| **Talk** | Be heard in voice channels. |
+| **Turn off others' microphones** | Silence someone in a voice channel. |
+| **Move people** | Move someone to another voice channel. |
+| **Manage channels** | Add, change, move and delete channels and categories, and choose who can do what in them. |
+| **Manage roles** | Make and change roles below their own, and give them to people. |
+| **Invite people** | Make invite links. |
+| **Remove people** | Remove people whose roles are below theirs. |
+| **Ban people** | Remove people for good, so they can't join again. |
+| **Manage the community** | Everything, everywhere, like the owner (but they can't remove the owner). |
+
+## Permissions in a channel or category
+
+Sometimes one channel needs different rules: an announcements channel only some people can post in, or a channel only the team can see. Open the channel's or category's menu and choose **Permissions**.
+
+Add a role or a person, then set each permission to **Allowed**, **Not allowed** or **Same as their roles**. Anything you leave as **Same as their roles** follows the community's roles.
+
+A channel inside a category follows the category's permissions until you give the channel its own. So making a category private makes every channel in it private, too.
+
+Some examples:
+
+- **An announcements channel:** set **Send messages** to **Not allowed** for **everyone**, and **Allowed** for **Moderators**.
+- **A team-only channel:** set **See channels** to **Not allowed** for **everyone**, and **Allowed** for your team's role. People who can't see a channel don't see it in the list, its messages, or who's in it if it's a voice channel.
+
+## Report a message or a person
+
+If someone posts something they shouldn't, you can tell the community's moderators:
+
+- **A message:** open the message's menu and choose **Report message**.
+- **A person:** click their name and choose **Report to** and the community's name.
+
+Say what's wrong if you like (a few words help), and tick **Block Bob too** (with their name) if you don't want to hear from them again. The moderators see what you reported, who sent it, your reason, and that it was you. The person you reported isn't told.
+
+## Deal with reports
+
+People who may **Manage messages** see reports in the community's menu under **Reports** (or **Community settings › Reports**). Each report shows who reported what, in which channel, and why. From there you can go to the channel, remove the person, or choose **Done** once it's dealt with, which takes it off the list for every moderator.
+
+<UnderTheHood>
+**One set of rules, in two places.** What someone may do is worked out by one function in selfchat's shared protocol code (`selfchat-proto`, `community_roles::permissions`). The community server uses it to check every request, and the app uses it only to hide buttons you can't use. Hiding a button is never what stops you: the server refuses anything your roles don't allow.
+
+**How a permission is decided,** lowest first:
+1. The permissions of every role you have, together, including **everyone**.
+2. The channel's (or its category's) setting for **everyone**.
+3. Its settings for your other roles: "Not allowed" first, then "Allowed", so any of your roles allowing something wins.
+4. Its setting for you, by name.
+
+**Manage the community** allows everything everywhere, and without **See channels** in a channel nothing else is allowed there. The owner may always do everything.
+
+**What a server sends you.** The community server keeps a view of what each person can see. Messages, edits, reactions, typing and voice activity in a channel you can't see aren't sent to you at all, and a channel that becomes hidden from you is taken off your list. Reports are only sent to people who may manage messages.
+
+**What reports contain.** Channel messages aren't end-to-end encrypted, so the community server already has the message: a report names it, the person who sent it, who reported it and the reason (up to 1,024 characters). They're kept on the community server until a moderator marks them done. Each person can send up to 10 reports a minute.
+
+**Blocking** happens on your devices, not on the server: it's the same block as in [Blocking and ignoring](/docs/privacy-and-safety/blocking-and-ignoring), so it applies to that person everywhere in selfchat.
+</UnderTheHood>

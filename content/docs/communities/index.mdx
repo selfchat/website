@@ -23,13 +23,25 @@ A community lives on a **community server**: the same selfchat-server program th
 
 A channel works like a chat: reply, react, edit and delete your messages, and @-mention people, who get a notification even when the channel is muted for them. You can send **files, pictures and GIFs** the same way as in a chat: attach them, drop them on the window or paste them, up to 10 at a time and 100 MB each.
 
-**Owners and moderators can pin messages.** Click the pin at the top of a channel to see what's pinned in it.
+**Moderators can pin messages,** and anyone whose role lets them [manage messages](/docs/communities/roles-and-reports). Click the pin at the top of a channel to see what's pinned in it.
 
 <UnderTheHood>
 A file sent in a channel is uploaded to the community server, which keeps it with its message and deletes it when the message or channel is deleted. Like channel messages, files aren't end-to-end encrypted: the server can read them. selfchat fetches a channel's files from the server when it shows them, and keeps them only until you close the app, encrypted with a key that's never written to disk.
 </UnderTheHood>
 
-Communities appear as tabs at the top of selfchat, next to **Direct messages**, and each one shows which server it's on.
+Communities appear in a column at the side of selfchat, below **Direct messages**, and each one shows which server it's on.
+
+## Folders and finding a community
+
+Once you're in a few communities, keep them tidy with **folders**. Right-click a community (or open its menu) and choose **Add to folder › New folder…**, then name the folder and pick a colour. Add more communities the same way, and drag communities and folders into the order you like. A folder's menu lets you rename it, change its colour, mark or mute everything in it, or **Take everything out**.
+
+To jump to a community by name, press **Ctrl+Shift+K** (**⌘⇧K** on a Mac), or choose **Edit › Find a community…** from the menu bar on a Mac, and start typing. It finds communities inside folders too.
+
+Folders are only for you: communities never see them, and they follow you to your other devices.
+
+<UnderTheHood>
+Your folders and their order are kept in your settings on your devices, and sent to your other devices as an encrypted note to yourself, the same way your other settings move between them. If you change them on two devices at once, the newest change wins. Communities and community servers never see them.
+</UnderTheHood>
 
 ## Join a community
 
@@ -71,6 +83,9 @@ Private channels, encrypted so even the server can't read them, are being consid
 <Cards>
   <Card title="Create a community" href="/docs/communities/create-a-community">
     Run one on this computer, on a server of your own, or on a friend's server.
+  </Card>
+  <Card title="Roles, permissions and reports" href="/docs/communities/roles-and-reports">
+    Decide who can do what, channel by channel, and deal with what people report.
   </Card>
   <Card title="Keep a community online" href="/docs/communities/keep-a-community-online">
     Backup servers, signed history, and what happens if a server goes away.
