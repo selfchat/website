@@ -29,6 +29,20 @@ A channel works like a chat: reply, react, edit and delete your messages, and @-
 A file sent in a channel is uploaded to the community server, which keeps it with its message and deletes it when the message or channel is deleted. Like channel messages, files aren't end-to-end encrypted: the server can read them. selfchat fetches a channel's files from the server when it shows them, and keeps them only until you close the app, encrypted with a key that's never written to disk.
 </UnderTheHood>
 
+## In a voice channel
+
+Click a voice channel to join it, and anyone already there can hear you. A voice channel takes any number of people: in a big one, you hear the few people talking loudest at any moment, so it stays clear however many are listening. A channel can also have a limit, set in its settings as **Most people at once**; it then shows how full it is, like "3/10", next to its name.
+
+Right-click someone in a voice channel to change their **Volume…** or **Mute for you**. Both only change what you hear.
+
+If your connection drops, selfchat joins the same voice channel again by itself for up to 30 seconds, and your call shows that it's reconnecting.
+
+Moderators can turn someone's microphone off, move them to another voice channel, or take them out of voice. See [Roles, permissions and reports](/docs/communities/roles-and-reports#in-voice-channels).
+
+<UnderTheHood>
+Each packet of your voice says how loud it is, so the community server can pick the loudest few people talking (four at a time) without decoding the audio, and passes only their voices on to each listener. Someone talking keeps their place while they keep talking, and a new voice takes the quietest place only when it's clearly louder, so voices don't cut in and out. However many people are in a channel, each listener receives at most four voices. Nothing is sent to someone with their sound off, and nothing from someone whose microphone is off is passed on. A channel's limit can be up to 99; people who may move others can still join when it's full.
+</UnderTheHood>
+
 Communities appear in a column at the side of selfchat, below **Direct messages**, and each one shows which server it's on.
 
 ## Folders and finding a community
