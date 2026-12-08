@@ -36,7 +36,7 @@ Please don't open an issue: report it privately from the
 | [community-server](https://github.com/selfchat/community-server) | The community server |
 | [gif-relay](https://github.com/selfchat/gif-relay) | The GIF relay |
 | [website](https://github.com/selfchat/website) | The landing page and guides (you are here) |
-| [client-releases](https://github.com/selfchat/client-releases), [mailbox-server-releases](https://github.com/selfchat/mailbox-server-releases), [community-server-releases](https://github.com/selfchat/community-server-releases) | Downloads, built from the source by GitHub Actions |
+| [client-releases](https://github.com/selfchat/client-releases), [mailbox-server-releases](https://github.com/selfchat/mailbox-server-releases), [community-server-releases](https://github.com/selfchat/community-server-releases) | Copies of the downloads, for apps and servers from before downloads moved to each repository's own releases page |
 
 ## Licence
 

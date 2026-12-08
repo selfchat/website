@@ -17,7 +17,7 @@ Download the file ending in **`x64-setup.exe`**, open it, and follow the steps. 
 </Tab>
 <Tab value="macOS">
 
-Download the **`universal.dmg`** (it works on Apple silicon and Intel Macs), open it, and drag selfchat into **Applications**. Then open it from Applications or Launchpad.
+Download the **`aarch64.dmg`** for a Mac with Apple silicon (M1 or later), or the **`x64.dmg`** for a Mac with an Intel processor (Apple menu › About This Mac shows which you have). Open it and drag selfchat into **Applications**. Then open it from Applications or Launchpad.
 
 </Tab>
 <Tab value="Linux">
@@ -39,7 +39,7 @@ When you close the window, selfchat keeps running in the tray (the menu bar on a
 
 **How the app is built.** selfchat is a Rust program with a web-view interface, built with Tauri. Everything that matters for your privacy (keys, encryption, storage, networking) runs in the Rust core; the interface you see only displays what the core gives it. Using the system's own web view, rather than shipping a browser, keeps the download small and memory use low.
 
-**Where it comes from.** Every version is built from source by an automated build in the public [selfchat/client-releases](https://github.com/selfchat/client-releases) repository, where you can see each release's files.
+**Where it comes from.** Every version is built from source by an automated build in the public [selfchat/client](https://github.com/selfchat/client) repository, and published on its [releases page](https://github.com/selfchat/client/releases), where you can see each release's files. Apps from before 0.18 look for updates in a copy of each release in selfchat/client-releases.
 
 **How updates stay safe.** Each update is signed with selfchat's update key, and the app holds the matching public key. Before installing, it checks the signature: a download that was changed on the way, or didn't come from selfchat, is refused. The app looks for updates in a small signed feed (`latest.json`) in the same repository.
 
