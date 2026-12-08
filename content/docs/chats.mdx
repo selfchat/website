@@ -81,7 +81,7 @@ In a direct chat you see the two times for your friend: **Delivered** and **Read
 
 What it can't tell you:
 
-- Only the device you sent from knows the times for each person. Your other devices, and messages sent before your app had **Message info**, show only the message's overall status.
+- **Read by** shows on all your devices. Delivery times are known only on the device you sent from: on your other devices, people who haven't read it yet are under **Not read yet**, and a direct chat's **Delivered** says **Not known here**. Messages sent before your app had **Message info** show only the overall status.
 - Someone who hasn't approved your friend request never shows as having read it: their app doesn't send read receipts until they do.
 
 ## Links
@@ -121,7 +121,7 @@ When you scroll back through a chat, or go to an older message from a reply, a p
 4. For a device that's offline, it leaves a sealed copy on that person's mailbox. If they have no mailbox, it keeps the message and retries, backing off gradually. Your friends' apps are told when you come back online, so waiting messages go at once.
 5. Each device sends back a receipt, which is how your ticks change to **Delivered** and **Read**.
 
-**Message info.** When you send a message, your device starts a row for each person it's going to, in its own encrypted database. When one of their devices takes the message, or their mailbox server holds it for them, your device gets a delivery result and fills in the time; the first of their devices counts. Their read receipt says "read up to here", so it fills in every earlier message of yours in that chat at once. Nothing new is sent to anyone: it only uses the delivery results and read receipts that already make your ticks work. The rows stay on the device you sent from.
+**Message info.** When you send a message, your device starts a row for each person it's going to, in its own encrypted database. When one of their devices takes the message, or their mailbox server holds it for them, your device gets a delivery result and fills in the time; the first of their devices counts. Their read receipt says "read up to here", so it fills in every earlier message of yours in that chat at once. Nothing new is sent to anyone: it only uses the delivery results and read receipts that already make your ticks work. Read receipts reach all your devices, so when a message of yours arrives on your other devices from the one you sent it on, they start the same rows and fill in read times too. Delivery results come back only to the device you sent from, so delivery times stay there.
 
 **Everything else is a message too.** Reactions, replies, edits, deletions, pins and typing are small encrypted messages of their own, sent the same way. **Delete for everyone** sends a deletion that your friends' apps follow; it can't reach a copy someone already saved elsewhere.
 
