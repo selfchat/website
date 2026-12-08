@@ -23,13 +23,39 @@ A community lives on a **community server**: the same selfchat-server program th
 
 A channel works like a chat: reply, react, edit and delete your messages, and @-mention people, who get a notification even when the channel is muted for them. You can send **files, pictures and GIFs** the same way as in a chat: attach them, drop them on the window or paste them, up to 10 at a time and 100 MB each.
 
-**Owners and moderators can pin messages.** Click the pin at the top of a channel to see what's pinned in it.
+**Moderators can pin messages,** and anyone whose role lets them [manage messages](/docs/communities/roles-and-reports). Click the pin at the top of a channel to see what's pinned in it.
 
 <UnderTheHood>
 A file sent in a channel is uploaded to the community server, which keeps it with its message and deletes it when the message or channel is deleted. Like channel messages, files aren't end-to-end encrypted: the server can read them. selfchat fetches a channel's files from the server when it shows them, and keeps them only until you close the app, encrypted with a key that's never written to disk.
 </UnderTheHood>
 
-Communities appear as tabs at the top of selfchat, next to **Direct messages**, and each one shows which server it's on.
+## In a voice channel
+
+Click a voice channel to join it, and anyone already there can hear you. A voice channel takes any number of people: in a big one, you hear the few people talking loudest at any moment, so it stays clear however many are listening. A channel can also have a limit, set in its settings as **Most people at once**; it then shows how full it is, like "3/10", next to its name.
+
+Right-click someone in a voice channel to change their **Volume…** or **Mute for you**. Both only change what you hear.
+
+If your connection drops, selfchat joins the same voice channel again by itself for up to 30 seconds, and your call shows that it's reconnecting.
+
+Moderators can turn someone's microphone off, move them to another voice channel, or take them out of voice. See [Roles, permissions and reports](/docs/communities/roles-and-reports#in-voice-channels).
+
+<UnderTheHood>
+Each packet of your voice says how loud it is, so the community server can pick the loudest few people talking (four at a time) without decoding the audio, and passes only their voices on to each listener. Someone talking keeps their place while they keep talking, and a new voice takes the quietest place only when it's clearly louder, so voices don't cut in and out. However many people are in a channel, each listener receives at most four voices. Nothing is sent to someone with their sound off, and nothing from someone whose microphone is off is passed on. A channel's limit can be up to 99; people who may move others can still join when it's full.
+</UnderTheHood>
+
+Communities appear in a column at the side of selfchat, below **Direct messages**, and each one shows which server it's on.
+
+## Folders and finding a community
+
+Once you're in a few communities, keep them tidy with **folders**. Right-click a community (or open its menu) and choose **Add to folder › New folder…**, then name the folder and pick a colour. Add more communities the same way, and drag communities and folders into the order you like. A folder's menu lets you rename it, change its colour, mark or mute everything in it, or **Take everything out**.
+
+To jump to a community by name, press **Ctrl+Shift+K** (**⌘⇧K** on a Mac), or choose **Edit › Find a community…** from the menu bar on a Mac, and start typing. It finds communities inside folders too.
+
+Folders are only for you: communities never see them, and they follow you to your other devices.
+
+<UnderTheHood>
+Your folders and their order are kept in your settings on your devices, and sent to your other devices as an encrypted note to yourself, the same way your other settings move between them. If you change them on two devices at once, the newest change wins. Communities and community servers never see them.
+</UnderTheHood>
 
 ## Join a community
 
@@ -72,6 +98,9 @@ Private channels, encrypted so even the server can't read them, are being consid
   <Card title="Create a community" href="/docs/communities/create-a-community">
     Run one on this computer, on a server of your own, or on a friend's server.
   </Card>
+  <Card title="Roles, permissions and reports" href="/docs/communities/roles-and-reports">
+    Decide who can do what, channel by channel, and deal with what people report.
+  </Card>
   <Card title="Keep a community online" href="/docs/communities/keep-a-community-online">
     Backup servers, signed history, and what happens if a server goes away.
   </Card>
@@ -87,7 +116,7 @@ Private channels, encrypted so even the server can't read them, are being consid
 
 **Accounts.** You join with your selfchat identity, so moderators and other members see the same you everywhere. A community server can also give out its own accounts (one per server, passwords hashed with Argon2id) for people in a web browser; those can be linked to a selfchat identity later.
 
-**Voice channels** go through the community server, over the same encrypted connection as everything else. Each person sends their audio to the server once, and the server passes it to everyone else in the channel, which scales to far more people than a group call. The connection is encrypted (QUIC with TLS 1.3, and the app checks the server's key), so nobody between you and the server can listen, but the server itself handles the audio and could. Call details says so: in a voice channel the route reads "Through the community server", and it doesn't show the server's address.
+**Voice channels** go through the community server, over the same encrypted connection as everything else. Each person sends their audio to the server once, and the server passes it to everyone else in the channel, which scales to far more people than a group call. The connection is encrypted (QUIC with TLS 1.3, and the app checks the server's key), so nobody between you and the server can listen, but the server itself handles the audio and could. Call details says so: in a voice channel the route reads "Through the community server", and it doesn't show the server's address. Below it is a row for each person in the channel: how much of their voice reached you, how much was lost or late, and how loud it is. Someone who hasn't talked yet says so.
 
 **Why channels aren't end-to-end encrypted.** End-to-end encryption means the server can't read anything, so it couldn't search, show history to new members, or help moderators, which are what make big communities work. The signed history keeps the server honest about *what* was said; it just isn't secret from the server. Optional encrypted private channels, using the same MLS encryption as groups, would trade those features away for privacy.
 
