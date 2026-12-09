@@ -25,7 +25,7 @@ You can make as many other roles as you like ("Artists", "Team", "Helpers"), eac
 <Steps>
 <Step>
 ### Open Roles
-In a community, open its menu and choose **Roles** (or **Community settings › Roles**).
+In a community, open its menu and choose **Community settings**, then **Roles**.
 </Step>
 <Step>
 ### Make a role
@@ -58,6 +58,7 @@ Click someone's name, choose **Roles**, and tick the roles they should have.
 | **Manage channels** | Add, change, move and delete channels and categories, and choose who can do what in them. |
 | **Manage roles** | Make and change roles below their own, and give them to people. |
 | **Invite people** | Make invite links. |
+| **Manage emoji** | Add, rename and remove the community's own emoji. |
 | **Remove people** | Remove people whose roles are below theirs. |
 | **Ban people** | Remove people for good, so they can't join again. |
 | **Manage the community** | Everything, everywhere, like the owner (but they can't remove the owner). |
@@ -96,7 +97,7 @@ Say what's wrong if you like (a few words help), and tick **Block Bob too** (wit
 
 ## Deal with reports
 
-People who may **Manage messages** see reports in the community's menu under **Reports** (or **Community settings › Reports**). Each report shows who reported what, in which channel, and why. From there you can go to the channel, remove the person, or choose **Done** once it's dealt with, which takes it off the list for every moderator.
+People who may **Manage messages** see reports in **Community settings › Reports**. Each report shows who reported what, in which channel, and why. From there you can go to the channel, remove the person, or choose **Done** once it's dealt with, which takes it off the list for every moderator.
 
 <UnderTheHood>
 **One set of rules, in two places.** What someone may do is worked out by one function in selfchat's shared protocol code (`selfchat-proto`, `community_roles::permissions`). The community server uses it to check every request, and the app uses it only to hide buttons you can't use. Hiding a button is never what stops you: the server refuses anything your roles don't allow.

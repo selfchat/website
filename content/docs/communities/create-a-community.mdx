@@ -47,7 +47,7 @@ Start with a couple of text channels and a voice channel. You can add, rename an
 
 ### Make roles
 
-**everyone** and **Moderators** come ready-made. Choose **Roles** from the community's menu to add your own, with a colour and permissions, like who can post in announcement channels. See [Roles, permissions and reports](/docs/communities/roles-and-reports).
+**everyone** and **Moderators** come ready-made. Open **Community settings › Roles** from the community's menu to add your own, with a colour and permissions, like who can post in announcement channels. See [Roles, permissions and reports](/docs/communities/roles-and-reports).
 
 </Step>
 <Step>
@@ -56,10 +56,51 @@ Start with a couple of text channels and a voice channel. You can add, rename an
 
 Open **Invite people** from the community's menu. Choose when the link **Expires** (30 minutes to 7 days, or never) and its **Max uses**, then copy it, or tick friends under **Send to friends** and click **Send**: each gets the invite in your chat with them, as a card they can join from in one click.
 
-Owners and moderators see every invite that still works in **Community settings**, with who made it, how often it's been used and when it expires. **Turn off** stops a link working at once. Everyone else sees the invites they made.
+Owners and moderators see every invite that still works in **Community settings › Invites**, with who made it, how often it's been used and when it expires. **Turn off** stops a link working at once. Everyone else sees the invites they made.
 
 </Step>
 </Steps>
+
+## Community settings
+
+Choose **Community settings** from the community's menu (on a Mac, also **File › Community settings…**). It opens one window, with its sections down the side:
+
+- **Overview:** the community's name and description.
+- **Emoji:** the community's own emoji (see below).
+- **Members:** everyone in the community, with a search box and a role to show. Each person's menu has **Roles…**, **Remove** and **Ban**, when you may use them.
+- **Roles**, **Invites** and **Reports**.
+
+You only see the sections your roles let you use. **Leave community** is at the bottom. Press **Esc** to close the window.
+
+## A community's own emoji
+
+A community can have up to 100 emoji of its own: small pictures with short names, like `:bookworm:`. People who may **Manage emoji** add them:
+
+<Steps>
+<Step>
+
+### Open Emoji
+
+Open **Community settings › Emoji**.
+
+</Step>
+<Step>
+
+### Upload pictures
+
+Click **Upload emoji** and pick one or more pictures: PNG, GIF or WebP, up to 256 KB each. Small square pictures look best. Each gets a name from its file name; `Party Parrot.gif` becomes `party_parrot`.
+
+</Step>
+<Step>
+
+### Rename or remove
+
+Click the pencil (**Rename**) to change a name, then press **Enter**. Names are lowercase letters, numbers and `_`, 2 to 32 of them. The bin (**Remove**) takes an emoji away for everyone.
+
+</Step>
+</Steps>
+
+Everyone in the community then finds them in its channels: in the emoji panel under the community's name, in the suggestions when you type **:** in the message box, and when you react to a message. Messages and reactions show the picture. Outside the community (in a notification, or a message forwarded to a friend) they show as their name, like `:bookworm:`.
 
 ## Moderating
 
@@ -74,6 +115,8 @@ Members can **report** a message or a person to the community's moderators, who 
 **What "create" does.** Your app makes a new community key pair and signs the community's first event with it. The server you chose then hosts the community: it stores the signed history and serves it to members. Because the community is its key, moving to a different server later means copying the history across; members' apps follow the key, not the address.
 
 **This computer** runs the community server code inside the app, the same way the [built-in mailbox](/docs/mailboxes/built-in-mailbox) runs mailbox code. **A server of your own** runs selfchat-community, the community server; the one-line setup installs it and connects it to your app, so the app can prove you're the owner with your identity key. Like a mailbox server, it's reached by its key, so it needs no domain name.
+
+**A community's own emoji** are kept on its community server: the picture like any file sent in a channel, and its name in the community's details. Your app downloads each picture once and keeps it with the community's other files. A message or reaction only holds the text `:name:`, which the app draws as the picture while you're in that community. An older app shows the text.
 
 **Roles and permissions** are events in the signed history too, signed by the owner or a moderator allowed to change them. That way, every member's app can check that a moderator really had the right to remove a message.
 
