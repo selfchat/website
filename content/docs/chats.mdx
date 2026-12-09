@@ -43,7 +43,7 @@ Hover over a message to see its quick actions:
 
 | You want to… | Do this |
 | --- | --- |
-| React | Pick one of your recent emoji, or the smiley for any emoji |
+| React | Pick one of your recent emoji, or the smiley for any emoji. Right-click a message for your four most used reactions, or **Add reaction** for a list with their names |
 | Reply | **Reply**: your message shows what it answers |
 | Forward | **Forward**, then pick chats |
 | Pin | **More › Pin**: pinned messages are in the pin button at the top of the chat |
@@ -52,6 +52,46 @@ Hover over a message to see its quick actions:
 | Delete | **Delete for me** (only your devices), or **Delete for everyone** (your own messages; everyone sees it was deleted) |
 
 **Mention** someone in a group by typing **@** and their name: they get a notification even if they muted the group.
+
+## Formatting
+
+Messages can be formatted with a few marks around the words. The message box shows the formatting as you type, with the marks dimmed, so you see what your friends will see.
+
+| To get | Type | Or |
+| --- | --- | --- |
+| **Bold** | `**bold**` | Select the words and press **Ctrl B** (**⌘ B**) |
+| *Italic* | `*italic*` or `_italic_` | Select the words and press **Ctrl I** (**⌘ I**) |
+| Underline | `__underline__` | |
+| ~~Strikethrough~~ | `~~strikethrough~~` | |
+| `Code` | `` `code` `` | |
+| A spoiler, hidden until clicked | `\|\|spoiler\|\|` | |
+| A heading | `# Heading` at the start of a line (`##` and `###` for smaller ones) | |
+| A quote | `> quote` at the start of a line | |
+| A list | `- item` or `1. item` at the start of each line | |
+
+Select text in the message box and a small bar appears over it with **Bold**, **Italic**, **Strikethrough**, **Code** and **Spoiler**. Pick one again to take it off. On a Mac, **Bold** and **Italic** are also in the **Edit** menu.
+
+For a block of code, put three backticks on the lines before and after it. Add the language after the first three (` ```rust `, ` ```js `) and the code is shown in colour:
+
+````text
+```js
+console.log("hi");
+```
+````
+
+To show a mark as it is, put a backslash before it: `\*not italic\*`. Formatting looks the same in direct chats, groups and community channels. Notifications show only the words, without the marks.
+
+## Emoji and GIFs
+
+The smiley and the **GIF** button next to the message box open one panel, with a tab for each.
+
+- **Emoji** are large and sorted into sections, with the ones you use most at the top. The buttons down the side jump to each section.
+- **Search** by name or by a word that describes it: "laugh" finds 😂.
+- The hand at the top picks the **Skin tone** your emoji are sent in. It's remembered on this device.
+- Point at an emoji to see it big at the bottom, with its short name, like `:joy:`.
+- In the message box, type **:** and two letters of a short name (`:fi`) to get suggestions. Press **Enter** or **Tab** to pick one.
+
+The same emoji panel opens when you react to a message or set your status. For the GIFs tab, see [GIFs](/docs/gifs).
 
 ## Files people send you
 
@@ -105,6 +145,19 @@ From a chat's menu (or right-click it in the list):
 
 Press **Ctrl K** (**⌘ K**) to jump to any chat or friend, or use the search button in a chat to find its messages and files.
 
+In a chat's search, click **Filters** (or click into an empty search box) to narrow it down. You can pick a filter or type it, and use several at once. Each one shows as a chip in the box, with an **×** to take it off:
+
+| Filter | Type | Finds |
+| --- | --- | --- |
+| **From a specific person** | `from: Bob` | Messages Bob sent |
+| **Mentions a specific person** | `mentions: Carol` | Messages that @mention Carol |
+| **Has a file, picture, video or link** | `has: picture` (or `file`, `video`, `link`) | Messages with one |
+| **Sent before a date** | `before: 2026-12-01` | Messages from before that day |
+| **Sent after a date** | `after: yesterday` | Messages from that day on |
+| **Sent on a date** | `during: today` | Messages from that day |
+
+Dates can be `today`, `yesterday` or a date like `2026-12-01`. A filter works without any words too: `from: Bob has: picture` finds every picture Bob sent.
+
 ## Get back to the newest messages
 
 When you scroll back through a chat, or go to an older message from a reply, a pin or search, a button at the bottom says **You're viewing older messages · Jump to latest**. If new messages arrive while you're up there, it says **New messages · Jump to latest** instead. Click it, or press **Ctrl J** (**⌘ J**, also in **View** on a Mac), or **End** while the message box is empty.
@@ -127,7 +180,11 @@ When you scroll back through a chat, or go to an older message from a reply, a p
 
 **Link previews.** Your device fetches the page when you send, reads its title, description and picture (Open Graph tags), shrinks the picture, and attaches the preview to the encrypted message. Your friends' apps never contact the site, so it can't see who read your link.
 
-**Search** runs on your device, over your own encrypted database. Nothing is indexed anywhere else.
+**Search** runs on your device, over your own encrypted database. Nothing is indexed anywhere else. Words are looked up in a full-text index (SQLite FTS5) inside that database; filters narrow the same search by who sent a message, who it mentions, the kinds of files attached (from their type, such as `image/…`), links in it, and when it was sent. A search with only filters skips the word index.
+
+**Formatting** is never changed in the message itself: your friends' apps receive the text with its marks and draw the formatting when they show it, so a message from an older app reads fine. The formatting in the message box is a copy of the text drawn behind it, with the marks dimmed; the box itself still holds the plain text, so the caret, selection and pasting work as usual. Notifications take the marks out first.
+
+**Emoji** come from the Unicode emoji list, with names and search words from the Unicode Common Locale Data Repository. The list and the emoji font ship inside the app, so the panel works offline and looks the same on every system. Your most used emoji and your skin tone are kept on this device only.
 
 **Leaving and deleting.** No server decides who's in a group, so these are messages inside the group, checked by every member's app. **Delete group** sends a "group deleted" message; each member's app checks the sender is the owner or was given **Delete the group for everyone**, then ends the group: it throws away the group's MLS keys, ignores anything more from it, and marks it ended, remembering who deleted it. The messages and files stay on each member's devices until they choose **Remove from list**. Your own devices drop the group entirely, as before. Members on older versions of the app drop it entirely, as before, without saying who deleted it. **Leave group** sends a "left" message and drops the group on your devices. The others take you off the member list, and a device allowed to remove people commits your devices' removal, so the group's keys change and nothing new reaches you. Older versions of the app don't know these messages, so someone on one keeps the group until they update.
 
