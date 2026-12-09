@@ -93,6 +93,8 @@ The smiley and the **GIF** button next to the message box open one panel, with a
 
 The same emoji panel opens when you react to a message or set your status. For the GIFs tab, see [GIFs](/docs/gifs).
 
+In a community's channels, the panel also has a section of the community's own emoji, under the community's name. See [A community's own emoji](/docs/communities/create-a-community#a-communitys-own-emoji).
+
 ## Files people send you
 
 A file someone sends you shows as what its name says it is. One that claims to be a picture, video or sound but is named as something else (like `photo.exe`) shows as a plain file, and names can't hide characters that turn the end of a name round. When you save a file, your computer marks it as downloaded from the internet, so Windows and macOS warn you before opening it.
@@ -158,6 +160,12 @@ In a chat's search, click **Filters** (or click into an empty search box) to nar
 
 Dates can be `today`, `yesterday` or a date like `2026-12-01`. A filter works without any words too: `from: Bob has: picture` finds every picture Bob sent.
 
+### Search a community
+
+In a community, the search button searches **every channel you can read**, not just the one you're in. Each result shows its channel; click it to go there. Type `in:` and a channel's name (`in: general`), or pick one, to search only that channel. The other filters work the same way, and **Show older results** loads more.
+
+A community's messages are on its community server, so the server does this search. If it can't be reached, the search says so instead of showing nothing.
+
 ## Get back to the newest messages
 
 When you scroll back through a chat, or go to an older message from a reply, a pin or search, a button at the bottom says **You're viewing older messages · Jump to latest**. If new messages arrive while you're up there, it says **New messages · Jump to latest** instead. Click it, or press **Ctrl J** (**⌘ J**, also in **View** on a Mac), or **End** while the message box is empty.
@@ -180,7 +188,9 @@ When you scroll back through a chat, or go to an older message from a reply, a p
 
 **Link previews.** Your device fetches the page when you send, reads its title, description and picture (Open Graph tags), shrinks the picture, and attaches the preview to the encrypted message. Your friends' apps never contact the site, so it can't see who read your link.
 
-**Search** runs on your device, over your own encrypted database. Nothing is indexed anywhere else. Words are looked up in a full-text index (SQLite FTS5) inside that database; filters narrow the same search by who sent a message, who it mentions, the kinds of files attached (from their type, such as `image/…`), links in it, and when it was sent. A search with only filters skips the word index.
+**Search in a chat** runs on your device, over your own encrypted database. Nothing is indexed anywhere else. Words are looked up in a full-text index (SQLite FTS5) inside that database; filters narrow the same search by who sent a message, who it mentions, the kinds of files attached (from their type, such as `image/…`), links in it, and when it was sent. A search with only filters skips the word index.
+
+**Search in a community** is done by its community server, because that's where a community's messages are kept. Your app sends the words and filters, and the server looks only in the channels your roles let you see, so a hidden channel never shows up in the results. Words match anywhere in a message, ignoring upper and lower case. Results come 50 at a time, newest first.
 
 **Formatting** is never changed in the message itself: your friends' apps receive the text with its marks and draw the formatting when they show it, so a message from an older app reads fine. The formatting in the message box is a copy of the text drawn behind it, with the marks dimmed; the box itself still holds the plain text, so the caret, selection and pasting work as usual. Notifications take the marks out first.
 
