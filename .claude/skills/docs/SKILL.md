@@ -96,7 +96,7 @@ calls (voice and video in direct chats, group calls), communities (community
 servers, rooms, roles, voice rooms) and phones are on the roadmap and have
 pages. Keep released and coming clearly apart:
 
-- **Released** means in a release on selfchat/client-releases. Describe it as
+- **Released** means in a release on selfchat/client. Describe it as
   it is, with the app's exact labels.
 - **Coming** means planned in selfchat/client issues or open pull requests.
   Start its page with `<Coming>` (one or two sentences: what comes first, and

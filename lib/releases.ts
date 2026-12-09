@@ -2,7 +2,7 @@ import type { Platform } from './platform';
 import { allReleasesUrl, releasesRepo } from './shared';
 
 /**
- * The latest app release from selfchat/client-releases, sorted into the
+ * The latest app release from selfchat/client, sorted into the
  * files each kind of computer needs. Read when the site is built, and again
  * in the browser so a release made after the build shows up straight away.
  */
@@ -38,7 +38,9 @@ type GitHubRelease = {
 const KINDS: { test: RegExp; platform: Desktop; label: string; main: boolean }[] = [
   { test: /x64-setup\.exe$/, platform: 'windows', label: 'Installer', main: true },
   { test: /\.msi$/, platform: 'windows', label: 'For installing on many computers (.msi)', main: false },
-  { test: /\.dmg$/, platform: 'mac', label: 'Apple silicon and Intel', main: true },
+  { test: /universal\.dmg$/, platform: 'mac', label: 'Apple silicon and Intel', main: true },
+  { test: /aarch64\.dmg$/, platform: 'mac', label: 'Apple silicon (M1 and later)', main: true },
+  { test: /x64\.dmg$/, platform: 'mac', label: 'Intel processor', main: false },
   { test: /\.AppImage$/, platform: 'linux', label: 'AppImage, for most systems', main: true },
   { test: /\.deb$/, platform: 'linux', label: 'Debian and Ubuntu (.deb)', main: false },
   { test: /\.rpm$/, platform: 'linux', label: 'Fedora and openSUSE (.rpm)', main: false },

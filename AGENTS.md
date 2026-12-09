@@ -80,7 +80,7 @@ The site looks like the app because it's built from the app's parts.
 ## Downloads
 
 - The Download page (`/download`) and `<DownloadButton />` read the latest
-  release of selfchat/client-releases (`lib/releases.ts`): when the site is
+  release of selfchat/client (`lib/releases.ts`): when the site is
   built, then again in the browser. A new file type goes in `KINDS` there.
 - Link to `/download` for downloads, never to a release file or GitHub page
   directly; the button picks the right file for each computer.

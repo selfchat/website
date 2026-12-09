@@ -11,8 +11,8 @@ export const gitConfig = {
   branch: 'main',
 };
 
-/** Where app releases are published (public, built from selfchat/client). */
-export const releasesRepo = 'selfchat/client-releases';
+/** Where app releases are published: selfchat/client's own releases page. */
+export const releasesRepo = 'selfchat/client';
 /** Every file of the latest app release, on GitHub. */
 export const allReleasesUrl = `https://github.com/${releasesRepo}/releases/latest`;
 /** The download page: picks the right file for your computer. */
