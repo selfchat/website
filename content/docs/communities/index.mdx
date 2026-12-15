@@ -21,9 +21,13 @@ Click a community's name above the channels to open its menu. Click the name aga
 
 Right-click the community picture, press **Shift+F10** while it has focus, or hold it down on a phone. Open **Community settings** to choose a section. If you can manage channels, choose **Community settings › Channels** to edit a channel or category and its permissions. **Your profile in this community** shows your roles here. **Privacy settings** opens your privacy choices for the whole app.
 
-- Under **Notification settings**, choose **All messages**, **Only mentions** or **Nothing** on this device. **Nothing** silences mentions too. A timed mute is separate.
-- **Hide muted channels** keeps the channel you’re reading in view. **Show all channels** brings the others back.
-- If you can invite people, **Copy community link** creates an invite with the usual expiry and copies it. **Copy address** copies just the community server address.
+- Your notification choice applies on this device. **Nothing** silences mentions too. A timed mute is separate.
+- **Hide muted channels** keeps the channel you’re reading in view. Untick it to bring the others back.
+- If you can invite people, **Copy › A new invite link** creates an invite with the usual expiry and copies it.
+
+The menu under a community's name starts with **Invite people**, **Community settings** and creating channels. Right-clicking the community's picture starts with **Mark as read** and your notifications. Pick **Notifications** to choose **All messages**, **Only mentions** or **Nothing** right there. **Copy** holds the community's name, its address and a new invite link.
+
+The members list also says what people are doing in voice: who's **In voice**, sharing their screen, or playing a game you can see.
 
 The members list groups people by the highest role shown separately, then lists everyone else online and people who are offline. Click a name for the profile card or right-click for more actions.
 
@@ -41,13 +45,11 @@ A file sent in a channel is uploaded to the community server, which keeps it wit
 
 ## In a voice channel
 
-Click a voice channel to join it. Anyone already there can hear you. Click it again to leave, or click a different voice channel to switch. The number beside a channel shows how many people are there. When two or more people are there, the timer shows how long your device has seen the channel in use. Icons beside names show whose microphone or sound is off. A ring around someone's picture shows they're talking. You see the ring before you join, too, when the community server has version 0.4.0 or later. A voice channel takes any number of people: in a big one, you hear the few people talking loudest at any moment, so it stays clear however many are listening. A channel can also have a limit, set in its settings as **Most people at once**; it then shows how full it is, like "3/10", next to its name.
+Click a voice channel to join it. Anyone already there can hear you. Click a different voice channel to switch, and choose **Leave voice channel** in the bottom left corner to leave. The number beside a channel shows how many people are there. When two or more people are there, the timer shows how long your device has seen the channel in use. Icons beside names show whose microphone or sound is off. A ring around someone's picture shows they're talking. You see the ring before you join, too, when the community server has version 0.4.0 or later. A voice channel takes any number of people: in a big one, you hear the few people talking loudest at any moment, so it stays clear however many are listening. A channel can also have a limit, set in its settings as **Most people at once**; it then shows how full it is, like "3/10", next to its name.
 
 **Share a game or your screen**. When the app and community server support sharing, join a voice channel and choose **Share screen**. Choose the game window under **Applications**, or choose **Entire screen**. Everyone in the channel can see what you share. Your name shows **Live** until you choose **Stop sharing**. Choose **Watch stream** on someone's tile to see their screen in the call.
 
-**Game activity**. Enter the game you're playing, add details or a join link if you like, then choose **Save**. If you're sharing a window, **Use shared window name** can fill in the game. Check the name before saving. People in the channel see how long you've been playing and can choose **Join game** if you added a link. Anyone there can copy the link. Choose **Game activity** then **Clear activity** to remove it. Leaving or moving to another voice channel clears your game and stops sharing.
-
-**Detect games**. On Windows, turn this on in the voice channel to show a recognised game automatically. Only the game name and start time are shared. If several games are running, open **Game activity** to choose what to show. Saving your own activity turns off detection. Detection stops when you leave the channel.
+**Games show by themselves**. On Windows, selfchat shows the game you're playing to the people in your voice channel, with how long you've been playing. You can add details and a join link in **Settings › Games › Details and a join link**. People can then choose **Join game**, and anyone there can copy the link. Leaving or moving to another voice channel clears them and stops sharing.
 
 **Share game audio**. On Windows, choose **Share screen**, then **Applications**. Turn on **Share game audio** before choosing the game's window. People in the channel hear sound from that app and its other windows, even if you turn off your microphone. **Stop sharing** ends both the picture and sound. Sharing your entire screen leaves game audio off.
 
@@ -65,6 +67,33 @@ Moderators can turn someone's microphone off, move them to another voice channel
 
 <UnderTheHood>
 Each packet of your voice says how loud it is, so the community server can pick the loudest few people talking (four at a time) without decoding the audio, and passes only their voices on to each listener. Someone talking keeps their place while they keep talking, and a new voice takes the quietest place only when it's clearly louder, so voices don't cut in and out. However many people are in a channel, each listener receives at most four voices. No voice is sent to someone with their sound off, and a muted microphone sends no voice. A channel's limit can be up to 99; people who may move others can still join when it's full.
+</UnderTheHood>
+
+### Watch and share
+
+Clicking a voice channel joins it and opens big tiles for everyone there. Clicking it again brings you back to them. The controls in the bottom left corner stay there wherever you are in selfchat.
+
+- **Share your game in one click.** On Windows, selfchat finds the game that's running and offers it in the corner and in **Share screen**. Only its name shows to people in your voice channel, and it shows by itself: there's no button to press.
+- **Look before you watch.** Point at someone who's **Live** to see a card with their stream, then click to watch it.
+- **Set how loud a stream is.** Right-click someone who's live and choose **Stream volume…** or **Mute their stream**. It only changes what you hear, it's separate from their voice, and this computer remembers it.
+- **Hide people** leaves only the stream on screen. **Show people** brings the tiles back.
+
+<UnderTheHood>
+selfchat recognises a game by where its program is installed and by what Windows itself marks as a game. It never reads window titles or takes pictures to find one. The volume you set for a stream is kept on your computer, apart from the person's own volume, and is never sent to anyone.
+</UnderTheHood>
+
+### Choose which games show
+
+**Settings › Games** has everything about the games you play, on this computer only.
+
+- The top shows the game running now. Not seeing yours? Open it, then choose **Add a game** and pick it from the programs open now.
+- **Show the game I'm playing** turns it off everywhere.
+- **Details and a join link** lets you say more and give people a link to join you. Add them while you're in a voice channel; they clear when you leave it.
+- **Your games** lists each game with when you last played it. Turn one off and selfchat acts as if it isn't running.
+- **Where it shows** lists your communities. Turn one off and its voice channels don't see what you play.
+
+<UnderTheHood>
+selfchat looks for games every five seconds, only while you're in a call or have **Settings › Games** open. So "last played" means the last time selfchat saw the game running then. The list and your choices never leave this computer, and other people only get the name of the game and when you started it. Finding games works on Windows for now.
 </UnderTheHood>
 
 Communities appear in a column at the side of selfchat, below **Direct messages**, and each one shows which server it's on.
