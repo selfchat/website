@@ -54,7 +54,7 @@ writing or changing any page.** The short version:
 The site looks like the app because it's built from the app's parts.
 
 - **Our components first.** `@selfchat/ui` is the app's design system
-  (selfchat/client `packages/ui`), installed from GitHub Packages: `Button`
+  (selfchat/client `packages/ui`), pinned to a public commit: `Button`
   and `buttonClass` (for links that look like buttons), `LogoMark` and
   `Wordmark`, `Avatar`, `Pane`, `MessageItem`, `TypingLine`, the Motion
   presets. If the app has it, use it; don't rebuild it here.
@@ -72,10 +72,9 @@ The site looks like the app because it's built from the app's parts.
   colour, and don't use `fd-*` classes in our own components.
 - **`muted` is a text colour** here, as in the app (`text-muted`). shadcn's
   `bg-muted` doesn't exist; use `bg-surface-2`.
-- Installing needs `NODE_AUTH_TOKEN`: a GitHub token that can read
-  packages (`gh auth refresh -s read:packages`, then
-  `NODE_AUTH_TOKEN=$(gh auth token) pnpm install`). The host building the
-  site needs the same, as a secret.
+- Install with `pnpm install --frozen-lockfile`. The website pins the
+  public `packages/ui` directory in selfchat/client. Keep the full commit
+  hash when updating the design system.
 
 ## Downloads
 

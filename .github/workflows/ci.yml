@@ -15,8 +15,6 @@ concurrency:
 
 permissions:
   contents: read
-  # @selfchat/ui comes from GitHub Packages (see .npmrc).
-  packages: read
 
 jobs:
   build:
@@ -41,7 +39,5 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: pnpm types:check
       - run: pnpm build
