@@ -1,0 +1,60 @@
+---
+title: Let anyone join your server
+description: Run a mailbox server for many people, each with their own room.
+---
+
+<Coming>
+Open sign-up comes with selfchat-server 0.35 and the next version of selfchat.
+</Coming>
+
+A [mailbox server](/docs/mailboxes/mailbox-server) is normally for you alone. With **open sign-up**, anyone who has its link can join: a club, a family, or everyone.
+
+Use a separate server for this, not the one that holds your own messages. Nobody who joins, you included, can change its settings from the app.
+
+## Turn it on
+
+<Steps>
+<Step>
+
+### Add the setting
+
+Start the server with `SELFCHAT_OPEN_SIGN_UP=true`, in `/etc/selfchat/selfchat.env` or your container's settings, then restart it.
+
+</Step>
+<Step>
+
+### Get the link
+
+On the server, run `selfchat-server address`. This link doesn't run out, and works for everyone.
+
+</Step>
+<Step>
+
+### Share it
+
+People add it in **Settings › Mailbox › Add a mailbox server › It's already running**, and paste the link.
+
+</Step>
+</Steps>
+
+## Choose the limits
+
+| Setting | What it does | Unless you change it |
+| --- | --- | --- |
+| `SELFCHAT_ROOM_MB` | All one person may keep: messages, files and newest backup | 500 |
+| `SELFCHAT_MAX_PEOPLE` | How many people may join | 1000 |
+
+Multiply the two for the most disk you could need: 1000 people with 500 MB each is 500 GB. Most people use far less. `selfchat-server status` shows how many have joined and how much disk is used.
+
+## Before you open it to strangers
+
+- Keep a copy of the storage key somewhere safe. Without it, everything the server holds is unreadable.
+- You can't read what people keep, but you're still the one running the service. Check which rules apply where you live.
+
+<UnderTheHood>
+
+The link's code is `JOIN` rather than a code that works once. The app answers with a proof of work over its account's key, the server's id and the time, so an answer can't be reused for another account or server, or saved for later.
+
+Unfinished uploads count towards a person's room. Each person can have up to 32 devices. Messages and files are kept for 30 days at most, whatever the app asks for, and someone out of touch for 90 days is forgotten with everything kept for them.
+
+</UnderTheHood>
