@@ -3,22 +3,11 @@ title: Create a community
 description: Run a community on this computer, on a server of your own, or on a friend's server.
 ---
 
-<Coming>
-Communities are planned after calls. This page describes how creating one will work; details may change before they're released.
-</Coming>
-
 Choose **Create a community** in selfchat, give it a name, and pick where it runs. You become its **owner**: you set up channels and roles, and choose moderators.
 
 ## Choose where it runs
 
-<Tabs items={['This computer', 'A server of your own', 'A friend’s server']}>
-<Tab value="This computer">
-
-The quickest way to start. selfchat runs the community itself, with nothing to install.
-
-The community is online only while this computer is on and selfchat is running, so it suits small communities, or trying things out. You can move it to a server later without starting over.
-
-</Tab>
+<Tabs items={['A server of your own', 'A friend’s server', 'This computer']}>
 <Tab value="A server of your own">
 
 For a community that's always online. selfchat shows one command with a copy button: paste it into a terminal on your server (a Raspberry Pi, a NAS, or a small rented Linux server) and it sets everything up.
@@ -29,6 +18,13 @@ If you already run a [mailbox server](/docs/mailboxes/mailbox-server), the same 
 <Tab value="A friend’s server">
 
 A friend who runs a community server can let you host your community there. You stay the owner; they keep the server running.
+
+</Tab>
+<Tab value="This computer">
+
+<ComingBadge /> selfchat will run the community itself, with nothing to install.
+
+It will be online only while this computer is on and selfchat is running, so it suits small communities, or trying things out.
 
 </Tab>
 </Tabs>
@@ -122,7 +118,7 @@ Members can **report** a message or a person to the community's moderators, who 
 
 **What "create" does.** Your app makes a new community key pair and signs the community's first event with it. The server you chose then hosts the community: it stores the signed history and serves it to members. Because the community is its key, moving to a different server later means copying the history across; members' apps follow the key, not the address.
 
-**This computer** runs the community server code inside the app, the same way the [built-in mailbox](/docs/mailboxes/built-in-mailbox) runs mailbox code. **A server of your own** runs selfchat-community, the community server; the one-line setup installs it and connects it to your app, so the app can prove you're the owner with your identity key. Like a mailbox server, it's reached by its key, so it needs no domain name.
+**This computer** <ComingBadge /> will run the community server code inside the app, the same way the [built-in mailbox](/docs/mailboxes/built-in-mailbox) runs mailbox code. **A server of your own** runs selfchat-community, the community server; the one-line setup installs it and connects it to your app, so the app can prove you're the owner with your identity key. Like a mailbox server, it's reached by its key, so it needs no domain name.
 
 **A community's own emoji** are kept on its community server: the picture like any file sent in a channel, and its name in the community's details. Your app downloads each picture once and keeps it with the community's other files. A message or reaction only holds the text `:name:`, which the app draws as the picture while you're in that community. An older app shows the text.
 
