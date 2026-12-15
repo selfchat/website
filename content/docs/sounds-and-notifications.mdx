@@ -17,14 +17,14 @@ On Android, with a mailbox server, **Settings › Running in the background › 
 
 **Settings › Sounds** has two groups, **Messages** and **Calls**. Each sound has a switch and a **Play** button to hear it first.
 
-- **New message**: a soft chime. Choose **Your own sound** to use a sound file of yours instead (up to 5 seconds), on this computer.
-- **Mentions**: a brighter chime when someone @-mentions you, even in a muted chat.
+- **New message**: two soft wooden notes, rising. Choose **Your own sound** to use a sound file of yours instead (up to 5 seconds), on this computer.
+- **Mentions**: the same two notes and one more, higher, when someone @-mentions you, even in a muted chat.
 - **Chat you're reading**: one quiet note for messages in the chat you have open. Off until you turn it on.
-- **Not sent**: a low note if one of your messages couldn't be sent.
-- **Ringtone** and **Ringing volume** for calls, and **Ring on Do not disturb** if you want calls to ring anyway. <ComingBadge /> On Android, a call to a closed phone rings with this ringtone too, and stays quiet on Do not disturb unless **Ring on Do not disturb** is on. [Calls](/docs/calls#when-their-devices-are-off)
-- **No answer or declined**: a falling phrase when nobody answers, and a short double tone when they decline or are on another call.
-- **Connection lost and back**: a low falling tone when a call drops because the connection was lost.
-- **Missed call**: a lower version of the message chime, with a notification. Quiet on Do not disturb and in muted chats.
+- **Not sent**: two low notes, falling, if one of your messages couldn't be sent.
+- **Ringtone**: two soft trills, repeating until you answer. Set the **Ringing volume**, and turn on **Ring on Do not disturb** if you want calls to ring anyway. <ComingBadge /> On Android, a call to a closed phone rings with the same ringtone, and stays quiet on Do not disturb unless **Ring on Do not disturb** is on. [Calls](/docs/calls#when-their-devices-are-off)
+- **No answer or declined**: a falling phrase when nobody answers, and two dull knocks when they decline or are on another call.
+- **Connection lost and back**: a falling line that breaks up when a call loses its connection, and a short rise when it's back.
+- **Missed call**: two taps and a lower note, with a notification. Quiet on Do not disturb and in muted chats.
 
 ## Keep it quiet
 
@@ -34,9 +34,9 @@ On Android, with a mailbox server, **Settings › Running in the background › 
 
 <UnderTheHood>
 
-**Sounds made in code.** selfchat ships no audio files. Each sound is a short list of notes (a pitch, when it starts, how long, how loud) played live through your computer's audio, with a soft start and a quick fade. They're all in the same key (A major), so they sound like one family: rising notes for something arriving, falling notes for something ending or failing, a repeating pattern for a call waiting on you.
+**Sounds made in code.** selfchat's sounds aren't recordings. Each one is a short list of notes played on instruments the app makes itself, such as struck wood, soft keys and glass. They're all in the same key (A major), so they sound like one family: rising notes for something arriving, falling notes for something ending or failing, a repeating pattern for a call waiting on you. The only audio file is Android's copy of the ringtone, made from the same notes, so a closed phone can ring.
 
-**One set of rules.** Before any sound plays, selfchat checks, in order: your switch for that sound, Do not disturb, whether the chat is muted (mentions still play), and whether the same sound just played. A burst of ten messages makes one chime.
+**One set of rules.** Before any sound plays, selfchat checks, in order: your switch for that sound, Do not disturb, whether the chat is muted (mentions still play), and whether the same sound just played. A burst of ten messages makes one sound.
 
 **Your own sound** is read from the file you choose, checked (up to 1 MB and 5 seconds), and kept on this computer only. It isn't synced or sent anywhere.
 
