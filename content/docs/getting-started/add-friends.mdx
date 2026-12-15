@@ -31,7 +31,7 @@ In **Settings › Privacy › Friend requests** you decide who can send you a re
 
 **Finding you.** Without hints, your friend's app looks up your identity record on the Mainline DHT, a public peer-to-peer directory with no owner. The record is signed by your identity key and lists your devices and mailboxes, so nobody else can change it. It never contains an IP address.
 
-**Friend codes.** The 8-character code (like `7KQ2-M9XD`) is a short stand-in for your link. Your device publishes your link to the DHT under the code for 10 minutes, signed by your identity key, so nobody can put someone else's link under your code. It works once: when someone adds you with it, your device stops publishing it. There are far too many possible codes to look them up in bulk.
+**Friend codes.** The 8-character code (like `7KQ2-M9XD`) is a short stand-in for your link. Your device publishes your link to the DHT under the code for 10 minutes, signed by your identity key, so nobody can put someone else's link under your code. It works once: when someone adds you with it, their app marks it used, and your device stops publishing it once their request arrives. If no request comes within a minute and a half, your device puts the code back, so someone who only guesses or overhears a code can't switch it off for the friend you gave it to. There are far too many possible codes to look them up in bulk.
 
 **The invite token.** Your link also carries a token (`t=`). A stranger's first request has to carry it back, which is how your devices know the request came from your link. **Reset my link** changes the token on all your devices; requests carrying an old one are turned away.
 
