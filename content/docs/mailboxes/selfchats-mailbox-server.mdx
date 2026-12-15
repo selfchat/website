@@ -1,0 +1,52 @@
+---
+title: selfchat's mailbox server
+description: An always-on mailbox you can use for free, without running a server.
+---
+
+<Coming>
+selfchat's mailbox server isn't running yet. When it is, selfchat offers it when you create an account and in Settings › Mailbox. Details here may change before then.
+</Coming>
+
+Messages go straight between devices, so when all of yours are off, something has to hold them for you. If you don't want to run a server, you can use selfchat's. It's free, always on, and **it can't read your messages**.
+
+It's a suggestion, never switched on by itself. Nothing is sent to it until you choose it.
+
+## Turn it on
+
+- **Creating an account?** On **Get messages while you're offline**, pick **selfchat's mailbox server** and press **Continue**.
+- **Already have one?** Go to **Settings › Mailbox** and press **Use it** next to **selfchat's mailbox server**.
+
+It takes a few seconds, then works for all your devices.
+
+## What you get
+
+- **500 MB of room** for your messages, files and newest backup together.
+- Messages and files wait for **up to 30 days**.
+- A daily [backup](/docs/mailboxes/backups), locked with your recovery words.
+- Your phones hear about new messages with selfchat closed.
+
+If your room fills up, it stops taking new messages and files until some are collected or run out. Need more? Run [your own mailbox server](/docs/mailboxes/mailbox-server). You can use both at once.
+
+## What it can and can't see
+
+| It sees | It never sees |
+| --- | --- |
+| Your internet address while you're connected | What's in your messages, files and backups |
+| Your account's public key, and when your devices were last in touch | Your username, picture or friends list |
+| How much it's holding for you | Your recovery words |
+
+## Turn it off
+
+In **Settings › Mailbox**, open **selfchat's mailbox server** and choose **Stop using it**. Your device collects the messages waiting there, then they're deleted. Files go within 30 days and backups within 90.
+
+You can come back any time with **Use it**.
+
+<UnderTheHood>
+
+It runs the same `selfchat-server` anyone can run, with [open sign-up](/docs/mailboxes/open-sign-up) on.
+
+**Joining** pairs your account using a link built into the app. In place of a one-time code, your device solves a small puzzle tied to your account and that server. It takes a few seconds at most, and makes thousands of fake accounts expensive. There's no email, password or picture puzzle.
+
+**Stop using it** sends a command, signed by your device, to release your inbox there. If you're offline at the time, waiting messages go after 30 days instead. Anyone out of touch for 90 days is forgotten, with everything kept for them.
+
+</UnderTheHood>
