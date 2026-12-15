@@ -6,8 +6,7 @@ selfchat, it's free and open source: if a guide is wrong or unclear, a pull
 request is the quickest way to fix it.
 
 ```sh
-gh auth refresh -s read:packages                 # once: @selfchat/ui is on GitHub Packages, which needs a sign-in even for public packages
-NODE_AUTH_TOKEN=$(gh auth token) pnpm install
+pnpm install --frozen-lockfile
 pnpm dev      # http://localhost:3000
 pnpm build    # writes the static site to out/
 ```

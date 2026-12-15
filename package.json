@@ -13,7 +13,7 @@
     "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@selfchat/ui": "0.5.1-website.1",
+    "@selfchat/ui": "github:selfchat/client#110fe0a2eb9b19983e5fab5c1958783dc7221a49&path:/packages/ui",
     "class-variance-authority": "^0.7.1",
     "fumadocs-core": "16.19.3",
     "fumadocs-mdx": "15.6.3",
