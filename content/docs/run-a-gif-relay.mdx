@@ -3,10 +3,6 @@ title: Run your own GIF relay
 description: Search GIFs for yourself and your friends with a key of your own, without anyone seeing who searches.
 ---
 
-<Coming>
-GIF relays come in the next version of selfchat. This page describes how running one will work; details may change before it's released.
-</Coming>
-
 A **GIF relay** is a small server that searches GIFs for people who have no GIF key of their own. The GIF service (KLIPY or GIPHY) only ever sees the GIF relay, never the people searching. selfchat runs one for everyone, and it's the default choice in **Settings › Files**. Run your own if you'd rather not rely on it, or you want one for a group of friends.
 
 A GIF relay isn't a [mailbox server](/docs/mailboxes/mailbox-server): it holds no messages and knows nothing about your chats. If you already run a mailbox server, [GIFs on your mailbox server](/docs/gifs#gifs-on-your-mailbox-server) is simpler.
@@ -58,6 +54,8 @@ This prints the GIF relay's address.
 
 In **Settings › Files**, under **GIF relay**, choose **Your own GIF relay**, paste the address and choose **Save**. selfchat shows **Checking…** while it makes sure the GIF relay answers. Friends can do the same with the address.
 
+Under the address, selfchat will also show which version the GIF relay runs, with **Update available** when a newer one is out. <ComingBadge />
+
 </Step>
 </Steps>
 
@@ -68,6 +66,10 @@ The address comes from a key kept in the GIF relay's data volume. Keep the volum
 ### Open the port
 
 Open the UDP port `SELFCHAT_PORT` (7481 in the example) in your firewall, and on your router if the server is at home, so devices can connect to it directly. If they can't, they reach it through an iroh relay instead, which still works but hides each device's address from the GIF relay, so only the per-account limit applies.
+
+## Update it
+
+In the `deploy` folder, run `docker compose pull`, then `docker compose up -d`. Its address stays the same.
 
 ## Limits
 

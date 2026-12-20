@@ -68,9 +68,26 @@ Choose **Community settings** from the community's menu (on a Mac, also **File â
 
 You only see the sections your roles let you use. **Leave community** is at the bottom. Choose **Back** to leave an editor. Press **Esc** on a main settings page to return to where you were.
 
+<Coming>
+The next version adds to these pages, once the community server is updated too:
+
+- A **Picture** and a **Banner** in **Overview**, for people who may **Manage the community**. The picture shows beside the community's name everywhere, and the banner above its channels.
+- **Bans** and a **Moderator log**. See [Roles, permissions and reports](/docs/communities/roles-and-reports#lift-a-ban).
+- The **Server version** shows only to people who may **See the server's version**: the owner, and anyone whose role allows it.
+- **Delete community** at the bottom of **Overview**, for the owner. It deletes the community for everyone, with its channels, messages and files, and can't be undone, so you type the community's name first.
+</Coming>
+
 <UnderTheHood>
 The community server tells the app its version when you sign in. To know the newest release, the app reads which release the community server releases page on GitHub points to, at most once an hour, with no account. If either can't be found out, the row says so instead of guessing.
+
+**Who hears the version** <ComingBadge /> is up to the community server, not the app: it leaves its version out of its answer to anyone who may not see it, and to anyone who hasn't signed in.
+
+**A community's picture and banner** <ComingBadge /> are cut to shape and made smaller on your device (256 pixels square, and up to 960 pixels wide at 3:1) before they're sent, which also removes details like where a photo was taken. The community server keeps them and only gives them to members, so an invite doesn't show them.
 </UnderTheHood>
+
+## Update the server
+
+If you run the community server, run the setup command on it again: it installs the newest version and keeps your communities. With Docker Compose, run `docker compose pull`, then `docker compose up -d`, in the folder with its `docker-compose.yml`.
 
 ## A community's own emoji
 
