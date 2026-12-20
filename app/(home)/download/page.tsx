@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 export default async function DownloadPage() {
   const release = await fetchLatestRelease();
   return (
-    <main className="flex-1 overflow-x-clip pb-20">
-      <section className="bubble-says ms-2 me-[5vw] mt-2 bg-volt px-6 py-12 text-on-volt sm:ms-3 sm:px-12 sm:py-16 lg:px-16">
-        <h1 className="headline text-[clamp(3rem,8vw,7.5rem)]">Download selfchat</h1>
-        <div className="mt-8 flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
-          <p className="max-w-[46ch] text-lg sm:text-xl">Free, for Windows, macOS and Linux. It updates itself, and every update is signed.</p>
-          <DownloadButton initial={release} tone="volt" others={false} className="items-start" />
+    <main className="page flex-1 pt-4 pb-20">
+      <section className="bubble bubble-says flex flex-wrap items-center justify-between gap-x-12 gap-y-8 px-6 py-12 sm:px-12 lg:me-10">
+        <div>
+          <h1 className="headline headline-first">Download selfchat</h1>
+          <p className="mt-4 max-w-[46ch] text-muted">Free, for Windows, macOS and Linux. It updates itself, and every update is signed.</p>
         </div>
+        <DownloadButton initial={release} others={false} className="items-start" />
       </section>
-      <div className="px-5 pt-16 sm:px-15 sm:pt-20 lg:px-19">
+      <div className="pt-14">
         <DownloadPicker initial={release} />
       </div>
     </main>

@@ -41,7 +41,7 @@ const communities = [
 
 /**
  * The second bubble of the page: choose a community to see it in the app,
- * and the whole bubble takes its colour, as the app's panes do.
+ * and the bubble is tinted with its colour, as the app's panes are.
  */
 export function CommunityShowcase({ className }: { className?: string }) {
   const [current, setCurrent] = useState(0);
@@ -61,54 +61,51 @@ export function CommunityShowcase({ className }: { className?: string }) {
     <motion.section
       aria-labelledby="communities"
       initial={false}
-      animate={{ backgroundColor: shown.color }}
+      animate={{ '--tint': shown.color }}
       transition={{ duration: 0.25 }}
-      className={cn('bubble-answers overflow-hidden text-on-volt', className)}
+      className={cn('bubble bubble-answers grid gap-x-10 gap-y-8 overflow-hidden ps-6 pt-10 sm:ps-10 sm:pt-12 lg:grid-cols-[minmax(21rem,27%)_1fr] 2xl:gap-x-16 lg:ps-12 lg:pt-0', className)}
     >
-      <div className="grid gap-x-12 gap-y-8 px-6 pt-14 sm:px-12 sm:pt-20 lg:grid-cols-[1.2fr_1fr] lg:px-16">
-        <h2 id="communities" className="headline text-[clamp(2.75rem,6.5vw,6rem)]">
+      <div className="pe-6 lg:self-center lg:py-12 lg:pe-0">
+        <h2 id="communities" className="headline headline-section">
           A place for whatever brings you together
         </h2>
-        <div className="max-w-md text-lg lg:self-end">
-          <p>
-            A community has channels to talk in, voice channels to hang out in, and roles to keep it running. It lives on a
-            server you or a friend run, so it belongs to its people.
-          </p>
-          <Link href="/docs/communities" className="mt-4 inline-block font-semibold underline decoration-2 underline-offset-4 focus-visible:outline-on-volt">
+        <p className="mt-4 max-w-[46ch] text-[15px] text-muted 2xl:text-lg">
+          Channels to talk in, voice channels to hang out in, and roles to keep it running, on a server you or a friend run.{' '}
+          <Link href="/docs/communities" className="font-medium whitespace-nowrap text-fg underline underline-offset-4">
             Start a community
           </Link>
+        </p>
+        <div role="tablist" aria-label="Kinds of community" aria-orientation="vertical" onKeyDown={onKeyDown} className="mt-6 grid gap-1 sm:max-lg:grid-cols-2">
+          {communities.map((c, i) => (
+            <button
+              key={c.id}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              role="tab"
+              type="button"
+              id={`tab-${c.id}`}
+              aria-selected={i === current}
+              aria-controls="community-picture"
+              tabIndex={i === current ? 0 : -1}
+              onClick={() => setCurrent(i)}
+              className={cn(
+                '-ms-3 flex items-center gap-3 rounded-lg px-3 py-2 text-left focus-visible:outline-fg! font-display text-lg font-bold 2xl:text-xl',
+                i === current ? 'bg-fg/10 text-fg' : 'text-muted hover:text-fg',
+              )}
+            >
+              <span aria-hidden className="size-3 shrink-0 rounded-[4px]" style={{ backgroundColor: c.color }} />
+              {c.name}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div role="tablist" aria-label="Kinds of community" onKeyDown={onKeyDown} className="mt-12 flex flex-wrap gap-x-8 gap-y-2 px-6 sm:px-12 lg:px-16">
-        {communities.map((c, i) => (
-          <button
-            key={c.id}
-            ref={(el) => {
-              tabs.current[i] = el;
-            }}
-            role="tab"
-            type="button"
-            id={`tab-${c.id}`}
-            aria-selected={i === current}
-            aria-controls="community-picture"
-            tabIndex={i === current ? 0 : -1}
-            onClick={() => setCurrent(i)}
-            className={cn(
-              'border-b-4 py-2 font-display text-xl font-bold focus-visible:outline-on-volt sm:text-2xl',
-              i === current ? 'border-on-volt' : 'border-transparent hover:border-on-volt/30',
-            )}
-          >
-            {c.name}
-          </button>
-        ))}
-      </div>
-
-      <div role="tabpanel" id="community-picture" aria-labelledby={`tab-${shown.id}`} className="mt-5 ps-6 sm:ps-12 lg:ps-16">
-        <p className="max-w-xl pe-6 text-lg max-sm:min-h-[5.25rem]">{shown.body}</p>
+      <div role="tabpanel" id="community-picture" aria-labelledby={`tab-${shown.id}`} className="min-w-0 self-end lg:pt-12">
+        <p className="max-w-[60ch] pe-6 pb-5 text-[15px] 2xl:text-lg max-sm:min-h-[5.25rem]">{shown.body}</p>
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div key={shown.id} {...fade} className="mt-8">
-            <AppWindow name={shown.id} alt={shown.alt} className="rounded-none rounded-tl-2xl border-0" />
+          <motion.div key={shown.id} {...fade}>
+            <AppWindow name={shown.id} alt={shown.alt} className="rounded-none rounded-tl-xl border-e-0 border-b-0" />
           </motion.div>
         </AnimatePresence>
       </div>

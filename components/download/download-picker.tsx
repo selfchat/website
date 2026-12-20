@@ -26,7 +26,7 @@ export function DownloadPicker({ initial }: { initial: Release | null }) {
           const files = release?.files[id] ?? [];
           return (
             <section key={id} aria-labelledby={`for-${id}`}>
-              <h2 id={`for-${id}`} className="headline text-4xl">
+              <h2 id={`for-${id}`} className="headline text-3xl">
                 {PLATFORM_NAME[id]}
               </h2>
               <ul className="mt-5 border-b border-line">

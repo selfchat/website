@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { buttonClass } from '@selfchat/ui/button';
 import { LogoMark } from '@selfchat/ui/logo';
 import { AppWindow } from '@/components/app-picture';
 import { CommunityShowcase } from '@/components/community-showcase';
@@ -61,8 +60,8 @@ function Points({ points, className }: { points: Point[]; className?: string }) 
     <dl className={className}>
       {points.map((p) => (
         <div key={p.title}>
-          <dt className="font-display text-xl font-bold">{p.title}</dt>
-          <dd className="mt-1 max-w-[46ch] text-muted">{p.body}</dd>
+          <dt className="font-display text-lg font-bold 2xl:text-xl">{p.title}</dt>
+          <dd className="mt-1 max-w-[46ch] text-[15px] text-muted 2xl:text-[17px]">{p.body}</dd>
         </div>
       ))}
     </dl>
@@ -70,9 +69,9 @@ function Points({ points, className }: { points: Point[]; className?: string }) 
 }
 
 // Text outside the bubbles lines up with the text in the first one.
-const wrap = 'w-full px-5 sm:px-15 lg:px-19';
-const title = 'headline text-[clamp(2.5rem,5.5vw,5rem)]';
-const textLink = 'whitespace-nowrap font-semibold text-volt-text underline decoration-2 underline-offset-4';
+const wrap = 'page';
+const title = 'headline headline-section';
+const textLink = 'whitespace-nowrap font-medium text-volt-text underline underline-offset-4';
 
 /**
  * The page is laid out like the logo: two speech bubbles, one pushed left
@@ -82,61 +81,57 @@ export default async function HomePage() {
   const release = await fetchLatestRelease();
   return (
     <main className="flex flex-1 flex-col overflow-x-clip">
-      {/* The first bubble */}
-      <section className="bubble-says ms-2 me-[5vw] mt-2 overflow-hidden bg-volt text-on-volt sm:ms-3">
-        <div className="px-6 pt-12 sm:px-12 sm:pt-16 lg:px-16">
-          <h1 className="headline text-[clamp(3.25rem,9.9vw,11rem)]">
-            Talk to your people.
-            <br />
-            Nobody in the middle.
-          </h1>
-          <div className="mt-8 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 sm:mt-10">
-            <p className="max-w-[52ch] text-lg sm:text-xl">
+      <div className={`${wrap} pt-4`}>
+        {/* The first bubble */}
+        <section className="bubble bubble-says grid gap-x-10 gap-y-10 overflow-hidden ps-6 pt-10 sm:ps-10 sm:pt-12 lg:me-10 lg:grid-cols-[minmax(21rem,27%)_1fr] 2xl:gap-x-16 lg:ps-12 lg:pt-0">
+          <div className="pe-6 lg:self-center lg:py-14 lg:pe-0">
+            <h1 className="headline headline-first">
+              <span className="block">Talk to your people.</span> <span className="block">Nobody in the middle.</span>
+            </h1>
+            <p className="mt-5 max-w-[46ch] text-muted 2xl:mt-7 2xl:text-xl">
               Chats, calls, game streams and whole communities, in one private app. No phone number, no email, and no
               company server holding your conversations.
             </p>
-            <DownloadButton initial={release} tone="volt" className="items-start" />
+            <DownloadButton initial={release} className="mt-7 items-start" />
           </div>
-        </div>
-        <div className="mt-10 ps-6 sm:mt-14 sm:ps-12 lg:ps-16">
           <AppWindow
             name="gaming-voice"
             alt="selfchat with a gaming community open: six people in a voice channel, watching Bob stream a space game"
             cut="middle"
-            className="rounded-none rounded-tl-2xl border-0"
+            className="self-end rounded-none rounded-tl-xl border-e-0 border-b-0 lg:mt-10"
           />
-        </div>
-      </section>
+        </section>
 
-      {/* The second, answering it */}
-      <CommunityShowcase className="ms-[5vw] me-2 mt-3 sm:me-3" />
+        {/* The second, answering it */}
+        <CommunityShowcase className="mt-3 lg:ms-10" />
+      </div>
 
       {/* Gaming */}
-      <section className="pt-24 sm:pt-32">
+      <section className="pt-20 sm:pt-24">
         <div className={wrap}>
           <h2 className={title}>Made for game night</h2>
         </div>
-        <div className="mt-10 sm:mx-3">
+        {/* Beside the picture on a large screen, where it would be too tall on its own. */}
+        <div className={`${wrap} mt-8 grid gap-x-16 gap-y-10 min-[110rem]:grid-cols-[2.1fr_1fr] min-[110rem]:items-center`}>
           <AppWindow
             name="gaming-full-screen"
             alt="Frank’s stream of a kart race in full screen, with the people in the voice channel and the call’s controls below"
             cut="middle"
-            className="rounded-none border-0 sm:rounded-2xl"
           />
-        </div>
-        <div className={wrap}>
-          <Points points={gaming} className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" />
-          <p className="mt-10 max-w-[65ch] text-muted">
-            Finding your games, sharing their sound and the overlay work on Windows for now.{' '}
-            <Link href="/docs/communities/games" className={textLink}>
-              Read about games
-            </Link>
-          </p>
+          <div>
+            <Points points={gaming} className="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 min-[110rem]:grid-cols-1" />
+            <p className="mt-10 max-w-[65ch] text-muted">
+              Finding your games, sharing their sound and the overlay work on Windows for now.{' '}
+              <Link href="/docs/communities/games" className={textLink}>
+                Read about games
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Friends */}
-      <section className={`${wrap} grid items-center gap-x-16 gap-y-10 pt-28 sm:pt-40 lg:grid-cols-[1fr_1.5fr]`}>
+      <section className={`${wrap} grid items-center gap-x-16 gap-y-10 pt-20 sm:pt-28 lg:grid-cols-[1fr_1.7fr]`}>
         <div>
           <h2 className={title}>For every day, too</h2>
           <Points points={everyday} className="mt-8 grid gap-7" />
@@ -144,22 +139,22 @@ export default async function HomePage() {
             Read about chats and groups
           </Link>
         </div>
-        <AppWindow name="direct-chat" alt="A direct chat with Carol, with a file and an album of photos from a trip" cut="middle" className="lg:-me-36" />
+        <AppWindow name="direct-chat" alt="A direct chat with Carol, with a file and an album of photos from a trip" cut="middle" />
       </section>
 
       {/* Privacy, as the conversation it protects */}
-      <section className="mt-28 bg-ground py-24 sm:mt-40 sm:py-32">
+      <section className="mt-20 bg-ground py-20 sm:mt-28">
         <div className={wrap}>
           <h2 className={title}>Between you and them</h2>
-          <div className="mt-12 grid gap-2 font-display text-2xl leading-tight font-semibold sm:text-4xl">
-            <p className="max-w-[18em] justify-self-start rounded-[2rem] rounded-br-md bg-background px-7 py-5 sm:px-10 sm:py-7">
+          <div className="mt-10 grid gap-2 font-display text-xl leading-snug font-semibold sm:text-2xl 2xl:text-3xl">
+            <p className="max-w-[22em] justify-self-start rounded-[1.75rem] rounded-br-md bg-background px-7 py-5 sm:px-8">
               Still on for Saturday? I booked the spot by the lake.
             </p>
-            <p className="max-w-[18em] justify-self-end rounded-[2rem] rounded-tl-md bg-volt px-7 py-5 text-on-volt sm:px-10 sm:py-7">
+            <p className="max-w-[22em] justify-self-end rounded-[1.75rem] rounded-tl-md bg-volt px-7 py-5 text-on-volt sm:px-8">
               Yes! I’ll bring the tent and the good coffee.
             </p>
           </div>
-          <Points points={privacy} className="mt-14 grid gap-x-12 gap-y-9 lg:grid-cols-3" />
+          <Points points={privacy} className="mt-10 grid gap-x-12 gap-y-9 lg:grid-cols-3" />
           <Link href="/docs/privacy-and-safety/how-encryption-works" className={`mt-10 inline-block ${textLink}`}>
             How encryption works
           </Link>
@@ -167,17 +162,17 @@ export default async function HomePage() {
       </section>
 
       {/* Getting started */}
-      <section className={`${wrap} py-24 sm:py-32`}>
+      <section className={`${wrap} py-20`}>
         <h2 className={title}>Start in a few minutes</h2>
-        <ol className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-3">
+        <ol className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="flex gap-5">
-              <span aria-hidden className="headline w-[0.65em] shrink-0 text-7xl text-volt-text">
+              <span aria-hidden className="headline w-[0.65em] shrink-0 text-5xl text-volt-text">
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-xl font-bold">{s.title}</h3>
-                <p className="mt-1 text-muted">{s.body}</p>
+                <h3 className="text-lg font-bold 2xl:text-xl">{s.title}</h3>
+                <p className="mt-1 text-[15px] text-muted 2xl:text-[17px]">{s.body}</p>
               </div>
             </li>
           ))}
@@ -185,45 +180,44 @@ export default async function HomePage() {
       </section>
 
       {/* How it's built */}
-      <section className="border-t border-line py-24 sm:py-32">
+      <section className="border-t border-line py-20">
         <div className={wrap}>
           <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <h2 className={title}>How it works without a company in it</h2>
-            <p className="max-w-[52ch] text-lg text-muted">
+            <p className="max-w-[52ch] text-muted 2xl:text-lg">
               Every piece is yours, a friend’s, or only ever sees data it can’t read.{' '}
               <Link href="/docs/how-it-works" className={textLink}>
                 The full technical picture
               </Link>
             </p>
           </div>
-          <div className="mt-12">
+          <div className="mt-10">
             <HowItFits />
           </div>
-          <Points points={built} className="mt-14 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" />
+          <Points points={built} className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" />
         </div>
       </section>
 
       {/* Roadmap */}
-      <section className="border-t border-line py-24 sm:py-32">
+      <section className="border-t border-line py-20">
         <div className={wrap}>
           <h2 className={title}>Where it’s going</h2>
-          <Points points={roadmap} className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-4" />
+          <Points points={roadmap} className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-4" />
         </div>
       </section>
 
       {/* The last word */}
-      <section className="bubble-answers ms-[5vw] me-2 bg-volt px-6 py-16 text-on-volt sm:me-3 sm:px-12 sm:py-24 lg:px-16">
-        <h2 className="headline text-[clamp(3rem,9vw,8.5rem)]">Your turn.</h2>
-        <div className="mt-10 flex flex-wrap items-start gap-3">
-          <DownloadButton initial={release} tone="volt" className="items-start" />
-          <Link
-            href="/docs/getting-started"
-            className={buttonClass({ variant: 'ghost', size: 'lg', className: 'border border-on-volt/40 text-on-volt hover:bg-on-volt/10 hover:text-on-volt' })}
-          >
-            Read the getting started guide
-          </Link>
-        </div>
-      </section>
+      <div className={wrap}>
+        <section className="bubble bubble-answers flex flex-wrap items-center justify-between gap-x-12 gap-y-8 px-6 py-12 sm:px-12 lg:ms-10">
+          <div>
+            <h2 className="headline headline-first">Your turn.</h2>
+            <Link href="/docs/getting-started" className={`mt-4 inline-block ${textLink}`}>
+              Read the getting started guide
+            </Link>
+          </div>
+          <DownloadButton initial={release} className="items-start" />
+        </section>
+      </div>
 
       <footer className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-10 text-sm text-muted`}>
         <span className="inline-flex items-center gap-2">

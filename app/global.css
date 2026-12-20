@@ -106,24 +106,51 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+/* The landing and download pages' column. It grows with the window, so a
+   large monitor isn't mostly empty, and stops before lines get too long. */
+@utility page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: clamp(72rem, 89vw, 144rem);
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+@utility headline-first {
+  font-size: clamp(3rem, 1.2rem + 3.5vw, 6.5rem);
+}
+@utility headline-section {
+  font-size: clamp(2.25rem, 1.4rem + 1.7vw, 4.25rem);
+}
+
 /* Headlines on the landing and download pages: the brand's display face,
-   condensed and heavy, so it can be very large. */
+   condensed and heavy. */
 @utility headline {
   font-family: var(--font-display);
   font-weight: 800;
   font-stretch: 80%;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 /* The logo's shape: a bubble with one sharp corner. The first one speaks
-   (sharp at the bottom right), the second answers (sharp at the top left). */
+   (sharp at the bottom right), the second answers (sharp at the top left).
+   A bubble is the theme's own background with some of --tint in it: dark in
+   Graphite, light in Paper. --tint is volt unless the bubble sets it. */
+@utility bubble {
+  --tint: var(--sc-volt);
+  background-color: color-mix(in oklab, var(--tint) 26%, var(--sc-canvas));
+  .dark & {
+    background-color: color-mix(in oklab, var(--tint) 19%, var(--sc-ground));
+  }
+}
 @utility bubble-says {
-  border-radius: clamp(28px, 5vw, 72px);
-  border-bottom-right-radius: 10px;
+  border-radius: clamp(24px, 3vw, 44px);
+  border-bottom-right-radius: 6px;
 }
 @utility bubble-answers {
-  border-radius: clamp(28px, 5vw, 72px);
-  border-top-left-radius: 10px;
+  border-radius: clamp(24px, 3vw, 44px);
+  border-top-left-radius: 6px;
 }

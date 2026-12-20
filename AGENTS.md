@@ -79,13 +79,17 @@ The site looks like the app because it's built from the app's parts.
 ## The landing and download pages
 
 - **The logo is the layout.** Two bubbles with one sharp corner each, one
-  pushed left (`bubble-says`) and one right (`bubble-answers`), as if one
-  answers the other. They carry the page's colour: volt, and the colour of
-  the community being shown. Everything between them is quiet: no cards,
-  no glows, no icons beside headings.
-- **`headline`** (`app/global.css`) is for the few big headings on these
-  pages, and page titles in the docs. Keep it to a short line.
-- Text is left-aligned, and lines up with the text in the first bubble.
+  to the left (`bubble bubble-says`) and one to the right
+  (`bubble bubble-answers`), as if one answers the other.
+- **Bubbles follow the theme:** dark in Graphite, light in Paper, with a
+  tint of colour (`--tint`): volt, or the community being shown. Never a
+  bright block on the dark theme. Volt itself is for the button.
+- **Sizes follow the window.** Everything sits in one column (`page` in
+  `app/global.css`) that grows to nearly the whole window (2304px at most), and headings grow with it
+  (`headline` with `headline-first` or `headline-section`). A bubble fits
+  on the screen with its whole picture. Check 1280 and 2560px wide.
+- Everything between the bubbles is quiet: no cards, no glows, no icons
+  beside headings. Text is left-aligned.
 - Points are a heading and a sentence (`Points`), not boxes. Number only
   things done in order.
 

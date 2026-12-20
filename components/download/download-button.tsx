@@ -15,25 +15,18 @@ import { useDownload } from './use-download';
  */
 export function DownloadButton({
   initial,
-  tone = 'default',
   others = true,
   className,
 }: {
   /** The release read when the site was built; without it, it's read in the browser. */
   initial?: Release | null;
-  /** "volt" for a button on a volt background. */
-  tone?: 'default' | 'volt';
   /** Link to the download page for other systems. */
   others?: boolean;
   className?: string;
 }) {
   const { platform, release } = useDownload(initial ?? null);
-  const big =
-    tone === 'volt'
-      ? buttonClass({ size: 'lg', className: 'border-0 bg-on-volt text-volt hover:bg-on-volt/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-volt' })
-      : buttonClass({ variant: 'primary', size: 'lg' });
-  const note = cn('text-sm', tone === 'volt' ? 'text-on-volt/75' : 'text-muted');
-  const noteLink = cn('underline underline-offset-4', tone === 'volt' ? 'hover:text-on-volt' : 'hover:text-fg');
+  const big = buttonClass({ variant: 'primary', size: 'lg' });
+  const noteLink = 'underline underline-offset-4 hover:text-fg';
 
   let button: React.ReactNode;
   let caption: React.ReactNode = null;
@@ -83,7 +76,7 @@ export function DownloadButton({
   return (
     <div className={cn('flex flex-col items-center gap-2', className)}>
       {button}
-      {caption ? <p className={note}>{caption}</p> : null}
+      {caption ? <p className="text-sm text-muted">{caption}</p> : null}
     </div>
   );
 }
