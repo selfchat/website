@@ -26,6 +26,8 @@ In a community, open its menu and choose **Community settings**, then **Roles**.
 <Step>
 ### Make a role
 Click **Create role**, give it a name and a colour, and switch on what it may do. Turn on **Show separately in the members list** if people with this role should be listed under its name.
+
+Besides the ready-made colours, **Custom colour** <ComingBadge /> will let you pick any colour. Names in it are made a little lighter or darker where they'd be hard to read, on each theme.
 </Step>
 <Step>
 ### Put roles in order
@@ -57,6 +59,7 @@ Click someone's name, choose **Roles**, and tick the roles they should have.
 | **Manage emoji** | Add, rename and remove the community's own emoji. |
 | **Remove people** | Remove people whose roles are below theirs. |
 | **Ban people** | Remove people for good, so they can't join again. |
+| **See the server's version** <ComingBadge /> | See which version the community server runs, and whether an update is out. Nobody has it to begin with, apart from the owner and people who may manage the community. |
 | **Manage the community** | Everything, everywhere, like the owner (but they can't remove the owner). |
 
 ## Permissions in a channel or category
@@ -103,6 +106,18 @@ Say what's wrong if you like (a few words help), and tick **Block Bob too** (wit
 
 People who may **Manage messages** see reports in **Community settings › Reports**. Each report shows who reported what, in which channel, and why. From there you can go to the channel, remove the person, or choose **Done** once it's dealt with, which takes it off the list for every moderator.
 
+## Lift a ban <ComingBadge />
+
+<Coming>
+**Community settings › Bans** will list everyone who's banned, with who banned them and when, for people who may **Ban people**. Choose **Lift ban** next to someone to let them join again with an invite.
+</Coming>
+
+## See what moderators did <ComingBadge />
+
+<Coming>
+**Community settings › Moderator log** will show what moderators did, the newest first: people removed, banned or let back in, other people's messages deleted, and roles made, changed, given or taken away. People who may **Manage messages** can read it. Deleting your own message isn't in it.
+</Coming>
+
 <UnderTheHood>
 **One set of rules, in two places.** What someone may do is worked out by one function in selfchat's shared protocol code (`selfchat-proto`, `community_roles::permissions`). The community server uses it to check every request, and the app uses it only to hide buttons you can't use. Hiding a button is never what stops you: the server refuses anything your roles don't allow.
 
@@ -117,6 +132,8 @@ People who may **Manage messages** see reports in **Community settings › Repor
 **What a server sends you.** The community server keeps a view of what each person can see. Messages, edits, reactions, typing and voice activity in a channel you can't see aren't sent to you at all, and a channel that becomes hidden from you is taken off your list. Reports are only sent to people who may manage messages.
 
 **What reports contain.** Channel messages aren't end-to-end encrypted, so the community server already has the message: a report names it, the person who sent it, who reported it and the reason (up to 1,024 characters). They're kept on the community server until a moderator marks them done. Each person can send up to 10 reports a minute.
+
+**What the moderator log keeps** <ComingBadge /> is who did something, to whom, what and when, never the text of a deleted message. It's kept on the community server. An entry about a channel you can't see doesn't name the channel. Bans from before the community server kept who made them show without a name.
 
 **Blocking** happens on your devices, not on the server: it's the same block as in [Blocking and ignoring](/docs/privacy-and-safety/blocking-and-ignoring), so it applies to that person everywhere in selfchat.
 </UnderTheHood>

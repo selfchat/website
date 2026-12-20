@@ -3,18 +3,14 @@ title: GIFs
 description: Turn on GIF search, choose how private it is, and share it with friends.
 ---
 
-<Coming>
-GIF relays and the new **Settings › Files** layout come in the next version of selfchat. Until then GIF search works the way the older labels (**Search directly**, **Through a mailbox server**) describe, and details here may change before release.
-</Coming>
-
 The **GIF** button in the chat bar searches GIFs and sends the one you pick as a file, end-to-end encrypted like any picture, so it shows for everyone in the chat, on every device. GIF search comes from a GIF service (KLIPY or GIPHY), and selfchat has no GIF key of its own built in. So the search is answered by a server, or by your own key.
 
-## How GIFs are found <ComingBadge />
+## How GIFs are found
 
 1. **Your mailbox server** always searches first, if you set it up with a GIF key, or a friend's mailbox server that shares GIF search.
 2. When no mailbox server can, your one choice in **Settings › Files** decides: **selfchat's GIF relay**, **Your own GIF relay**, **Your own GIF key**, or **Off**.
 
-## Choose how GIFs are searched <ComingBadge />
+## Choose how GIFs are searched
 
 **Settings › Files** has a **GIFs** card. **GIF button** turns the button on or off, and **Your mailbox server** says whether one of your mailbox servers (or a friend's) searches GIFs for you. Below it, one choice says what searches when no mailbox server can:
 
@@ -131,7 +127,7 @@ On your server's page in **Settings › Mailbox**, turn on **Share GIF search wi
 
 **Why there's a choice at all.** A GIF service has to receive your search to answer it. Whoever sends the search shows the service an internet address. selfchat lets that be a server instead of you.
 
-**Through a GIF relay** <ComingBadge />**.** A GIF relay answers the mailbox protocol's GIF requests over iroh, so your app reaches it the way it reaches a mailbox server, by its iroh id. Your request carries your device's certificate, so the GIF relay can count searches per account. The GIF service sees only the GIF relay's address and one id for all its searches, never who searches. The GIF relay sees what's searched, which account asked, and your internet address when you connect directly (through an iroh relay your address is hidden from it). It keeps none of that: it counts searches per account and per address for an hour, in memory, and logs only hourly totals. Trending GIFs and GIFs it has fetched are kept in memory for a while so repeats are fast. [Run your own GIF relay](/docs/run-a-gif-relay) has the details.
+**Through a GIF relay.** A GIF relay answers the mailbox protocol's GIF requests over iroh, so your app reaches it the way it reaches a mailbox server, by its iroh id. Your request carries your device's certificate, so the GIF relay can count searches per account. The GIF service sees only the GIF relay's address and one id for all its searches, never who searches. The GIF relay sees what's searched, which account asked, and your internet address when you connect directly (through an iroh relay your address is hidden from it). It keeps none of that: it counts searches per account and per address for an hour, in memory, and logs only hourly totals. Trending GIFs and GIFs it has fetched are kept in memory for a while so repeats are fast. [Run your own GIF relay](/docs/run-a-gif-relay) has the details.
 
 **Through your own mailbox server:**
 
@@ -147,7 +143,7 @@ KLIPY sees only the server's address and the search words, the same for everyone
 
 **Searching directly.** Your app calls the GIF service itself, with your own key and a random id for your device. KLIPY sees your internet address and what you search for, but nothing about your account, friends or chats.
 
-**Which way is used.** <ComingBadge /> Your app checks every few minutes for your own mailbox server with GIF search on, then a friend's that shares it, then your choice: your GIF relay, or searching directly with your own key. A GIF is always downloaded the same way it was found. The built-in mailbox never offers GIF search, because searching from your own computer wouldn't hide you.
+**Which way is used.** Your app checks every few minutes for your own mailbox server with GIF search on, then a friend's that shares it, then your choice: your GIF relay, or searching directly with your own key. A GIF is always downloaded the same way it was found. The built-in mailbox never offers GIF search, because searching from your own computer wouldn't hide you.
 
 **Sending a GIF.** Whichever way you search, the GIF you pick is downloaded first and sent as an ordinary encrypted file. Your friends' apps never contact KLIPY, so it never learns who received it.
 
