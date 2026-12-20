@@ -76,6 +76,19 @@ The site looks like the app because it's built from the app's parts.
   public `packages/ui` directory in selfchat/client. Keep the full commit
   hash when updating the design system.
 
+## The landing and download pages
+
+- **The logo is the layout.** Two bubbles with one sharp corner each, one
+  pushed left (`bubble-says`) and one right (`bubble-answers`), as if one
+  answers the other. They carry the page's colour: volt, and the colour of
+  the community being shown. Everything between them is quiet: no cards,
+  no glows, no icons beside headings.
+- **`headline`** (`app/global.css`) is for the few big headings on these
+  pages, and page titles in the docs. Keep it to a short line.
+- Text is left-aligned, and lines up with the text in the first bubble.
+- Points are a heading and a sentence (`Points`), not boxes. Number only
+  things done in order.
+
 ## Pictures of the app
 
 - `<AppPicture name alt caption />` in a guide and `<AppWindow>` on the home

@@ -1,407 +1,240 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BellOff,
-  Cpu,
-  FileText,
-  Image as ImageIcon,
-  Keyboard,
-  KeyRound,
-  Laptop,
-  Lock,
-  MailOpen,
-  Network,
-  Server,
-  ShieldCheck,
-  Smile,
-  UserPlus,
-  Users,
-  Waypoints,
-} from 'lucide-react';
-import type { ComponentType } from 'react';
+import type { ReactNode } from 'react';
 import { buttonClass } from '@selfchat/ui/button';
 import { LogoMark } from '@selfchat/ui/logo';
 import { AppWindow } from '@/components/app-picture';
 import { CommunityShowcase } from '@/components/community-showcase';
 import { DownloadButton } from '@/components/download/download-button';
 import { HowItFits } from '@/components/how-it-fits';
-import { Card } from '@/components/ui/card';
 import { fetchLatestRelease } from '@/lib/releases';
 import { downloadUrl } from '@/lib/shared';
 
-type Icon = ComponentType<{ className?: string }>;
+type Point = { title: string; body: ReactNode };
 
-const pillars: { icon: Icon; title: string; body: string }[] = [
-  {
-    icon: KeyRound,
-    title: 'No phone number, no email',
-    body: 'Pick a username and start. Your account is a key on your own devices, not a row in a company database.',
-  },
-  {
-    icon: Lock,
-    title: 'Only your friends can read it',
-    body: 'Messages, files and calls are end-to-end encrypted. Not even the servers that help carry them can open them.',
-  },
-  {
-    icon: Laptop,
-    title: 'Your devices, your messages',
-    body: 'Your chats live on your own computers, not in someone’s cloud. A mailbox you choose holds new messages while you’re away.',
-  },
-];
-
-const gaming: { title: string; body: string }[] = [
+const gaming: Point[] = [
   { title: 'Drop in and talk', body: 'Voice channels are always open. Click one and you’re with your squad, however many of you there are.' },
-  { title: 'Watch everyone’s screen', body: 'Stream your game with its sound, at up to 4K and 120 frames a second, and watch several streams side by side.' },
+  { title: 'Watch everyone’s screen', body: 'Stream your game with its sound, at up to 4K and 120 frames a second. Watch several streams side by side.' },
   { title: 'See who’s playing', body: 'Your friends’ games show on your Friends page, with one click to ask to join.' },
   { title: 'Know who’s talking, mid-game', body: 'An overlay in the corner of your game shows who’s speaking. Your clicks still go to the game.' },
-  { title: 'Any key for push to talk', body: 'F8, J, whatever you like, with no Ctrl needed. It works while you’re in the game.' },
+  { title: 'Push to talk on any key', body: 'F8, J, whatever you like, with no Ctrl needed. It works while you’re in the game.' },
+  { title: 'Play in peace', body: 'Quiet while playing holds back message sounds and notifications. Calls still ring.' },
 ];
 
-const everyday: { title: string; body: string }[] = [
+const everyday: Point[] = [
   { title: 'Say it your way', body: 'Replies, reactions, pins, edits, GIFs, and files up to 100 MB.' },
-  { title: 'Call or share your screen', body: 'Voice and video calls with a friend, or a group of up to 5, straight between your devices.' },
-  { title: 'Encrypted from end to end', body: 'Only the people in the chat can read it. Not us, and not the servers that help carry it.' },
+  { title: 'Call, or share your screen', body: 'Voice and video with a friend, or a group of up to 5.' },
+  { title: 'Bring all your computers', body: 'Add another one with a short code, and your friends and chats come along.' },
+  { title: 'Make it yours', body: 'Light and dark themes, wallpapers, your own message sound and your own shortcuts.' },
 ];
 
-const steps = [
-  {
-    n: '1',
-    title: 'Create an account',
-    body: 'Download selfchat and pick a username. Then keep your account safe with a second device or your recovery words.',
-  },
-  {
-    n: '2',
-    title: 'Add your friends',
-    body: 'Share your friend link or show your friend code. They send a request, you approve it, and you can talk.',
-  },
-  {
-    n: '3',
-    title: 'Chat from anywhere',
-    body: 'Messages go straight from your device to theirs. When they’re offline, a mailbox holds them until they’re back.',
-  },
+const privacy: Point[] = [
+  { title: 'No phone number, no email', body: 'Pick a username and start. Your account is a key on your own devices, not a row in a company’s database.' },
+  { title: 'Only your friends can read it', body: 'Messages, files and calls are end-to-end encrypted. The servers that help carry them can’t open them.' },
+  { title: 'Your chats stay with you', body: 'They live on your computers, not in someone’s cloud. Nobody can message you until you approve them.' },
 ];
 
-const built: { icon: Icon; title: string; body: string }[] = [
-  {
-    icon: Lock,
-    title: 'Encrypted with MLS',
-    body: 'Every chat is an MLS group (the IETF standard for encrypted group messaging), with every device its own member. Keys rotate as you talk.',
-  },
-  {
-    icon: Waypoints,
-    title: 'Straight between devices',
-    body: 'Devices connect by key over QUIC, punching through home routers. When they can’t, a relay forwards packets it can’t read.',
-  },
-  {
-    icon: KeyRound,
-    title: 'Keys, not accounts',
-    body: 'Your account is a key from 24 recovery words. Each device gets its own key, signed by yours. No sign-up server exists.',
-  },
-  {
-    icon: Network,
-    title: 'A directory nobody owns',
-    body: 'Devices find each other through a public peer-to-peer directory, using records signed by your key. No IP addresses go in it.',
-  },
-  {
-    icon: MailOpen,
-    title: 'Mailboxes that can’t read',
-    body: 'Offline mail waits in padded, sealed envelopes under anonymous inboxes, so a mailbox can’t tell who it’s for or who sent it.',
-  },
-  {
-    icon: Cpu,
-    title: 'A Rust core',
-    body: 'Encryption, storage and networking run in Rust. Chats are stored in an encrypted database, and every update is signed.',
-  },
+const steps: Point[] = [
+  { title: 'Create an account', body: 'Download selfchat and pick a username. Then save your recovery words, or add a second computer.' },
+  { title: 'Add your friends', body: 'Read them your friend code, or send your link. They send a request, and you approve it.' },
+  { title: 'Say hello', body: 'Messages go straight to their device. If they’re offline, a mailbox holds them until they’re back.' },
 ];
 
-const features: { icon: Icon; title: string; body: string }[] = [
-  { icon: FileText, title: 'Files up to 100 MB', body: 'Pictures, videos and documents, encrypted like everything else.' },
-  { icon: ImageIcon, title: 'GIFs and link previews', body: 'Search GIFs and share links without telling anyone who you are.' },
-  { icon: UserPlus, title: 'Friend requests you approve', body: 'Nobody can message you out of the blue unless you let them.' },
-  { icon: BellOff, title: 'Quiet when you want', body: 'Mute chats, set Do not disturb, or stay undisturbed while you play.' },
-  { icon: ShieldCheck, title: 'App lock', body: 'A PIN keeps people who use your device out, on every system.' },
-  { icon: Users, title: 'All your computers', body: 'Add another computer with a short code, and your friends and chats come along.' },
-  { icon: Smile, title: 'Feels like home', body: 'Light and dark themes, your own picture, banner and wallpapers, and your own message sound.' },
-  { icon: Keyboard, title: 'Your own shortcuts', body: 'Choose a key for anything you do often. A key on its own works too.' },
+const built: Point[] = [
+  { title: 'Encrypted with MLS', body: 'Every chat uses the IETF standard for encrypted group messaging, with every device its own member. Keys rotate as you talk.' },
+  { title: 'Straight between devices', body: 'Devices connect by key over QUIC, through home routers. When they can’t, a relay forwards packets it can’t read.' },
+  { title: 'No sign-up server', body: 'Your account is a key made from 24 recovery words. Each device gets its own key, signed by yours.' },
+  { title: 'A directory nobody owns', body: 'Devices find each other through a public peer-to-peer directory, using records you sign. No IP addresses go in it.' },
+  { title: 'Mailboxes that can’t read', body: 'Offline mail waits in padded, sealed envelopes under anonymous inboxes. Use the one in the app, your own server’s, or a friend’s.' },
+  { title: 'Open source, in Rust', body: 'Encryption, storage and networking run in Rust. Chats are kept in an encrypted database, and every update is signed.' },
 ];
 
-const roadmap = [
-  { when: 'Now', title: 'On your computer', body: 'Chats, calls, streaming and communities on Windows, macOS and Linux.' },
-  { when: 'Next', title: 'Phones', body: 'iPhone and Android, on the same core as the desktop app.' },
-  { when: 'Then', title: 'Communities without a server', body: 'Run a small community from your own computer, with nothing to install.' },
-  { when: 'Later', title: 'Backup servers', body: 'Members help keep a community online if its server goes away.' },
+const roadmap: Point[] = [
+  { title: 'Out now', body: 'Chats, calls, streaming and communities on Windows, macOS and Linux.' },
+  { title: 'Next: phones', body: 'iPhone and Android, on the same core as the desktop app.' },
+  { title: 'Then: no server needed', body: 'Run a small community from your own computer, with nothing to install.' },
+  { title: 'Later: backup servers', body: 'Members keep a community online if its server goes away.' },
 ];
 
+/** Headings and short text in columns: no boxes, the type does the work. */
+function Points({ points, className }: { points: Point[]; className?: string }) {
+  return (
+    <dl className={className}>
+      {points.map((p) => (
+        <div key={p.title}>
+          <dt className="font-display text-xl font-bold">{p.title}</dt>
+          <dd className="mt-1 max-w-[46ch] text-muted">{p.body}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+// Text outside the bubbles lines up with the text in the first one.
+const wrap = 'w-full px-5 sm:px-15 lg:px-19';
+const title = 'headline text-[clamp(2.5rem,5.5vw,5rem)]';
+const textLink = 'whitespace-nowrap font-semibold text-volt-text underline decoration-2 underline-offset-4';
+
+/**
+ * The page is laid out like the logo: two speech bubbles, one pushed left
+ * and one right, with their sharp corners facing.
+ */
 export default async function HomePage() {
   const release = await fetchLatestRelease();
   return (
-    <main className="flex flex-1 flex-col">
-      {/* Hero */}
-      <section className="relative overflow-hidden px-4 pt-16 pb-20 sm:pt-24">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute top-0 left-1/2 size-[720px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-25 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #c8f542, transparent 60%)' }}
-        />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-          <LogoMark className="size-14" />
-          <h1 className="mt-6 text-4xl font-semibold sm:text-6xl">
+    <main className="flex flex-1 flex-col overflow-x-clip">
+      {/* The first bubble */}
+      <section className="bubble-says ms-2 me-[5vw] mt-2 overflow-hidden bg-volt text-on-volt sm:ms-3">
+        <div className="px-6 pt-12 sm:px-12 sm:pt-16 lg:px-16">
+          <h1 className="headline text-[clamp(3.25rem,9.9vw,11rem)]">
             Talk to your people.
             <br />
             Nobody in the middle.
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted">
-            Chats, calls, game streams and whole communities, in one private app. There’s no phone number, no email and no
-            company server holding your conversations: your devices talk straight to your friends’.
-          </p>
-          <div className="mt-8 flex flex-wrap items-start justify-center gap-3">
-            <DownloadButton initial={release} />
-            <Link href="/docs/how-it-works" className={buttonClass({ variant: 'secondary', size: 'lg' })}>
-              See how it works <ArrowRight />
-            </Link>
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 sm:mt-10">
+            <p className="max-w-[52ch] text-lg sm:text-xl">
+              Chats, calls, game streams and whole communities, in one private app. No phone number, no email, and no
+              company server holding your conversations.
+            </p>
+            <DownloadButton initial={release} tone="volt" className="items-start" />
           </div>
         </div>
-        <div className="relative mx-auto mt-14 max-w-6xl">
+        <div className="mt-10 ps-6 sm:mt-14 sm:ps-12 lg:ps-16">
           <AppWindow
             name="gaming-voice"
             alt="selfchat with a gaming community open: six people in a voice channel, watching Bob stream a space game"
             cut="middle"
-            className="shadow-pop"
+            className="rounded-none rounded-tl-2xl border-0"
           />
         </div>
       </section>
 
-      {/* Communities */}
-      <section className="border-t border-line bg-card px-4 py-20">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">A place for whatever brings you together</h2>
-          <p className="mt-3 max-w-2xl text-lg text-muted">
-            A community has channels to talk in, voice channels to hang out in, and roles that keep it running. It lives on a
-            server you or a friend run, so it belongs to its people.
-          </p>
-          <div className="mt-10">
-            <CommunityShowcase />
-          </div>
-          <Link href="/docs/communities" className="mt-6 inline-flex items-center gap-1.5 font-medium text-volt-text">
-            Start a community <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </section>
+      {/* The second, answering it */}
+      <CommunityShowcase className="ms-[5vw] me-2 mt-3 sm:me-3" />
 
       {/* Gaming */}
-      <section className="border-t border-line px-4 py-20">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">Made for game night</h2>
-          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.75fr_1fr]">
-            <AppWindow
-              name="gaming-side-by-side"
-              alt="Two game streams side by side in a voice channel: a space flight and a kart race, each with its own volume"
-              cut="middle"
-            />
-            <div>
-              <dl className="divide-y divide-line">
-                {gaming.map((g) => (
-                  <div key={g.title} className="py-3.5 first:pt-0">
-                    <dt className="font-semibold">{g.title}</dt>
-                    <dd className="mt-0.5 text-muted">{g.body}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-3 text-sm text-muted">Finding your games, sharing their sound and the overlay work on Windows for now.</p>
-              <Link href="/docs/communities/games" className="mt-4 inline-flex items-center gap-1.5 font-medium text-volt-text">
-                More about games <ArrowRight className="size-4" />
-              </Link>
-            </div>
-          </div>
+      <section className="pt-24 sm:pt-32">
+        <div className={wrap}>
+          <h2 className={title}>Made for game night</h2>
+        </div>
+        <div className="mt-10 sm:mx-3">
+          <AppWindow
+            name="gaming-full-screen"
+            alt="Frank’s stream of a kart race in full screen, with the people in the voice channel and the call’s controls below"
+            cut="middle"
+            className="rounded-none border-0 sm:rounded-2xl"
+          />
+        </div>
+        <div className={wrap}>
+          <Points points={gaming} className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" />
+          <p className="mt-10 max-w-[65ch] text-muted">
+            Finding your games, sharing their sound and the overlay work on Windows for now.{' '}
+            <Link href="/docs/communities/games" className={textLink}>
+              Read about games
+            </Link>
+          </p>
         </div>
       </section>
 
       {/* Friends */}
-      <section className="border-t border-line bg-card px-4 py-20">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">And for the people you talk to every day</h2>
-          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1fr_1.75fr]">
-            <div className="max-lg:order-last">
-              <dl className="divide-y divide-line">
-                {everyday.map((g) => (
-                  <div key={g.title} className="py-3.5 first:pt-0">
-                    <dt className="font-semibold">{g.title}</dt>
-                    <dd className="mt-0.5 text-muted">{g.body}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link href="/docs/chats" className="mt-4 inline-flex items-center gap-1.5 font-medium text-volt-text">
-                Chats and groups <ArrowRight className="size-4" />
-              </Link>
-            </div>
-            <AppWindow name="direct-chat" alt="A direct chat with Carol, with a file and an album of photos from a trip" cut="middle" />
-          </div>
+      <section className={`${wrap} grid items-center gap-x-16 gap-y-10 pt-28 sm:pt-40 lg:grid-cols-[1fr_1.5fr]`}>
+        <div>
+          <h2 className={title}>For every day, too</h2>
+          <Points points={everyday} className="mt-8 grid gap-7" />
+          <Link href="/docs/chats" className={`mt-8 inline-block ${textLink}`}>
+            Read about chats and groups
+          </Link>
         </div>
+        <AppWindow name="direct-chat" alt="A direct chat with Carol, with a file and an album of photos from a trip" cut="middle" className="lg:-me-36" />
       </section>
 
-      {/* Pillars */}
-      <section className="border-t border-line px-4 py-16">
-        <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
-          {pillars.map((p) => (
-            <div key={p.title}>
-              <span className="flex size-10 items-center justify-center rounded-xl bg-surface-2 text-volt-text">
-                <p.icon className="size-5" />
-              </span>
-              <h2 className="mt-4 text-lg font-semibold">{p.title}</h2>
-              <p className="mt-1.5 text-muted">{p.body}</p>
-            </div>
-          ))}
+      {/* Privacy, as the conversation it protects */}
+      <section className="mt-28 bg-ground py-24 sm:mt-40 sm:py-32">
+        <div className={wrap}>
+          <h2 className={title}>Between you and them</h2>
+          <div className="mt-12 grid gap-2 font-display text-2xl leading-tight font-semibold sm:text-4xl">
+            <p className="max-w-[18em] justify-self-start rounded-[2rem] rounded-br-md bg-background px-7 py-5 sm:px-10 sm:py-7">
+              Still on for Saturday? I booked the spot by the lake.
+            </p>
+            <p className="max-w-[18em] justify-self-end rounded-[2rem] rounded-tl-md bg-volt px-7 py-5 text-on-volt sm:px-10 sm:py-7">
+              Yes! I’ll bring the tent and the good coffee.
+            </p>
+          </div>
+          <Points points={privacy} className="mt-14 grid gap-x-12 gap-y-9 lg:grid-cols-3" />
+          <Link href="/docs/privacy-and-safety/how-encryption-works" className={`mt-10 inline-block ${textLink}`}>
+            How encryption works
+          </Link>
         </div>
       </section>
 
       {/* Getting started */}
-      <section className="border-t border-line px-4 py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-semibold">Start in a few minutes</h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-muted">Three steps, and no forms to fill in.</p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-3">
-            {steps.map((s) => (
-              <Card key={s.n} className="gap-0 p-6">
-                <span className="flex size-8 items-center justify-center rounded-full bg-volt font-semibold text-on-volt">{s.n}</span>
-                <h3 className="mt-4 text-lg font-semibold">{s.title}</h3>
-                <p className="mt-1.5 text-muted">{s.body}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
+      <section className={`${wrap} py-24 sm:py-32`}>
+        <h2 className={title}>Start in a few minutes</h2>
+        <ol className="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="flex gap-5">
+              <span aria-hidden className="headline w-[0.65em] shrink-0 text-7xl text-volt-text">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-xl font-bold">{s.title}</h3>
+                <p className="mt-1 text-muted">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* How it's built */}
-      <section className="border-t border-line bg-card px-4 py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-semibold">How it’s built</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-muted">
-            No central service knows who you are or who you talk to. Every piece is either yours, a friend’s, or only
-            ever sees data it can’t read.
-          </p>
-          <HowItFits />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {built.map((b) => (
-              <Card key={b.title} className="gap-0 bg-background p-5 shadow-none">
-                <b.icon className="size-5 text-volt-text" />
-                <h3 className="mt-3 font-semibold">{b.title}</h3>
-                <p className="mt-1 text-sm text-muted">{b.body}</p>
-              </Card>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Link href="/docs/how-it-works" className="inline-flex items-center gap-1.5 font-medium text-volt-text">
-              The full technical picture <ArrowRight className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Mailboxes */}
-      <section className="px-4 py-20">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 rounded-3xl border border-line bg-card p-8 sm:grid-cols-[1fr_1.1fr] sm:p-12">
-          <div>
-            <span className="flex size-10 items-center justify-center rounded-xl bg-surface-2 text-volt-text">
-              <MailOpen className="size-5" />
-            </span>
-            <h2 className="mt-4 text-3xl font-semibold">Messages wait for you, safely</h2>
-            <p className="mt-3 text-muted">
-              When a friend is offline, your message waits in a <strong className="text-fg">mailbox</strong>: one
-              built into selfchat on your computer, a small server of your own, or a friend’s. A mailbox holds the message
-              sealed, so it can’t read it, and hands it over when your friend comes back.
+      <section className="border-t border-line py-24 sm:py-32">
+        <div className={wrap}>
+          <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <h2 className={title}>How it works without a company in it</h2>
+            <p className="max-w-[52ch] text-lg text-muted">
+              Every piece is yours, a friend’s, or only ever sees data it can’t read.{' '}
+              <Link href="/docs/how-it-works" className={textLink}>
+                The full technical picture
+              </Link>
             </p>
-            <Link href="/docs/mailboxes" className="mt-5 inline-flex items-center gap-1.5 font-medium text-volt-text">
-              How mailboxes work <ArrowRight className="size-4" />
-            </Link>
           </div>
-          <div className="grid gap-3 text-sm">
-            {[
-              { icon: Laptop, t: 'Built-in mailbox', d: 'Inside selfchat on your computer. Nothing to set up.' },
-              { icon: Server, t: 'A mailbox server', d: 'On a Raspberry Pi, a NAS or a small rented server. Always on.' },
-              { icon: Users, t: 'A friend’s mailbox', d: 'A friend with a mailbox server can hold your messages too.' },
-            ].map((m) => (
-              <div key={m.t} className="flex items-start gap-3 rounded-xl border border-line bg-background p-4">
-                <m.icon className="mt-0.5 size-5 shrink-0 text-volt-text" />
-                <div>
-                  <p className="font-medium">{m.t}</p>
-                  <p className="text-muted">{m.d}</p>
-                </div>
-              </div>
-            ))}
+          <div className="mt-12">
+            <HowItFits />
           </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="border-t border-line px-4 py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-semibold">And the things you’d expect</h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-muted">
-            Without trading away who you talk to and what you say.
-          </p>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((f) => (
-              <Card key={f.title} className="gap-0 p-5 shadow-none">
-                <f.icon className="size-5 text-volt-text" />
-                <h3 className="mt-3 font-semibold">{f.title}</h3>
-                <p className="mt-1 text-sm text-muted">{f.body}</p>
-              </Card>
-            ))}
-          </div>
+          <Points points={built} className="mt-14 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" />
         </div>
       </section>
 
       {/* Roadmap */}
-      <section className="border-t border-line px-4 py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-semibold">Where selfchat is going</h2>
-          <ol className="mt-12 grid gap-4 sm:grid-cols-4">
-            {roadmap.map((r, i) => (
-              <li key={r.when} className="flex">
-                <Card className="flex-1 gap-0 p-5">
-                <span
-                  className={`text-xs font-semibold tracking-wide uppercase ${i === 0 ? 'text-volt-text' : 'text-muted'}`}
-                >
-                  {r.when}
-                </span>
-                <h3 className="mt-2 font-semibold">{r.title}</h3>
-                <p className="mt-1 text-sm text-muted">{r.body}</p>
-                </Card>
-              </li>
-            ))}
-          </ol>
+      <section className="border-t border-line py-24 sm:py-32">
+        <div className={wrap}>
+          <h2 className={title}>Where it’s going</h2>
+          <Points points={roadmap} className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-4" />
         </div>
       </section>
 
-      {/* Call to action */}
-      <section className="px-4 pb-24">
-        <div className="mx-auto flex max-w-3xl flex-col items-center rounded-3xl bg-volt px-6 py-14 text-center text-on-volt">
-          <h2 className="text-3xl font-semibold">Ready when you are</h2>
-          <p className="mt-3 max-w-md opacity-80">Download selfchat, pick a username, and send your friend link.</p>
-          <div className="mt-7 flex flex-wrap items-start justify-center gap-3">
-            <DownloadButton initial={release} tone="volt" />
-            <Link
-              href="/docs/getting-started"
-              className={buttonClass({ variant: 'ghost', size: 'lg', className: 'border border-on-volt/30 text-on-volt hover:bg-on-volt/10 hover:text-on-volt' })}
-            >
-              Getting started <ArrowRight />
-            </Link>
-          </div>
+      {/* The last word */}
+      <section className="bubble-answers ms-[5vw] me-2 bg-volt px-6 py-16 text-on-volt sm:me-3 sm:px-12 sm:py-24 lg:px-16">
+        <h2 className="headline text-[clamp(3rem,9vw,8.5rem)]">Your turn.</h2>
+        <div className="mt-10 flex flex-wrap items-start gap-3">
+          <DownloadButton initial={release} tone="volt" className="items-start" />
+          <Link
+            href="/docs/getting-started"
+            className={buttonClass({ variant: 'ghost', size: 'lg', className: 'border border-on-volt/40 text-on-volt hover:bg-on-volt/10 hover:text-on-volt' })}
+          >
+            Read the getting started guide
+          </Link>
         </div>
       </section>
 
-      <footer className="border-t border-line px-4 py-8 text-sm text-muted">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-2">
-            <LogoMark className="size-5" /> selfchat
-          </span>
-          <nav className="flex flex-wrap gap-5">
-            <Link href="/docs">Docs</Link>
-            <Link href="/docs/how-it-works">How it works</Link>
-            <Link href="/docs/privacy-and-safety/how-encryption-works">Security</Link>
-            <Link href={downloadUrl}>Download</Link>
-          </nav>
-        </div>
+      <footer className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-10 text-sm text-muted`}>
+        <span className="inline-flex items-center gap-2">
+          <LogoMark className="size-5" small /> selfchat
+        </span>
+        <nav aria-label="Footer" className="flex flex-wrap gap-6">
+          <Link href="/docs" className="hover:text-fg">Docs</Link>
+          <Link href="/docs/how-it-works" className="hover:text-fg">How it works</Link>
+          <Link href="/docs/privacy-and-safety/how-encryption-works" className="hover:text-fg">Security</Link>
+          <Link href={downloadUrl} className="hover:text-fg">Download</Link>
+        </nav>
       </footer>
     </main>
   );

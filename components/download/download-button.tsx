@@ -2,7 +2,7 @@
 
 import { buttonClass } from '@selfchat/ui/button';
 import { cn } from '@selfchat/ui/cn';
-import { ArrowRight, Download, Smartphone } from 'lucide-react';
+import { Download, Smartphone } from 'lucide-react';
 import Link from 'next/link';
 import { formatSize, mainFile, PLATFORM_NAME, type Release } from '@/lib/releases';
 import { allReleasesUrl, appStores, downloadUrl } from '@/lib/shared';
@@ -16,18 +16,21 @@ import { useDownload } from './use-download';
 export function DownloadButton({
   initial,
   tone = 'default',
+  others = true,
   className,
 }: {
   /** The release read when the site was built; without it, it's read in the browser. */
   initial?: Release | null;
   /** "volt" for a button on a volt background. */
   tone?: 'default' | 'volt';
+  /** Link to the download page for other systems. */
+  others?: boolean;
   className?: string;
 }) {
   const { platform, release } = useDownload(initial ?? null);
   const big =
     tone === 'volt'
-      ? buttonClass({ size: 'lg', className: 'border-0 bg-on-volt text-volt hover:bg-on-volt/85' })
+      ? buttonClass({ size: 'lg', className: 'border-0 bg-on-volt text-volt hover:bg-on-volt/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-volt' })
       : buttonClass({ variant: 'primary', size: 'lg' });
   const note = cn('text-sm', tone === 'volt' ? 'text-on-volt/75' : 'text-muted');
   const noteLink = cn('underline underline-offset-4', tone === 'volt' ? 'hover:text-on-volt' : 'hover:text-fg');
@@ -57,16 +60,21 @@ export function DownloadButton({
     caption = (
       <>
         {release ? `Version ${release.version}` : 'Free'}
-        {file ? ` · ${formatSize(file.size)}` : ''} ·{' '}
-        <Link href={downloadUrl} className={noteLink}>
-          Other systems
-        </Link>
+        {file ? `, ${formatSize(file.size)}` : ''}
+        {others ? (
+          <>
+            .{' '}
+            <Link href={downloadUrl} className={noteLink}>
+              Other systems
+            </Link>
+          </>
+        ) : null}
       </>
     );
   } else {
     button = (
       <Link href={downloadUrl} className={big}>
-        <Download /> Download selfchat <ArrowRight />
+        <Download /> Download selfchat
       </Link>
     );
     caption = <>Free, for Windows, macOS and Linux.</>;

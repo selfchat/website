@@ -5,7 +5,8 @@ import './global.css';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' });
-const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage' });
+// The width axis too: the landing page sets its headlines condensed.
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', axes: ['opsz', 'wdth'] });
 
 export const metadata: Metadata = {
   title: { default: 'selfchat', template: '%s | selfchat' },

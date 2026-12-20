@@ -1,6 +1,5 @@
 import { Laptop, MailOpen, Radio, Server, Users } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
-import { ComingBadge } from './coming';
 
 /**
  * The whole of selfchat in one picture: your devices talk straight to your
@@ -30,9 +29,8 @@ export function HowItFits() {
           <Box
             icon={Server}
             title="Community server"
-            body="Hosts communities: rooms, roles and voice rooms for bigger groups of people. Anyone can run one."
+            body="Hosts communities: channels, roles and voice channels for bigger groups of people. Anyone can run one."
             tone="muted"
-            badge
           />
         </div>
       </div>
@@ -48,20 +46,17 @@ function Box({
   title,
   body,
   tone,
-  badge,
 }: {
   icon: ComponentType<{ className?: string }>;
   title: string;
   body: ReactNode;
   tone?: 'muted';
-  badge?: boolean;
 }) {
   return (
     <div className={`rounded-xl border border-line p-4 ${tone === 'muted' ? 'bg-background' : 'bg-surface-2'}`}>
       <div className="flex items-center gap-2">
         <Icon className="size-4 text-volt-text" />
         <p className="font-medium">{title}</p>
-        {badge ? <ComingBadge /> : null}
       </div>
       <p className="mt-1.5 text-sm text-muted">{body}</p>
     </div>
