@@ -15,7 +15,7 @@ export default async function DownloadPage() {
       <section className="bubble bubble-says flex flex-wrap items-center justify-between gap-x-12 gap-y-8 px-6 py-12 sm:px-12 lg:me-10">
         <div>
           <h1 className="headline headline-first">Download selfchat</h1>
-          <p className="mt-4 max-w-[46ch] text-muted">Free, for Windows, macOS and Linux. It updates itself, and every update is signed.</p>
+          <p className="mt-4 max-w-[46ch] text-muted">It’s free on Windows, macOS and Linux, and it keeps itself up to date.</p>
         </div>
         <DownloadButton initial={release} others={false} className="items-start" />
       </section>

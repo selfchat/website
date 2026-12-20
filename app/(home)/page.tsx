@@ -11,25 +11,25 @@ import { downloadUrl } from '@/lib/shared';
 type Point = { title: string; body: ReactNode };
 
 const gaming: Point[] = [
-  { title: 'Drop in and talk', body: 'Voice channels are always open. Click one and you’re with your squad, however many of you there are.' },
-  { title: 'Watch everyone’s screen', body: 'Stream your game with its sound, at up to 4K and 120 frames a second. Watch several streams side by side.' },
-  { title: 'See who’s playing', body: 'Your friends’ games show on your Friends page, with one click to ask to join.' },
-  { title: 'Know who’s talking, mid-game', body: 'An overlay in the corner of your game shows who’s speaking. Your clicks still go to the game.' },
-  { title: 'Push to talk on any key', body: 'F8, J, whatever you like, with no Ctrl needed. It works while you’re in the game.' },
-  { title: 'Play in peace', body: 'Quiet while playing holds back message sounds and notifications. Calls still ring.' },
+  { title: 'Just drop in', body: 'Click a voice channel and you’re in. Nobody has to call anybody.' },
+  { title: 'Know who’s talking', body: 'Names sit in the corner of your game and light up when someone speaks. Your clicks go straight through to the game.' },
+  { title: 'Watch each other play', body: 'Stream your game with its sound, in up to 4K at 120 frames a second. You can watch a few people at once, side by side.' },
+  { title: 'See who’s on', body: 'Your friends’ games show up on your Friends page. One click asks to join.' },
+  { title: 'Push to talk your way', body: 'Pick any key you like, without holding Ctrl. It works while you’re in the game.' },
+  { title: 'No pings mid-fight', body: 'Turn on Quiet while playing and messages stay silent until you’re done. Calls still ring.' },
 ];
 
 const everyday: Point[] = [
-  { title: 'Say it your way', body: 'Replies, reactions, pins, edits, GIFs, and files up to 100 MB.' },
-  { title: 'Call, or share your screen', body: 'Voice and video with a friend, or a group of up to 5.' },
-  { title: 'Bring all your computers', body: 'Add another one with a short code, and your friends and chats come along.' },
-  { title: 'Make it yours', body: 'Light and dark themes, wallpapers, your own message sound and your own shortcuts.' },
+  { title: 'All the usual things', body: 'Replies, reactions, pins, edits, GIFs, and files up to 100 MB.' },
+  { title: 'Call, or share your screen', body: 'With one friend, or in a group of up to five.' },
+  { title: 'Use it on all your computers', body: 'Type a short code on the new one, and your friends and chats come across.' },
+  { title: 'Make it look like yours', body: 'Light or dark, with your own wallpaper, message sound and shortcuts.' },
 ];
 
 const privacy: Point[] = [
-  { title: 'No phone number, no email', body: 'Pick a username and start. Your account is a key on your own devices, not a row in a company’s database.' },
-  { title: 'Only your friends can read it', body: 'Your chats, files and calls with friends are end-to-end encrypted. The servers that help carry them can’t open them.' },
-  { title: 'Your chats stay with you', body: 'They live on your computers, not in someone’s cloud. Nobody can message you until you approve them.' },
+  { title: 'Nothing to hand over', body: 'You pick a username, and that’s it. Your account is a key that lives on your devices, not a row in a company’s database.' },
+  { title: 'Only your friends can read it', body: 'Your chats, files and calls with friends are locked before they leave your device. The servers that help carry them can’t open them.' },
+  { title: 'Strangers have to ask', body: 'People you don’t know send a request first, and you decide. Your chats are saved on your own computers, not in someone’s cloud.' },
 ];
 
 /** Every place selfchat keeps or passes on data: what you get without doing anything, and what you can run. */
@@ -62,9 +62,9 @@ const hosting: { what: string; start: string; own: ReactNode }[] = [
 ];
 
 const steps: Point[] = [
-  { title: 'Create an account', body: 'Download selfchat and pick a username. Then save your recovery words, or add a second computer.' },
-  { title: 'Add your friends', body: 'Read them your friend code, or send your link. They send a request, and you approve it.' },
-  { title: 'Say hello', body: 'Messages go straight to their device. If they’re offline, a mailbox holds them until they’re back.' },
+  { title: 'Download it and pick a name', body: 'Then save your recovery words somewhere safe. They get you back in if you ever lose your computer.' },
+  { title: 'Add a friend', body: 'Read them your friend code, or send them your link. They ask, you say yes.' },
+  { title: 'Say hello', body: 'If they’re offline, your message waits in a mailbox until they’re back.' },
 ];
 
 const built: Point[] = [
@@ -77,10 +77,10 @@ const built: Point[] = [
 ];
 
 const roadmap: Point[] = [
-  { title: 'Out now', body: 'Chats, calls, streaming and communities on Windows, macOS and Linux.' },
-  { title: 'Next: phones', body: 'iPhone and Android, on the same core as the desktop app.' },
-  { title: 'Then: no server needed', body: 'Run a small community from your own computer, with nothing to install.' },
-  { title: 'Later: backup servers', body: 'Members keep a community online if its server goes away.' },
+  { title: 'Out now', body: 'Chats, calls, streaming and communities, on Windows, macOS and Linux.' },
+  { title: 'Next, phones', body: 'iPhone and Android, with the same account and the same chats.' },
+  { title: 'Then, no server needed', body: 'Run a small community straight from your own computer.' },
+  { title: 'Later, backup servers', body: 'Members can keep a copy, so a community carries on if its server goes down.' },
 ];
 
 /** Headings and short text in columns: no boxes, the type does the work. */
@@ -118,14 +118,14 @@ export default async function HomePage() {
               <span className="block">Talk to your people.</span> <span className="block">Nobody in the middle.</span>
             </h1>
             <p className="mt-5 max-w-[46ch] text-muted 2xl:mt-7 2xl:text-xl">
-              Chats, calls, game streams and whole communities, in one private app. No phone number, no email, and no
-              company server holding your conversations.
+              Chat, call, stream your games and run a whole community with the people you like. You don’t need a phone
+              number or an email, and there’s no company sitting on your messages.
             </p>
             <DownloadButton initial={release} className="mt-7 items-start" />
           </div>
           <AppWindow
             name="gaming-voice"
-            alt="selfchat with a gaming community open: six people in a voice channel, watching Bob stream a space game"
+            alt="selfchat with a gaming community open: six people in a voice channel, watching Bob stream a block-building game"
             cut="middle"
             className="self-end rounded-none rounded-tl-xl border-e-0 border-b-0 lg:mt-10"
           />
@@ -142,15 +142,20 @@ export default async function HomePage() {
         </div>
         {/* Beside the picture on a large screen, where it would be too tall on its own. */}
         <div className={`${wrap} mt-8 grid gap-x-16 gap-y-10 min-[110rem]:grid-cols-[2.1fr_1fr] min-[110rem]:items-center`}>
-          <AppWindow
-            name="gaming-full-screen"
-            alt="Frank’s stream of a kart race in full screen, with the people in the voice channel and the call’s controls below"
-            cut="middle"
+          {/* eslint-disable-next-line @next/next/no-img-element -- as in app-picture.tsx. The overlay looks the same in both themes. */}
+          <img
+            src="/app/gaming-overlay.webp"
+            alt="A block-building game, with the names of six friends in a voice channel in its corner. Bob and Heidi are lit up, because they’re talking."
+            width={1920}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full rounded-xl border border-line"
           />
           <div>
             <Points points={gaming} className="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 min-[110rem]:grid-cols-1" />
             <p className="mt-10 max-w-[65ch] text-muted">
-              Finding your games, sharing their sound and the overlay work on Windows for now.{' '}
+              For now, the overlay, spotting your games and sharing their sound are only on Windows.{' '}
               <Link href="/docs/communities/games" className={textLink}>
                 Read about games
               </Link>
@@ -162,7 +167,7 @@ export default async function HomePage() {
       {/* Friends */}
       <section className={`${wrap} grid items-center gap-x-16 gap-y-10 pt-20 sm:pt-28 lg:grid-cols-[1fr_1.7fr]`}>
         <div>
-          <h2 className={title}>For every day, too</h2>
+          <h2 className={title}>And for every other day</h2>
           <Points points={everyday} className="mt-8 grid gap-7" />
           <Link href="/docs/chats" className={`mt-8 inline-block ${textLink}`}>
             Read about chats and groups
@@ -199,13 +204,13 @@ export default async function HomePage() {
               <span className="block">Your control.</span>
             </h2>
             <p className="mt-5 max-w-[46ch] text-muted 2xl:text-lg">
-              You don’t need a server to use selfchat. When you want one, they’re open source and yours to run, on a home
-              server, a NAS or a small rented server.
+              You can use selfchat without running a thing. If you’d rather run it yourself, go ahead: the servers are open
+              source, and they’re happy on a home server, a NAS or a cheap rented one.
             </p>
             <p className="mt-4 max-w-[46ch] text-muted 2xl:text-lg">
-              A community keeps its channels and members in a SQLite or PostgreSQL database on its server, with its files
-              beside it. Whoever runs that server can read its channels, so run it yourself or pick someone you trust. Your chats with friends
-              never go through it.
+              A community keeps its channels and members in a database on its server, SQLite or PostgreSQL, with its files next
+              to it. Whoever runs that server can read the channels, so run it yourself or pick someone you trust. Your chats
+              with friends never go near it.
             </p>
           </div>
           <table className="w-full self-start text-left text-[15px] max-sm:block 2xl:text-[17px]">
@@ -231,7 +236,7 @@ export default async function HomePage() {
 
       {/* Getting started */}
       <section className={`${wrap} py-20`}>
-        <h2 className={title}>Start in a few minutes</h2>
+        <h2 className={title}>Get going in a few minutes</h2>
         <ol className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="flex gap-5">
@@ -251,9 +256,9 @@ export default async function HomePage() {
       <section className="border-t border-line py-20">
         <div className={wrap}>
           <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-            <h2 className={title}>How it works without a company in it</h2>
+            <h2 className={title}>How it works with nobody in the middle</h2>
             <p className="max-w-[52ch] text-muted 2xl:text-lg">
-              No company holds your account or your chats. Your devices do the work, and anyone can run the servers that help.{' '}
+              Nobody looks after your account or your chats but you. Your devices do the work, and anyone can run the servers that help.{' '}
               <Link href="/docs/how-it-works" className={textLink}>
                 The full technical picture
               </Link>
@@ -269,7 +274,7 @@ export default async function HomePage() {
       {/* Roadmap */}
       <section className="border-t border-line py-20">
         <div className={wrap}>
-          <h2 className={title}>Where it’s going</h2>
+          <h2 className={title}>What’s next</h2>
           <Points points={roadmap} className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-4" />
         </div>
       </section>
@@ -287,7 +292,7 @@ export default async function HomePage() {
         </section>
       </div>
 
-      <footer className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-10 text-sm text-muted`}>
+      <footer className={`${wrap} flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-10 text-sm text-muted`}>
         <span className="inline-flex items-center gap-2">
           <LogoMark className="size-5" small /> selfchat
         </span>
@@ -297,6 +302,14 @@ export default async function HomePage() {
           <Link href="/docs/privacy-and-safety/how-encryption-works" className="hover:text-fg">Security</Link>
           <Link href={downloadUrl} className="hover:text-fg">Download</Link>
         </nav>
+        {/* The games' licences ask for this: see AGENTS.md › Pictures of the app. */}
+        <p className="w-full text-[13px]">
+          Game pictures:{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Luanti-5.12-voxelibre-valley.png" className="underline underline-offset-4 hover:text-fg">VoxeLibre</a>{' '}
+          by Antimundo (<a href="https://www.gnu.org/licenses/gpl-3.0.html" className="underline underline-offset-4 hover:text-fg">GPLv3</a>) and{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:SuperTuxKart_in-race_(2018).png" className="underline underline-offset-4 hover:text-fg">SuperTuxKart</a>{' '}
+          by QwertyChouskie (<a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline underline-offset-4 hover:text-fg">CC BY-SA 4.0</a>), shown inside selfchat.
+        </p>
       </footer>
     </main>
   );

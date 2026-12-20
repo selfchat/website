@@ -11,30 +11,34 @@ import { AppWindow } from './app-picture';
 const communities = [
   {
     id: 'gaming-chat',
+    icon: 'last-light',
     name: 'Last Light Squad',
     color: '#ff7a59',
-    body: 'A gaming squad. Find a fourth, plan raid night, and see who’s already in the game.',
+    body: 'Friends who play most nights. They sort out who’s on, share clips and argue about the castle.',
     alt: 'A gaming community: channels for finding a squad, clips and builds, two busy voice channels, and the games people are playing',
   },
   {
     id: 'community-book-club',
+    icon: 'book-club',
     name: 'Book club',
     color: '#f2b544',
-    body: 'This month’s book, a private channel for spoilers, and a voice channel for the meeting.',
+    body: 'One book a month, with a channel for spoilers and a voice channel for the actual meeting.',
     alt: 'A book club’s community, with people discussing chapter 12 and three members talking in Reading hour',
   },
   {
     id: 'community-photography',
+    icon: 'photography',
     name: 'Photography',
     color: '#42d6f5',
-    body: 'Post your shots, ask for honest feedback and take on the weekly theme.',
+    body: 'Post a photo, find out what people really think, and have a go at the weekly theme.',
     alt: 'A photography community, with a photo of a lake and people asking how it was taken',
   },
   {
     id: 'community-garden',
+    icon: 'garden-swap',
     name: 'Garden swap',
     color: '#42f5b0',
-    body: 'Seeds, cuttings and spare seedlings, for the people on your street.',
+    body: 'Neighbours giving away seedlings, swapping cuttings and asking why their basil keeps dying.',
     alt: 'A garden swap community, where Judy offers spare tomato seedlings',
   },
 ];
@@ -67,10 +71,10 @@ export function CommunityShowcase({ className }: { className?: string }) {
     >
       <div className="pe-6 lg:self-center lg:py-12 lg:pe-0">
         <h2 id="communities" className="headline headline-section">
-          A place for whatever brings you together
+          Make a place for your people
         </h2>
         <p className="mt-4 max-w-[46ch] text-[15px] text-muted 2xl:text-lg">
-          Channels to talk in, voice channels to hang out in, and roles to keep it running, on a server you or a friend run.{' '}
+          Give your group its own channels, voice channels and roles. It all runs on a server that’s yours, or a friend’s.{' '}
           <Link href="/docs/communities" className="font-medium whitespace-nowrap text-fg underline underline-offset-4">
             Start a community
           </Link>
@@ -90,11 +94,12 @@ export function CommunityShowcase({ className }: { className?: string }) {
               tabIndex={i === current ? 0 : -1}
               onClick={() => setCurrent(i)}
               className={cn(
-                '-ms-3 flex items-center gap-3 rounded-lg px-3 py-2 text-left focus-visible:outline-fg! font-display text-lg font-bold 2xl:text-xl',
+                '-ms-3 flex items-center gap-3 rounded-lg px-3 py-1.5 text-left focus-visible:outline-fg! font-display text-lg font-bold 2xl:text-xl',
                 i === current ? 'bg-fg/10 text-fg' : 'text-muted hover:text-fg',
               )}
             >
-              <span aria-hidden className="size-3 shrink-0 rounded-[4px]" style={{ backgroundColor: c.color }} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- as in app-picture.tsx. */}
+              <img src={`/app/icons/${c.icon}.webp`} alt="" width={36} height={36} className="size-9 shrink-0 rounded-[10px]" />
               {c.name}
             </button>
           ))}

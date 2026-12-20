@@ -32,10 +32,17 @@ export function AppWindow({ name, alt, cut = 'start', className }: { name: strin
 }
 
 /** A picture of the app in a guide. Click it to see it at full size. */
-export function AppPicture({ name, alt, caption }: { name: string; alt: string; caption?: string }) {
+export function AppPicture({ name, alt, caption, oneLook }: { name: string; alt: string; caption?: string; oneLook?: boolean }) {
   return (
     <figure className="not-prose my-6">
-      {THEMES.map((theme) => (
+      {/* A picture over a game (<name>.webp, 1920 × 1080) is the same in both themes. */}
+      {oneLook ? (
+        <a href={`/app/${name}.webp`} target="_blank" rel="noreferrer">
+          {/* eslint-disable-next-line @next/next/no-img-element -- as above. */}
+          <img src={`/app/${name}.webp`} alt={alt} width={1920} height={1080} loading="lazy" decoding="async" className="h-auto w-full rounded-xl border border-line" />
+        </a>
+      ) : null}
+      {(oneLook ? [] : THEMES).map((theme) => (
         <a key={theme} href={`/app/${name}-${theme}.webp`} target="_blank" rel="noreferrer" className={shown[theme]}>
           {/* eslint-disable-next-line @next/next/no-img-element -- as above. */}
           <img src={`/app/${name}-${theme}.webp`} alt={alt} {...SIZE} loading="lazy" decoding="async" className="h-auto w-full rounded-xl border border-line" />

@@ -90,6 +90,8 @@ The site looks like the app because it's built from the app's parts.
   on the screen with its whole picture. Check 1280 and 2560px wide.
 - Everything between the bubbles is quiet: no cards, no glows, no icons
   beside headings. Text is left-aligned.
+- Write it the way you'd say it to a friend: whole sentences, plain words,
+  small concrete details ("argue about the castle"). No slogans in threes.
 - Points are a heading and a sentence (`Points`), not boxes. Number only
   things done in order.
 
@@ -101,6 +103,10 @@ The site looks like the app because it's built from the app's parts.
   retake them after the app changes, run `pnpm dev:browser` in
   selfchat/client, then `node e2e/screenshots.mjs <website>/public/app`
   (add names to retake only those). Both themes are taken together.
+- The games in them are real, free games whose licences allow it, credited in
+  the home page's footer. Never a game whose publisher restricts its
+  pictures. The credits are in selfchat/client,
+  `src/app/core/mock-pictures/CREDITS.md`.
 - One picture where it saves words: what a page looks like, not every
   button. `alt` says what's in it for people who can't see it.
 
