@@ -60,7 +60,7 @@ The site looks like the app because it's built from the app's parts.
   presets. If the app has it, use it; don't rebuild it here.
   - `@selfchat/ui/button`, `@selfchat/ui/logo` and `@selfchat/ui/cn` work in
     server components. Everything else comes from `@selfchat/ui` in a
-    `"use client"` file (see `components/chat-preview.tsx`).
+    `"use client"` file (see `components/community-showcase.tsx`).
 - **Then shadcn/ui** for anything ours doesn't have:
   `pnpm dlx shadcn@latest add <name>` puts it in `components/ui/`. Check
   its imports use `@/lib/utils`, and restyle it with our tokens as the app
@@ -75,6 +75,40 @@ The site looks like the app because it's built from the app's parts.
 - Install with `pnpm install --frozen-lockfile`. The website pins the
   public `packages/ui` directory in selfchat/client. Keep the full commit
   hash when updating the design system.
+
+## The landing and download pages
+
+- **The logo is the layout.** Two bubbles with one sharp corner each, one
+  to the left (`bubble bubble-says`) and one to the right
+  (`bubble bubble-answers`), as if one answers the other.
+- **Bubbles follow the theme:** dark in Graphite, light in Paper, with a
+  tint of colour (`--tint`): volt, or the community being shown. Never a
+  bright block on the dark theme. Volt itself is for the button.
+- **Sizes follow the window.** Everything sits in one column (`page` in
+  `app/global.css`) that grows to nearly the whole window (2304px at most), and headings grow with it
+  (`headline` with `headline-first` or `headline-section`). A bubble fits
+  on the screen with its whole picture. Check 1280 and 2560px wide.
+- Everything between the bubbles is quiet: no cards, no glows, no icons
+  beside headings. Text is left-aligned.
+- Write it the way you'd say it to a friend: whole sentences, plain words,
+  small concrete details ("argue about the castle"). No slogans in threes.
+- Points are a heading and a sentence (`Points`), not boxes. Number only
+  things done in order.
+
+## Pictures of the app
+
+- `<AppPicture name alt caption />` in a guide and `<AppWindow>` on the home
+  page show the app's window in the reader's theme, from `public/app`.
+- They're taken from the app's sample data, never anyone's real chats. To
+  retake them after the app changes, run `pnpm dev:browser` in
+  selfchat/client, then `node e2e/screenshots.mjs <website>/public/app`
+  (add names to retake only those). Both themes are taken together.
+- The games in them are real, free games whose licences allow it, credited in
+  the home page's footer. Never a game whose publisher restricts its
+  pictures. The credits are in selfchat/client,
+  `src/app/core/mock-pictures/CREDITS.md`.
+- One picture where it saves words: what a page looks like, not every
+  button. `alt` says what's in it for people who can't see it.
 
 ## Downloads
 

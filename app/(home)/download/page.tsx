@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DownloadButton } from '@/components/download/download-button';
 import { DownloadPicker } from '@/components/download/download-picker';
 import { fetchLatestRelease } from '@/lib/releases';
 
@@ -10,12 +11,17 @@ export const metadata: Metadata = {
 export default async function DownloadPage() {
   const release = await fetchLatestRelease();
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-16 sm:py-20">
-      <h1 className="text-center text-4xl font-semibold">Download selfchat</h1>
-      <p className="mx-auto mt-3 mb-10 max-w-xl text-center text-muted">
-        Free, for Windows, macOS and Linux. It updates itself, and every update is signed.
-      </p>
-      <DownloadPicker initial={release} />
+    <main className="page flex-1 pt-4 pb-20">
+      <section className="bubble bubble-says flex flex-wrap items-center justify-between gap-x-12 gap-y-8 px-6 py-12 sm:px-12 lg:me-10">
+        <div>
+          <h1 className="headline headline-first">Download selfchat</h1>
+          <p className="mt-4 max-w-[46ch] text-muted">It’s free on Windows, macOS and Linux, and it keeps itself up to date.</p>
+        </div>
+        <DownloadButton initial={release} others={false} className="items-start" />
+      </section>
+      <div className="pt-14">
+        <DownloadPicker initial={release} />
+      </div>
     </main>
   );
 }

@@ -1,0 +1,83 @@
+---
+title: Voice channels and streams
+description: Drop in to talk, share your screen or a game, and watch several streams at once.
+---
+
+A voice channel is a room you walk into. Nobody's phone rings: you click it, you're in, and you hear whoever's there.
+
+<AppPicture name="gaming-voice" alt="A voice channel with six people, where Bob streams a block-building game and Frank's stream waits below it" caption="Watching Bob's stream in a voice channel. Frank is live too, in the row below." />
+
+## Join and leave
+
+Click a voice channel to join it, and everyone there gets a big tile. Click a different voice channel to switch. Choose **Leave voice channel** in the bottom left corner to leave; your controls stay in that corner wherever you go in selfchat.
+
+- **A ring around someone's picture** means they're talking. You see it before you join, too.
+- **Icons beside names** show whose microphone or sound is off.
+- **The number beside a channel** is how many people are there. If the channel has a limit, it shows how full it is, like "3/10".
+- **The timer** shows how long people have been talking there.
+
+A voice channel takes any number of people. In a big one you hear the few people talking loudest at any moment, so it stays clear however many are listening.
+
+If your connection drops, selfchat joins the same channel again by itself for up to 30 seconds.
+
+## Set how loud people are
+
+Right-click someone in a voice channel and choose **Volume…** or **Mute for you**. Both only change what you hear.
+
+## Share your screen or a game
+
+Choose **Share screen**, then pick the game's window under **Applications**, or **Entire screen**. Everyone in the channel can watch. Your name shows **Live** until you choose **Stop sharing**.
+
+On Windows, selfchat also spots the game you have running and offers it in the corner, so you can share it in one click.
+
+<AppPicture name="share-screen" alt="The Share your screen window, with live pictures of each open app and Share sound turned on" />
+
+**Share sound** (on Windows) sends the sound too. Turn it on before you pick what to share:
+
+- Share an app's window, and people hear that app.
+- Share an entire screen, and they hear your computer's sound, apart from selfchat's own, so nobody hears their own voice back.
+
+They hear it even while your microphone is off. **Your stream volume**, under what you're sharing, sets how loud it is for everyone.
+
+For the sharpness and frame rate of what you send, see [Share your screen](/docs/calls#share-your-screen).
+
+## Watch streams
+
+Point at someone who's **Live** to see a card with their stream, then choose **Watch stream**.
+
+While you watch, the buttons are together at the stream's bottom right: its volume, **Hide people**, **Full screen** and **Stop watching**.
+
+**Several at once.** Choose another screen in the row below to watch that too, then **Show side by side** to see them together. Click one to make it large again.
+
+<AppPicture name="gaming-side-by-side" alt="Two streams side by side in a voice channel: a block-building game and a kart race" caption="Two streams at once, each with its own volume." />
+
+**In full screen**, press Esc to leave. The arrow at the bottom right (**Hide call controls**) tucks away the people and the buttons, so only the picture is left.
+
+**Keep watching anywhere.** Go to another channel or chat, and the stream keeps playing in a small player in a corner. Drag it to another corner if it's in the way, and click it to go back.
+
+**A stream's volume is separate from the person's voice.** Right-click someone who's live and choose **Stream volume…** or **Mute their stream**. This computer remembers it.
+
+## Sound quality
+
+If you can manage a voice channel, open **Voice channel settings**:
+
+- **Sound quality**: **Automatic** follows each person's connection. A fixed rate, up to 510 kbps, applies on an excellent direct connection. Above 128 kbps, music is sent in stereo, and noise suppression and echo cancellation turn off, so use headphones.
+- **Most people at once** sets a limit.
+
+The signal bars show your own connection to the community server. Someone else's slow connection never lowers yours. Click the bars for [Call details](/docs/calls#call-details).
+
+Moderators can turn someone's microphone off, move them to another voice channel, or take them out of voice. See [Roles, permissions and reports](/docs/communities/roles-and-reports#in-voice-channels).
+
+<Callout title="The community server carries it">
+Voice channels go through the community server, which could listen. For a private conversation, [call your friends](/docs/calls) instead: calls are end-to-end encrypted.
+</Callout>
+
+<UnderTheHood>
+
+**Who you hear.** Each packet of your voice says how loud it is, so the community server can pick the loudest few people talking (four at a time) without decoding the audio, and passes only their voices on to each listener. Someone talking keeps their place while they keep talking, and a new voice takes the quietest place only when it's clearly louder, so voices don't cut in and out. No voice is sent to someone with their sound off, and a muted microphone sends no voice. A channel's limit can be up to 99; people who may move others can still join when it's full.
+
+**Shared sound.** A window's sound comes from Windows' per-app capture of that app and the processes it started. An entire screen's uses the same capture the other way round: every app except selfchat and the processes it started. selfchat never records the output device as a whole. Your stream volume scales the sound before it leaves your computer, so everyone hears the same level. The volume you set for someone else's stream stays on your computer and is never sent to anyone.
+
+**What the server sees.** Voices, shared screens and their sound all go through the community server, over an encrypted connection (QUIC with TLS 1.3). Nobody between you and the server can listen or watch, but the server handles it and could. Nothing goes directly between members, so they don't learn your IP address.
+
+</UnderTheHood>

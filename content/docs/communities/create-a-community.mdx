@@ -1,23 +1,25 @@
 ---
 title: Create a community
-description: Run a community on this computer, on a server of your own, or on a friend's server.
+description: Start a community on a server of your own, or on a friend's server.
 ---
 
-Choose **Create a community** in selfchat, give it a name, and pick where it runs. You become its **owner**: you set up channels and roles, and choose moderators.
+Choose **+** below your communities, then **Create a community**, and pick where it runs. You become its **owner**: you set up channels and roles, and choose moderators.
+
+<AppPicture name="new-community" alt="The Create a community window, asking where it runs: your own server, a friend's server or this computer" />
 
 ## Choose where it runs
 
 <Tabs items={['A server of your own', 'A friend’s server', 'This computer']}>
 <Tab value="A server of your own">
 
-For a community that's always online. selfchat shows one command with a copy button: paste it into a terminal on your server (a Raspberry Pi, a NAS, or a small rented Linux server) and it sets everything up.
+For a community that's always online. Choose **Your own server**: selfchat shows the commands that start a community server on a home server, a NAS or a rented server, and get its **owner link**. Paste the link into selfchat, name your community, and it's yours.
 
-If you already run a [mailbox server](/docs/mailboxes/mailbox-server), the same server can host communities too.
+[Run a community server](/docs/communities/run-a-community-server) has every step. It can share a machine with your [mailbox server](/docs/mailboxes/mailbox-server).
 
 </Tab>
 <Tab value="A friend’s server">
 
-A friend who runs a community server can let you host your community there. You stay the owner; they keep the server running.
+A friend who runs a community server can let you host your community there. Ask them for an **owner link**, choose **A friend's server**, paste it and name your community. The link works once, for an hour. You're the owner; they keep the server running, and can read its channels.
 
 </Tab>
 <Tab value="This computer">
@@ -68,21 +70,19 @@ Choose **Community settings** from the community's menu (on a Mac, also **File �
 
 You only see the sections your roles let you use. **Leave community** is at the bottom. Choose **Back** to leave an editor. Press **Esc** on a main settings page to return to where you were.
 
-<Coming>
-The next version adds to these pages, once the community server is updated too:
+These pages also have:
 
 - A **Picture** and a **Banner** in **Overview**, for people who may **Manage the community**. The picture shows beside the community's name everywhere, and the banner above its channels.
 - **Bans** and a **Moderator log**. See [Roles, permissions and reports](/docs/communities/roles-and-reports#lift-a-ban).
 - The **Server version** shows only to people who may **See the server's version**: the owner, and anyone whose role allows it.
 - **Delete community** at the bottom of **Overview**, for the owner. It deletes the community for everyone, with its channels, messages and files, and can't be undone, so you type the community's name first.
-</Coming>
 
 <UnderTheHood>
 The community server tells the app its version when you sign in. To know the newest release, the app reads which release the community server releases page on GitHub points to, at most once an hour, with no account. If either can't be found out, the row says so instead of guessing.
 
-**Who hears the version** <ComingBadge /> is up to the community server, not the app: it leaves its version out of its answer to anyone who may not see it, and to anyone who hasn't signed in.
+**Who hears the version** is up to the community server, not the app: it leaves its version out of its answer to anyone who may not see it, and to anyone who hasn't signed in.
 
-**A community's picture and banner** <ComingBadge /> are cut to shape and made smaller on your device (256 pixels square, and up to 960 pixels wide at 3:1) before they're sent, which also removes details like where a photo was taken. The community server keeps them and only gives them to members, so an invite doesn't show them.
+**A community's picture and banner** are cut to shape and made smaller on your device (256 pixels square, and up to 960 pixels wide at 3:1) before they're sent, which also removes details like where a photo was taken. The community server keeps them and only gives them to members, so an invite doesn't show them.
 </UnderTheHood>
 
 ## Update the server
@@ -139,7 +139,7 @@ Members can **report** a message or a person to the community's moderators, who 
 
 **What "create" does.** Your app makes a new community key pair and signs the community's first event with it. The server you chose then hosts the community: it stores the signed history and serves it to members. Because the community is its key, moving to a different server later means copying the history across; members' apps follow the key, not the address.
 
-**This computer** <ComingBadge /> will run the community server code inside the app, the same way the [built-in mailbox](/docs/mailboxes/built-in-mailbox) runs mailbox code. **A server of your own** runs selfchat-community, the community server; the one-line setup installs it and connects it to your app, so the app can prove you're the owner with your identity key. Like a mailbox server, it's reached by its key, so it needs no domain name.
+**This computer** <ComingBadge /> will run the community server code inside the app, the same way the [built-in mailbox](/docs/mailboxes/built-in-mailbox) runs mailbox code. **A server of your own** runs selfchat-community, the community server; its owner link proves to the server that you may create a community there, and ties it to your identity key. Like a mailbox server, it's reached by its key, so it needs no domain name.
 
 **A community's own emoji** are kept on its community server: the picture like any file sent in a channel, and its name in the community's details. Your app downloads each picture once and keeps it with the community's other files. A message or reaction only holds the text `:name:`, which the app draws as the picture while you're in that community. An older app shows the text.
 

@@ -57,9 +57,9 @@ export function HomeHeader(props: ComponentProps<'header'>) {
     <header
       id="nd-nav"
       {...props}
-      className={cn('sticky top-0 z-40 border-b border-line bg-background/80 backdrop-blur-lg', props.className)}
+      className={cn('sticky top-0 z-40 bg-background/90 backdrop-blur-lg', props.className)}
     >
-      <div className="mx-auto flex h-14 max-w-(--fd-layout-width) items-center gap-2 px-4">
+      <div className="page flex h-14 items-center gap-2">
         {slots.navTitle ? <slots.navTitle className="inline-flex items-center" /> : null}
         <nav aria-label="Site" className="ms-4 hidden items-center gap-1 md:flex">
           {links.map((l) => (
