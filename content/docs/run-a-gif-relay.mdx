@@ -67,6 +67,10 @@ The address comes from a key kept in the GIF relay's data volume. Keep the volum
 
 Open the UDP port `SELFCHAT_PORT` (7481 in the example) in your firewall, and on your router if the server is at home, so devices can connect to it directly. If they can't, they reach it through an iroh relay instead, which still works but hides each device's address from the GIF relay, so only the per-account limit applies.
 
+## Update it
+
+In the `deploy` folder, run `docker compose pull`, then `docker compose up -d`. Its address stays the same.
+
 ## Limits
 
 So nobody can run up your key, the GIF relay limits how much each account and each internet address can do per hour. Change them with these settings in `.env`. `0` means no limit.
