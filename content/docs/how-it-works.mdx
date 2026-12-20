@@ -21,7 +21,7 @@ Most messengers run a central service: it knows who you are, holds your contact 
 | **The DHT** | Mainline, a public peer-to-peer directory with millions of nodes and no owner, where accounts publish signed records of their devices. | Nobody in particular |
 | **Relays** | Servers that help two devices connect, and forward encrypted traffic when they can't connect directly. | Public iroh relays by default |
 | **Mailboxes** | selfchat-server, or the same code inside the app, holding sealed messages for offline devices. | You, or a friend |
-| **Community servers** <ComingBadge /> | selfchat-server hosting communities: channels, roles, voice channels. | Whoever runs the community |
+| **Community servers** | selfchat-server hosting communities: channels, roles, voice channels. | Whoever runs the community |
 
 ## Your account and devices
 
@@ -80,7 +80,7 @@ selfchat-server is a single Rust program or Docker image. In mailbox mode it hol
 
 [Calls](/docs/calls) has the details.
 
-## Communities <ComingBadge />
+## Communities
 
 - **A community is a key, not a server.** It has its own key pair; the server just hosts it, so it can move or be hosted by several.
 - **A signed history.** Every message, edit and moderation action is an event signed by its author and chained to the one before by hash. Servers store and serve the chain, but can't forge, change or drop an event without it showing. Your app checks it.

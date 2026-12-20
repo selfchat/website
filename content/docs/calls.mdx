@@ -86,7 +86,7 @@ Point at **Join** for a hint: "In the call: Bob and Carol", "You're already in a
 
 If something goes wrong, selfchat tells you: "This call is full.", "This call has ended." (you tried to join after the last person left) or "Couldn't reach anyone in the call."
 
-For bigger gatherings, voice channels in [communities](/docs/communities) <ComingBadge /> are for more people than a group call.
+For bigger gatherings, voice channels in [communities](/docs/communities) are for more people than a group call.
 
 ## Voice and video settings
 
@@ -115,13 +115,13 @@ Choose **Start test**, say something and watch the meter. Turn on **Hear yoursel
 **Send your voice** has two choices:
 
 - **Voice activity** (the one you start with): your voice is sent while you're talking. **Automatic sensitivity** works out how loud you need to be from the noise around you. Turn it off to set **Sensitivity** yourself: anything quieter than the marker on the meter isn't sent.
-- **Push to talk**: your voice is sent while you hold your push to talk key. Choose the key under **Shortcuts**.
+- **Push to talk**: your voice is sent while you hold your push to talk key. Choose the key in **Settings › Keyboard shortcuts**.
 
 ### Sound processing
 
 All three are on to begin with:
 
-- **Noise suppression** takes background noise, like a fan, out of your voice. **Noise suppression strength** is **Low**, **Medium**, **High** or **Highest**: higher takes out more, and can make your voice sound thinner. <ComingBadge /> **Voice only** also takes out typing, clicks and other sounds that aren't a voice.
+- **Noise suppression** takes background noise, like a fan, out of your voice. **Noise suppression strength** is **Low**, **Medium**, **High** or **Highest**: higher takes out more, and can make your voice sound thinner. **Voice only** also takes out typing, clicks and other sounds that aren't a voice.
 - **Echo cancellation** stops others hearing themselves back through your speakers.
 - **Automatic gain control** brings a quiet voice up to a normal level.
 
@@ -129,19 +129,17 @@ With all three off, your voice is sent as your microphone gives it. If your micr
 
 ### Shortcuts
 
-| Shortcut | Windows | macOS | Linux |
-| --- | --- | --- | --- |
-| **Mute microphone** | Ctrl+Shift+M | ⇧⌘M | Ctrl+Shift+M |
-| **Turn off sound** | Ctrl+Shift+D | ⇧⌘D | Ctrl+Shift+D |
-| **Push to talk** | A key you choose | A key you choose | A key you choose |
+| Shortcut | Windows and Linux | macOS |
+| --- | --- | --- |
+| **Mute microphone** | Ctrl+Shift+M | ⇧⌘M |
+| **Turn off sound** | Ctrl+Shift+D | ⇧⌘D |
+| **Push to talk** | A key you choose | A key you choose |
+| **Turn on camera** | A key you choose | A key you choose |
+| **End call** | A key you choose | A key you choose |
 
-They work during a call, while selfchat is the window you're using. Press **Mute microphone** or **Turn off sound** again to turn it back on.
+They work during a call, while selfchat is the window you're using. Press **Mute microphone**, **Turn off sound** or **Turn on camera** again to undo it. Change them, and every other shortcut, in **Settings › Keyboard shortcuts**: see [Keyboard shortcuts](/docs/keyboard-shortcuts).
 
-<ComingBadge /> These move to **Settings › Keyboard shortcuts**, with keys for turning your camera on and ending a call, and for the rest of selfchat. See [Keyboard shortcuts](/docs/keyboard-shortcuts).
-
-**Push to talk in other apps**: on a computer, your push to talk key also works while you're in another app, such as a game, during a call. It's on to begin with. While the call is on, the key only talks, and does nothing else in other apps; when the call ends, it's yours again. Turn it off in **Settings › Voice and video** under **Shortcuts** if you'd rather keep the key for other apps. If another app already uses the key, or your computer doesn't let apps use keys while they're not in front (some Linux desktops), selfchat says so there, and the key still works inside selfchat. Phones and iPad keep push to talk inside the app.
-
-To change one, click its keys and press the new ones (**Esc** cancels). Each one can be any key, on its own or with Ctrl, Alt or Shift (⌘, Control or Option on a Mac), apart from Esc and Tab. A key that types, like a letter on its own, doesn't mute you while you're typing in a text box. While you're typing in a text box, a push to talk key that types stays with the text box. The × next to a shortcut removes it.
+**Push to talk in other apps**: on a computer, your push to talk key also works while you're in another app, such as a game, during a call. It's on to begin with. While the call is on, the key only talks, and does nothing else in other apps; when the call ends, it's yours again. Turn it off in **Settings › Keyboard shortcuts** if you'd rather keep the key for other apps. If another app already uses the key, or your computer doesn't let apps use keys while they're not in front (some Linux desktops), selfchat says so there, and the key still works inside selfchat. Phones and iPad keep push to talk inside the app.
 
 ## Sounds in a call
 
@@ -149,9 +147,10 @@ selfchat plays a short sound when a call starts and ends, when you or others joi
 
 ## Call details
 
-During a call, click the signal bars in the bottom left corner to open **Call details**:
+During a call, click the signal bars in the bottom left corner to open **Call details**. It starts with one line saying how your call is doing, such as **Excellent** with the delay and how much voice was lost, and the bitrate your voice is sent at. Below that:
 
-- how good the connection is, whether it's **Direct** or **Through a relay**, and the delay, with graphs of the last minute;
+- **The last minute**: one chart, with a tab for each measure (**Latency**, **Data**, and with video on, **Video** and **Frame rate**) showing its value now. Click a tab to see its chart;
+- whether the call is **Direct** or **Through a relay**;
 - in a group call, **People**: a line for each person, which opens to all their numbers;
 - on a direct connection, your network and theirs (such as **Local network** or **Internet**) and their address, shown as `••••` while [Hide IP addresses](/docs/privacy-and-safety/privacy-settings#hide-ip-addresses) is on; otherwise the relay in use ([run your own](/docs/mailboxes/your-own-relay) to make it faster);
 - **End-to-end encrypted**, with the safety code you share with each person. Compare it out loud to check it's really them: you both see the same one;
@@ -194,11 +193,11 @@ Start a call with **Video call** in a direct chat, or turn your camera on during
 The small arrow next to **Share screen** opens its options, which this computer remembers and which apply straight away, even while you share, going up or down:
 
 - **Resolution**: **Native resolution**, **4K (2160p)**, **1440p**, **Full HD (1080p)** or **HD (720p)**.
-- **Frame rate**: 60, 30, 15 or 5 frames a second. <ComingBadge /> 120 frames a second too, for fast games.
+- **Frame rate**: 120, 60, 30, 15 or 5 frames a second. 120 is for fast games.
 
-You don't choose between sharp text and smooth motion: selfchat works it out from what you share. A document, code or your desktop stays sharp. When a game or a video plays, it switches to smooth within a few seconds, and back to sharp once the picture has been still for a while. **Call details** shows which it's on, under **Tuned for**. <ComingBadge /> When you share the game selfchat sees you playing, it's tuned for smooth motion from the start.
+You don't choose between sharp text and smooth motion: selfchat works it out from what you share. A document, code or your desktop stays sharp. When a game or a video plays, it switches to smooth within a few seconds, and back to sharp once the picture has been still for a while. **Call details** shows which it's on, under **Tuned for**. When you share the game selfchat sees you playing, it's tuned for smooth motion from the start.
 
-When someone shares, you can click their screen to see it large, and everyone else shows as tiles. If two people share at once, click a screen to see it big. **Full screen** in the corner makes a shared screen or someone's video fill your whole display; press Esc to leave. A sound plays when someone starts or stops sharing; turn it off under **Screen sharing** in **Settings › Sounds**.
+When someone shares, you can click their screen to see it large, and everyone else shows as tiles. If two people share at once, click a screen to see it big. A stream's buttons sit in a bar in its bottom right corner, with the sharer's name at the top left. **Full screen** there makes a shared screen or someone's video fill your whole display; press Esc to leave. In full screen, the arrow at the bottom right (**Hide call controls**) tucks away the people and the call's controls, so only the picture is left; click it again to bring them back. A sound plays when someone starts or stops sharing; turn it off under **Screen sharing** in **Settings › Sounds**.
 
 On a Mac, the system asks the first time whether selfchat may record your screen. If you said no, allow it in **System Settings › Privacy & Security › Screen & System Audio Recording**, then open selfchat again.
 
@@ -214,11 +213,11 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 
 **Voice.** Your voice is encoded with Opus, a speech codec built for the internet, in 20-millisecond packets. Each packet is sent as an unreliable QUIC datagram: for live audio, a late packet is a useless packet, so nothing waits for retries. On the other side, a jitter buffer puts packets back in order and smooths over lost ones, and a resampler matches whatever rate your speakers run at.
 
-**Sound quality.** Echo cancellation (so your friend doesn't hear themselves through your speakers), noise suppression and automatic gain control run on your device, in Rust, before anything is sent, each with its own switch. Nothing about your audio is processed anywhere else. <ComingBadge /> The echo canceller hears your speakers' sound at the moment it actually plays, so it keeps up however much is waiting to be played. **Voice only** adds a small neural network trained on speech (RNNoise) after the usual noise suppression, then sets the level.
+**Sound quality.** Echo cancellation (so your friend doesn't hear themselves through your speakers), noise suppression and automatic gain control run on your device, in Rust, before anything is sent, each with its own switch. Nothing about your audio is processed anywhere else. The echo canceller hears your speakers' sound at the moment it actually plays, so it keeps up however much is waiting to be played. **Voice only** adds a small neural network trained on speech (RNNoise) after the usual noise suppression, then sets the level.
 
 **When your voice is sent.** With **Voice activity**, selfchat sends your voice while it's louder than the sensitivity, and for 0.3 seconds longer so word endings aren't cut. The automatic sensitivity sits 10 dB above the background noise, kept between -60 and -35 dB. With **Push to talk**, it sends while the key is held and for about a quarter of a second after. The rest of the time, silence is sent in its place.
 
-**Adapting to the connection.** selfchat watches each call's delay, jitter and lost packets, and picks the Opus bitrate to match: from 128 kbps on an excellent connection down to 16 kbps on a poor one, preparing for more loss as the connection gets worse. <ComingBadge /> Through iroh's shared public relays, which limit how fast each device may send, an excellent connection is held at the 64 kbps of a good one. Through your own mailbox server's relay there's no such limit, so the voice keeps its full quality.
+**Adapting to the connection.** selfchat watches each call's delay, jitter and lost packets, and picks the Opus bitrate to match: from 128 kbps on an excellent connection down to 16 kbps on a poor one, preparing for more loss as the connection gets worse. Through iroh's shared public relays, which limit how fast each device may send, an excellent connection is held at the 64 kbps of a good one. Through your own mailbox server's relay there's no such limit, so the voice keeps its full quality.
 
 **Calling a device that's off.** <ComingBadge /> A device that didn't answer gets word of the call on its person's mailboxes, marked as a ring, so their mailbox server wakes it to ring instead of only to collect mail. The call then rings it again every few seconds while it rings, and each device that answers joins the ones that rang. It only does this when something can hold mail for that device: its person's inboxes or mailbox servers.
 
@@ -232,7 +231,7 @@ Only your friends, and never someone you've [blocked](/docs/privacy-and-safety/b
 
 **Call details** are measured by your own device from its connections. The text you copy numbers the people in a group call instead of naming them, and leaves their addresses out.
 
-**Video and screens.** Your camera and screen are captured and encoded by selfchat's own window, with the encoders your computer has: the graphics card's where it has one (NVENC on NVIDIA, Quick Sync on Intel, AMF on AMD, VideoToolbox on a Mac), in software otherwise. Each device tells the others which codecs it can play, and the sender picks the best they all share: AV1, then HEVC, VP9 and H.264, with H.264 or VP8 for anyone on an older version. Encoded frames go over the same encrypted QUIC connection as your voice, each on a stream of its own, so a late frame can be given up without holding up the next one or your voice. If a frame goes missing or can't be decoded, your app asks the sender for a full picture (a keyframe), so the video recovers at once; the sender answers each person at most once a second. With someone on a version older than 0.19.0, it waits for their next regular keyframe, which can take up to 10 seconds. If a connection can't keep up, frames are skipped until the next keyframe and the sender lowers the bitrate, then the resolution, and raises them again after a few clean seconds. The status packet says whose camera is on and who is sharing. <ComingBadge /> On Windows, a shared screen or window is turned into the encoder's format and scaled on the graphics card, and handed to selfchat's window through shared memory, without being compressed on the way. Frames are sent on a steady clock, and the other side shows each one on the display's own refresh, holding it a few milliseconds when frames arrive unevenly, so motion stays even. Video never goes through a server that can see it; a relay, if one is used, sees encrypted packets, now at a video's rate.
+**Video and screens.** Your camera and screen are captured and encoded by selfchat's own window, with the encoders your computer has: the graphics card's where it has one (NVENC on NVIDIA, Quick Sync on Intel, AMF on AMD, VideoToolbox on a Mac), in software otherwise. Each device tells the others which codecs it can play, and the sender picks the best they all share: AV1, then HEVC, VP9 and H.264, with H.264 or VP8 for anyone on an older version. Encoded frames go over the same encrypted QUIC connection as your voice, each on a stream of its own, so a late frame can be given up without holding up the next one or your voice. If a frame goes missing or can't be decoded, your app asks the sender for a full picture (a keyframe), so the video recovers at once; the sender answers each person at most once a second. With someone on a version older than 0.19.0, it waits for their next regular keyframe, which can take up to 10 seconds. If a connection can't keep up, frames are skipped until the next keyframe and the sender lowers the bitrate, then the resolution, and raises them again after a few clean seconds. The status packet says whose camera is on and who is sharing. On Windows, a shared screen or window is turned into the encoder's format and scaled on the graphics card, and handed to selfchat's window through shared memory, without being compressed on the way. Frames are sent on a steady clock, and the other side shows each one on the display's own refresh, holding it a few milliseconds when frames arrive unevenly, so motion stays even. Video never goes through a server that can see it; a relay, if one is used, sees encrypted packets, now at a video's rate.
 
 **Group calls: a mesh.** A call is a set of connections, one to every other device in it. A direct call is the case with one connection. Every device sends its voice straight to every other device, so no server mixes or forwards anything. That works well for a handful of people, which is why a group call takes up to 5: with 5 people, each device keeps 4 connections open. Bigger gatherings will use voice channels in [communities](/docs/communities), where the community server forwards each person's voice to everyone else in the channel.
 

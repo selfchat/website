@@ -17,7 +17,7 @@ If the main server goes away, the owner can choose **Make this the main server**
 
 ## If the server goes offline
 
-When a community's server stops answering, its picture in your list of communities turns grey with a red cross. You can still open it: it says **This community isn't responding**, because its server may be offline or down for maintenance. Messages you'd already loaded stay on screen. You can keep writing <ComingBadge />: your messages and files wait on your device and are sent in order once the server is back. Choose **Try again** to check straight away; your app also keeps checking by itself, and the community comes back as soon as its server does.
+When a community's server stops answering, its picture in your list of communities turns grey with a red cross. You can still open it: it says **This community isn't responding**, because its server may be offline or down for maintenance. Messages you'd already loaded stay on screen. You can keep writing: your messages and files wait on your device and are sent in order once the server is back. Choose **Try again** to check straight away; your app also keeps checking by itself, and the community comes back as soon as its server does.
 
 With backup servers <ComingBadge />, your app will instead find the community's other servers and reconnect to the next one by itself. You'll see a short **Reconnected** message, and keep talking.
 
@@ -31,7 +31,7 @@ Every message in a community is signed by the person who wrote it, and each one 
 
 **Noticing a server is gone.** Your app keeps one live connection to each community server you're in, which brings new messages and typing as they happen. When that connection drops, the app asks the server for each of its communities again; if the server doesn't answer within 8 seconds, the community shows as not responding. Every 15 seconds the app tries to connect again, and the moment it does, it catches up on everything it missed and the community opens as usual.
 
-**Messages that wait** <ComingBadge /> are kept in your device's encrypted database until the server has them, so they survive closing the app. Each has an id made on your device, and the server keeps only one message for each id, so a message sent twice after a lost answer doesn't show twice.
+**Messages that wait** are kept in your device's encrypted database until the server has them, so they survive closing the app. Each has an id made on your device, and the server keeps only one message for each id, so a message sent twice after a lost answer doesn't show twice.
 
 **Finding the servers.** The community publishes a list of the servers that host it, signed with the community key, to the Mainline DHT, the same public directory accounts use to list their devices. When a server stops answering, your app looks the community up, checks the list's signature, and connects to the next server on it. Members' apps help republish the signed list, so it stays findable even while the main server is down.
 
