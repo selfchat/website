@@ -60,7 +60,7 @@ The site looks like the app because it's built from the app's parts.
   presets. If the app has it, use it; don't rebuild it here.
   - `@selfchat/ui/button`, `@selfchat/ui/logo` and `@selfchat/ui/cn` work in
     server components. Everything else comes from `@selfchat/ui` in a
-    `"use client"` file (see `components/chat-preview.tsx`).
+    `"use client"` file (see `components/community-showcase.tsx`).
 - **Then shadcn/ui** for anything ours doesn't have:
   `pnpm dlx shadcn@latest add <name>` puts it in `components/ui/`. Check
   its imports use `@/lib/utils`, and restyle it with our tokens as the app
@@ -75,6 +75,17 @@ The site looks like the app because it's built from the app's parts.
 - Install with `pnpm install --frozen-lockfile`. The website pins the
   public `packages/ui` directory in selfchat/client. Keep the full commit
   hash when updating the design system.
+
+## Pictures of the app
+
+- `<AppPicture name alt caption />` in a guide and `<AppWindow>` on the home
+  page show the app's window in the reader's theme, from `public/app`.
+- They're taken from the app's sample data, never anyone's real chats. To
+  retake them after the app changes, run `pnpm dev:browser` in
+  selfchat/client, then `node e2e/screenshots.mjs <website>/public/app`
+  (add names to retake only those). Both themes are taken together.
+- One picture where it saves words: what a page looks like, not every
+  button. `alt` says what's in it for people who can't see it.
 
 ## Downloads
 

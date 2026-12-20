@@ -3,9 +3,21 @@ title: Communities
 description: Bigger places to talk, with channels, roles and voice channels, on a community server anyone can run.
 ---
 
-Direct chats and groups are for people you know. A **community** is for something bigger: a club, a gaming group, a class, a project, an open group of strangers with a shared interest. It has **channels** to talk in, **voice channels** to hang out in, and **roles** that decide who can do what.
+Direct chats and groups are for people you know. A **community** is for something bigger: the squad you raid with, a book club, a photography circle, a class, a garden swap, or an open group of strangers with a shared interest. It has **channels** to talk in, **voice channels** to hang out in, and **roles** that decide who can do what.
 
-A community lives on a **community server**: the same selfchat-server program that runs mailboxes, set up to host communities. Anyone can run one, on their own computer, a home server or a rented server. So a community belongs to the people who run it, not to selfchat.
+<AppPicture name="community-book-club" alt="A book club's community: channels for this month's book, a voice channel called Reading hour, and its members" caption="A book club. Channels on the left, people on the right, and three of them talking in Reading hour." />
+
+## Ideas for yours
+
+| For | Channels you might start with |
+| --- | --- |
+| **A gaming squad** | #looking-for-squad, #clips, #builds, and a voice channel per team |
+| **A book club** | #current-book, #recommendations, a private #spoilers, and a voice channel for the meeting |
+| **A photography circle** | #your-shots, #feedback, #weekly-theme |
+| **A class or a team** | An announcement channel, #questions, and a voice channel for study sessions |
+| **A street or a garden swap** | #offers, #wanted, #general |
+
+A community lives on a **community server**, a small program anyone can run on a home server, a NAS or a rented server. So a community belongs to the people who run it, not to selfchat.
 
 Click a community's name above the channels to open its menu. Click the name again to close it. A gold crown marks the community owner in messages, the member list and **Community settings › Members**.
 
@@ -50,81 +62,17 @@ If the community's server refuses a message, for example in slow mode, it stays 
 A file sent in a channel is uploaded to the community server, which keeps it with its message and deletes it when the message or channel is deleted. Like channel messages, files aren't end-to-end encrypted: the server can read them. selfchat fetches a channel's files from the server when it shows them, and keeps them only until you close the app, encrypted with a key that's never written to disk.
 </UnderTheHood>
 
-## In a voice channel
+## Talk in a voice channel
 
-Click a voice channel to join it. Anyone already there can hear you. Click a different voice channel to switch, and choose **Leave voice channel** in the bottom left corner to leave. The number beside a channel shows how many people are there. When two or more people are there, the timer shows how long your device has seen the channel in use. Past an hour it shows hours, and past a day, days and hours. Icons beside names show whose microphone or sound is off. A ring around someone's picture shows they're talking. You see the ring before you join, too, when the community server has version 0.4.0 or later. A voice channel takes any number of people: in a big one, you hear the few people talking loudest at any moment, so it stays clear however many are listening. A channel can also have a limit, set in its settings as **Most people at once**; it then shows how full it is, like "3/10", next to its name.
+Click a voice channel to drop in; there's nobody to ring. You can share your screen or a game, and watch several streams at once. [Voice channels and streams](/docs/communities/voice-channels)
 
-**Share a game or your screen**. When the app and community server support sharing, join a voice channel and choose **Share screen**. Choose the game window under **Applications**, or choose **Entire screen**. Everyone in the channel can see what you share. Your name shows **Live** until you choose **Stop sharing**. Choose **Watch stream** on someone's tile to see their screen in the call.
+## Play together
 
-**Watch several streams**. While you watch one stream, choose another screen in the row below it to watch that too. The one you chose shows large; **Show side by side** shows them all at once, and clicking a stream there makes it large. **Stop watching** ends one stream and leaves the others playing. Under your voice controls, anyone sharing whom you aren't watching has a **Watch** button. A spinner shows until a stream's first picture arrives.
-
-**Keep watching anywhere**. Go to another channel or chat, and what you're watching keeps playing in a small player in a corner. Drag it to another corner (it stays there next time). Point at it for its buttons in its bottom right corner: the speaker turns the stream's sound off for you, **Back to the stream** goes back to the voice channel, and **Stop watching** closes it. With more than one stream, the arrows at its sides step between them. Click it to go back to the voice channel.
-
-**Games show by themselves**. On Windows, selfchat shows the game you're playing to the people in your voice channel, with how long you've been playing. Your friends and communities see it outside voice channels too; the first time, a note says so, with **Turn off**. You can add details and a join link in **Settings › Games › Details and a join link**. People can then choose **Join game**, and anyone there can copy the link. Leaving or moving to another voice channel clears them and stops sharing.
-
-**Share sound**. On Windows, choose **Share screen** and turn on **Share sound** before choosing what to share. Share an app's window, and people in the channel hear that app and its other windows. Share an entire screen, and they hear your computer's sound, apart from selfchat's own, so they don't hear their voices back. Either way they hear it even if you turn off your microphone, and **Stop sharing** ends both the picture and sound. While you share sound, **Stream volume** under what you're sharing sets how loud everyone hears it.
-
-<UnderTheHood>
-A window's sound comes from Windows' per-app capture of that app and the processes it started. An entire screen's uses the same capture the other way round: every app except selfchat and the processes it started. selfchat never records the output device as a whole. **Stream volume** scales the sound before it's sent, so everyone hears the same level.
-</UnderTheHood>
-
-The community server can see shared screens, game details and links, and hear shared audio. Share only what you're comfortable showing to the people in the channel and whoever runs the server.
-
-If you can manage a voice channel and the community server has version 0.4.0 or later, open **Voice channel settings** and choose **Sound quality**. **Automatic** follows the connection. A fixed rate applies only on an excellent direct connection. Open **Call details** to compare the chosen rate with the active rate.
-
-Above 128 kbps, selfchat sends music in stereo when the microphone provides two channels. Noise suppression and echo cancellation turn off in this mode, so use headphones. You can choose up to 510 kbps.
-
-Right-click someone in a voice channel to change their **Volume…** or **Mute for you**. Both only change what you hear.
-
-The signal bars show your own connection to the community server, and only that decides how selfchat sends your voice and video. Someone else's slow connection doesn't lower yours.
-
-If your connection drops, selfchat joins the same voice channel again by itself for up to 30 seconds, and your call shows that it's reconnecting.
-
-Moderators can turn someone's microphone off, move them to another voice channel, or take them out of voice. See [Roles, permissions and reports](/docs/communities/roles-and-reports#in-voice-channels).
-
-<UnderTheHood>
-Each packet of your voice says how loud it is, so the community server can pick the loudest few people talking (four at a time) without decoding the audio, and passes only their voices on to each listener. Someone talking keeps their place while they keep talking, and a new voice takes the quietest place only when it's clearly louder, so voices don't cut in and out. However many people are in a channel, each listener receives at most four voices. No voice is sent to someone with their sound off, and a muted microphone sends no voice. A channel's limit can be up to 99; people who may move others can still join when it's full.
-</UnderTheHood>
-
-### Watch and share
-
-Clicking a voice channel joins it and opens big tiles for everyone there. Clicking it again brings you back to them. The controls in the bottom left corner stay there wherever you are in selfchat.
-
-- **Share your game in one click.** On Windows, selfchat finds the game that's running and offers it in the corner and in **Share screen**. Only its name shows to people in your voice channel, and it shows by itself: there's no button to press.
-- **Look before you watch.** Point at someone who's **Live** to see a card with their stream, then click to watch it.
-- **Set how loud a stream is.** Right-click someone who's live and choose **Stream volume…** or **Mute their stream**. It only changes what you hear, it's separate from their voice, and this computer remembers it.
-- **Set how loud yours is.** When you share an app with its sound, **Your stream volume** under what you're sharing, and on your own stream, sets how loud everyone hears it.
-- **Full screen**, in the bar of buttons at the stream's bottom right, makes it fill your whole display. Press Esc to leave. The arrow at the bottom right (**Hide call controls**) tucks away the people and the controls.
-- **Hide people** leaves only the stream on screen. **Show people** brings the tiles back.
-
-<UnderTheHood>
-selfchat recognises a game by where its program is installed and by what Windows itself marks as a game. It never reads window titles or takes pictures to find one. The volume you set for someone else's stream is kept on your computer, apart from the person's own volume, and is never sent to anyone. Your own stream volume changes the sound before it leaves your computer.
-
-Everything in a voice channel goes through the community server: voices, shared screens and their sound. Nothing goes directly between members.
-</UnderTheHood>
-
-### Choose which games show
-
-**Settings › Games** has everything about the games you play, on this computer only.
-
-- The top shows the game running now. Not seeing yours? Open it, then choose **Add a game** and pick it from the programs open now.
-- **Your week** adds up how long you played on each of the last seven days. It counts while selfchat is open, and only you can see it.
-- **Show the game I'm playing** turns it off everywhere. It's on to start with.
-- **Quiet while playing** keeps messages from making a sound or showing a notification while you're in a game. Calls still ring.
-- **Show who's talking over my game**, under **In-game overlay**, puts the people in your call or voice channel in a corner of the game. It's off to start with. Choose the **Corner**, and turn on **Only people talking** to keep it out of the way while it's quiet. It works on Windows, with games in a window or borderless full screen.
-- **Details and a join link** lets you say more and give people a link to join you. Add them while you're in a voice channel; they clear when you leave it.
-- **Your games** lists each game with when you last played it. Turn one off and selfchat acts as if it isn't running. It also shows how long you've played each one.
-- **Where it shows** lists **Friends** and each of your communities. Turn one off and they don't see what you play.
-
-<UnderTheHood>
-selfchat looks for games while it's open: every five seconds in a call or with **Settings › Games** open, and every 15 seconds otherwise. Friends get your game with your status, and nobody sees it while you appear offline. Members outside a voice channel see it once their community server runs version 0.6 or later. The list and your choices never leave this computer, and other people only get the name of the game and when you started it. Finding games works on Windows for now.
-
-The in-game overlay is a small see-through window of selfchat's own that sits above the game and only shows while the game is in front. selfchat puts nothing inside the game and reads nothing from it, and clicks and keys go to the game. That's also why it can't show over a game in exclusive full screen.
-</UnderTheHood>
-
-Communities appear in a column at the side of selfchat, below **Direct messages**, and each one shows which server it's on.
+The member list starts with **Playing now**, so you can see who's in which game and join them. selfchat can also show who's talking in a corner of your game. [Games and the in-game overlay](/docs/communities/games)
 
 ## Folders and finding a community
+
+Communities appear in a column at the side of selfchat, below **Direct messages**, and each one shows which server it's on.
 
 Once you're in a few communities, keep them tidy with **folders**. Drag a community onto another one and let go when it's highlighted: the two go into a new folder. Drag more onto the folder to add them, or drag one out of an open folder to take it out. You can also right-click a community (or open its menu) and choose **Add to folder › New folder…**, then name the folder and pick a colour. Drag communities and folders into the order you like. A closed folder shows small community pictures. Open it to see the number of communities and a coloured outline around them. A folder's menu lets you rename it, change its colour, mark or mute everything in it, or **Take everything out**.
 
@@ -152,7 +100,7 @@ In a community, people show with the same name and name colour their friends see
 Your app tells each community server you're in your name and name colour when it connects, and again when you change them in Settings. The server shares them with the communities you're in; your picture and the rest of your profile stay with your friends. An invite card asks the community's server about the invite without signing in, so a server you haven't joined doesn't learn who you are just because an invite to it was in a chat.
 </UnderTheHood>
 
-People without selfchat will be able to join from a web browser too, with an account on that community server.
+<ComingBadge /> People without selfchat will be able to join from a web browser too, with an account on that community server.
 
 ## How private is a community?
 
@@ -178,8 +126,14 @@ Private channels, encrypted so even the server can't read them, are being consid
 ## Learn more
 
 <Cards>
+  <Card title="Voice channels and streams" href="/docs/communities/voice-channels">
+    Drop in to talk, share your screen, and watch several streams.
+  </Card>
+  <Card title="Games and the in-game overlay" href="/docs/communities/games">
+    See who's playing what, and who's talking over your game.
+  </Card>
   <Card title="Create a community" href="/docs/communities/create-a-community">
-    Run one on this computer, on a server of your own, or on a friend's server.
+    Run one on a server of your own, or on a friend's server.
   </Card>
   <Card title="Roles, permissions and reports" href="/docs/communities/roles-and-reports">
     Decide who can do what, channel by channel, and deal with what people report.
@@ -195,7 +149,7 @@ Private channels, encrypted so even the server can't read them, are being consid
 
 **The signed history.** Everything that happens in a community (a message posted, edited or deleted, a member joining, a moderator removing someone) is an **event**. Each event names the community key, its position in the log, the hash of the event before it, its author's identity key, and is signed by that author. Together they form a chain: a server can store and serve it, but it can't forge an event, change one, or quietly leave one out without breaking the chain. Your app checks signatures and the chain as it reads.
 
-**The server.** A community server is selfchat-community, a program of its own (selfchat-server no longer has a community mode). It keeps communities, channels, roles, members and invites in SQLite or PostgreSQL, with full-text search. The app talks to it over a REST API plus one WebSocket for live messages, typing, presence and voice state. Uploads go to the server's storage (a disk, or object storage), and it makes the thumbnails. One server can host several communities.
+**The server.** A community server is selfchat-community, a program of its own. It keeps communities, channels, roles, members and invites in SQLite or PostgreSQL, with full-text search. The app talks to it over a REST API plus one WebSocket for live messages, typing, presence and voice state. Uploads go to the server's storage (a disk, or object storage), and it makes the thumbnails. One server can host several communities.
 
 **Accounts.** You join with your selfchat identity, so moderators and other members see the same you everywhere. A community server can also give out its own accounts (one per server, passwords hashed with Argon2id) for people in a web browser; those can be linked to a selfchat identity later.
 

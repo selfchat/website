@@ -3,6 +3,7 @@ import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
+import { AppPicture } from './app-picture';
 import { Coming, ComingBadge } from './coming';
 import { DownloadButton } from './download/download-button';
 import { HowItFits } from './how-it-fits';
@@ -31,6 +32,7 @@ export function getMDXComponents(components?: MDXComponents) {
     Tab,
     Tabs,
     UnderTheHood,
+    AppPicture,
     Coming,
     ComingBadge,
     HowItFits,

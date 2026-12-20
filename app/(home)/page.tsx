@@ -4,15 +4,13 @@ import {
   BellOff,
   Cpu,
   FileText,
-  Hash,
   Image as ImageIcon,
+  Keyboard,
   KeyRound,
   Laptop,
   Lock,
   MailOpen,
-  MessageCircle,
   Network,
-  Phone,
   Server,
   ShieldCheck,
   Smile,
@@ -23,8 +21,8 @@ import {
 import type { ComponentType } from 'react';
 import { buttonClass } from '@selfchat/ui/button';
 import { LogoMark } from '@selfchat/ui/logo';
-import { ChatPreview } from '@/components/chat-preview';
-import { ComingBadge } from '@/components/coming';
+import { AppWindow } from '@/components/app-picture';
+import { CommunityShowcase } from '@/components/community-showcase';
 import { DownloadButton } from '@/components/download/download-button';
 import { HowItFits } from '@/components/how-it-fits';
 import { Card } from '@/components/ui/card';
@@ -51,36 +49,18 @@ const pillars: { icon: Icon; title: string; body: string }[] = [
   },
 ];
 
-const ways: {
-  icon: Icon;
-  title: string;
-  coming?: boolean;
-  body: string;
-  points: string[];
-  href: string;
-}[] = [
-  {
-    icon: MessageCircle,
-    title: 'Direct chats and groups',
-    body: 'Talk with one friend or a few. Everything you’d expect from a messenger, end-to-end encrypted and with no server in the middle.',
-    points: ['Replies, reactions, pins, edits and search', 'Files up to 100 MB, GIFs and link previews', 'Groups with owners and permissions'],
-    href: '/docs/chats',
-  },
-  {
-    icon: Phone,
-    title: 'Voice calls',
-    body: 'Call a friend from your direct chat, or everyone in a group. The call goes straight between your devices.',
-    points: ['Group calls with up to 5 people, and Join if you were late', 'See who’s talking, and who’s muted', 'Shows whether you’re direct or through a relay'],
-    href: '/docs/calls',
-  },
-  {
-    icon: Hash,
-    title: 'Communities',
-    coming: true,
-    body: 'Bigger places for clubs, teams and open groups, on a community server anyone can run, so a community belongs to its people.',
-    points: ['Channels, announcement channels and voice channels', 'Roles, moderators and one-click invites', 'Backup servers keep it online'],
-    href: '/docs/communities',
-  },
+const gaming: { title: string; body: string }[] = [
+  { title: 'Drop in and talk', body: 'Voice channels are always open. Click one and you’re with your squad, however many of you there are.' },
+  { title: 'Watch everyone’s screen', body: 'Stream your game with its sound, at up to 4K and 120 frames a second, and watch several streams side by side.' },
+  { title: 'See who’s playing', body: 'Your friends’ games show on your Friends page, with one click to ask to join.' },
+  { title: 'Know who’s talking, mid-game', body: 'An overlay in the corner of your game shows who’s speaking. Your clicks still go to the game.' },
+  { title: 'Any key for push to talk', body: 'F8, J, whatever you like, with no Ctrl needed. It works while you’re in the game.' },
+];
+
+const everyday: { title: string; body: string }[] = [
+  { title: 'Say it your way', body: 'Replies, reactions, pins, edits, GIFs, and files up to 100 MB.' },
+  { title: 'Call or share your screen', body: 'Voice and video calls with a friend, or a group of up to 5, straight between your devices.' },
+  { title: 'Encrypted from end to end', body: 'Only the people in the chat can read it. Not us, and not the servers that help carry it.' },
 ];
 
 const steps = [
@@ -134,24 +114,22 @@ const built: { icon: Icon; title: string; body: string }[] = [
   },
 ];
 
-const features: { icon: Icon; title: string; body: string; coming?: boolean }[] = [
-  { icon: MessageCircle, title: 'Direct chats and groups', body: 'Replies, reactions, pins, edits and search, with one friend or many.' },
+const features: { icon: Icon; title: string; body: string }[] = [
   { icon: FileText, title: 'Files up to 100 MB', body: 'Pictures, videos and documents, encrypted like everything else.' },
   { icon: ImageIcon, title: 'GIFs and link previews', body: 'Search GIFs and share links without telling anyone who you are.' },
   { icon: UserPlus, title: 'Friend requests you approve', body: 'Nobody can message you out of the blue unless you let them.' },
-  { icon: BellOff, title: 'Quiet when you want', body: 'Mute chats, set Do not disturb, ignore or block people.' },
-  { icon: ShieldCheck, title: 'App lock', body: 'A PIN keeps people who use your device out, on every system. Windows Hello today; Touch ID and more coming.' },
+  { icon: BellOff, title: 'Quiet when you want', body: 'Mute chats, set Do not disturb, or stay undisturbed while you play.' },
+  { icon: ShieldCheck, title: 'App lock', body: 'A PIN keeps people who use your device out, on every system.' },
   { icon: Users, title: 'All your computers', body: 'Add another computer with a short code, and your friends and chats come along.' },
-  { icon: Smile, title: 'Feels like home', body: 'Light and dark themes, your own picture and banner, your own message sound.' },
-  { icon: Phone, title: 'Voice calls', body: 'Call a friend, or everyone in a group of up to 5 people. Video is coming.' },
-  { icon: Hash, title: 'Communities', body: 'Channels, roles and voice channels on a server anyone can run.', coming: true },
+  { icon: Smile, title: 'Feels like home', body: 'Light and dark themes, your own picture, banner and wallpapers, and your own message sound.' },
+  { icon: Keyboard, title: 'Your own shortcuts', body: 'Choose a key for anything you do often. A key on its own works too.' },
 ];
 
 const roadmap = [
-  { when: 'Now', title: 'Chats, groups, mailboxes and voice calls', body: 'Everyday messaging and calls on Windows, macOS and Linux.' },
-  { when: 'Next', title: 'Video calls', body: 'Your camera in direct chats and groups, on top of voice calls.' },
-  { when: 'Then', title: 'Communities', body: 'Channels, roles and voice channels on community servers.' },
-  { when: 'Later', title: 'Phones', body: 'iPhone and Android, on the same core.' },
+  { when: 'Now', title: 'On your computer', body: 'Chats, calls, streaming and communities on Windows, macOS and Linux.' },
+  { when: 'Next', title: 'Phones', body: 'iPhone and Android, on the same core as the desktop app.' },
+  { when: 'Then', title: 'Communities without a server', body: 'Run a small community from your own computer, with nothing to install.' },
+  { when: 'Later', title: 'Backup servers', body: 'Members help keep a community online if its server goes away.' },
 ];
 
 export default async function HomePage() {
@@ -159,7 +137,7 @@ export default async function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
       {/* Hero */}
-      <section className="relative overflow-hidden px-4 pt-20 pb-24 sm:pt-28">
+      <section className="relative overflow-hidden px-4 pt-16 pb-20 sm:pt-24">
         <div
           aria-hidden
           className="pointer-events-none absolute top-0 left-1/2 size-[720px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-25 blur-3xl"
@@ -173,9 +151,8 @@ export default async function HomePage() {
             Nobody in the middle.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">
-            selfchat is a private messenger for chats, groups, voice calls, and soon video and communities. There’s no phone number,
-            no email and no company server holding your conversations: your devices talk straight to your friends’
-            devices, end-to-end encrypted.
+            Chats, calls, game streams and whole communities, in one private app. There’s no phone number, no email and no
+            company server holding your conversations: your devices talk straight to your friends’.
           </p>
           <div className="mt-8 flex flex-wrap items-start justify-center gap-3">
             <DownloadButton initial={release} />
@@ -184,14 +161,87 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="relative mx-auto mt-14 max-w-5xl">
-          <ChatPreview />
+        <div className="relative mx-auto mt-14 max-w-6xl">
+          <AppWindow
+            name="gaming-voice"
+            alt="selfchat with a gaming community open: six people in a voice channel, watching Bob stream a space game"
+            cut="middle"
+            className="shadow-pop"
+          />
+        </div>
+      </section>
+
+      {/* Communities */}
+      <section className="border-t border-line bg-card px-4 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">A place for whatever brings you together</h2>
+          <p className="mt-3 max-w-2xl text-lg text-muted">
+            A community has channels to talk in, voice channels to hang out in, and roles that keep it running. It lives on a
+            server you or a friend run, so it belongs to its people.
+          </p>
+          <div className="mt-10">
+            <CommunityShowcase />
+          </div>
+          <Link href="/docs/communities" className="mt-6 inline-flex items-center gap-1.5 font-medium text-volt-text">
+            Start a community <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Gaming */}
+      <section className="border-t border-line px-4 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">Made for game night</h2>
+          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.75fr_1fr]">
+            <AppWindow
+              name="gaming-side-by-side"
+              alt="Two game streams side by side in a voice channel: a space flight and a kart race, each with its own volume"
+              cut="middle"
+            />
+            <div>
+              <dl className="divide-y divide-line">
+                {gaming.map((g) => (
+                  <div key={g.title} className="py-3.5 first:pt-0">
+                    <dt className="font-semibold">{g.title}</dt>
+                    <dd className="mt-0.5 text-muted">{g.body}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-sm text-muted">Finding your games, sharing their sound and the overlay work on Windows for now.</p>
+              <Link href="/docs/communities/games" className="mt-4 inline-flex items-center gap-1.5 font-medium text-volt-text">
+                More about games <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Friends */}
+      <section className="border-t border-line bg-card px-4 py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">And for the people you talk to every day</h2>
+          <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1fr_1.75fr]">
+            <div className="max-lg:order-last">
+              <dl className="divide-y divide-line">
+                {everyday.map((g) => (
+                  <div key={g.title} className="py-3.5 first:pt-0">
+                    <dt className="font-semibold">{g.title}</dt>
+                    <dd className="mt-0.5 text-muted">{g.body}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link href="/docs/chats" className="mt-4 inline-flex items-center gap-1.5 font-medium text-volt-text">
+                Chats and groups <ArrowRight className="size-4" />
+              </Link>
+            </div>
+            <AppWindow name="direct-chat" alt="A direct chat with Carol, with a file and an album of photos from a trip" cut="middle" />
+          </div>
         </div>
       </section>
 
       {/* Pillars */}
-      <section className="border-y border-line bg-card px-4 py-16">
-        <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-3">
+      <section className="border-t border-line px-4 py-16">
+        <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
           {pillars.map((p) => (
             <div key={p.title}>
               <span className="flex size-10 items-center justify-center rounded-xl bg-surface-2 text-volt-text">
@@ -201,43 +251,6 @@ export default async function HomePage() {
               <p className="mt-1.5 text-muted">{p.body}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Ways to talk */}
-      <section className="px-4 py-20">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-semibold">Every way you talk, in one app</h2>
-          <p className="mx-auto mt-3 max-w-xl text-center text-muted">
-            From a message to one friend to a community of hundreds, with the same keys and the same privacy rules.
-          </p>
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            {ways.map((w) => (
-              <Link key={w.title} href={w.href} className="group flex">
-                <Card className="flex-1 gap-0 p-6 transition-colors group-hover:border-volt-text/50">
-                <div className="flex items-center justify-between">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-surface-2 text-volt-text">
-                    <w.icon className="size-5" />
-                  </span>
-                  {w.coming ? <ComingBadge /> : null}
-                </div>
-                <h3 className="mt-4 text-xl font-semibold">{w.title}</h3>
-                <p className="mt-2 text-muted">{w.body}</p>
-                <ul className="mt-4 space-y-1.5 text-sm">
-                  {w.points.map((pt) => (
-                    <li key={pt} className="flex gap-2">
-                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-volt-text" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-volt-text">
-                  Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-                </Card>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -322,17 +335,14 @@ export default async function HomePage() {
       {/* Features */}
       <section className="border-t border-line px-4 py-20">
         <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-semibold">Everything you’d expect</h2>
+          <h2 className="text-center text-3xl font-semibold">And the things you’d expect</h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-muted">
             Without trading away who you talk to and what you say.
           </p>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((f) => (
               <Card key={f.title} className="gap-0 p-5 shadow-none">
-                <div className="flex items-center justify-between gap-2">
-                  <f.icon className="size-5 text-volt-text" />
-                  {f.coming ? <ComingBadge /> : null}
-                </div>
+                <f.icon className="size-5 text-volt-text" />
                 <h3 className="mt-3 font-semibold">{f.title}</h3>
                 <p className="mt-1 text-sm text-muted">{f.body}</p>
               </Card>

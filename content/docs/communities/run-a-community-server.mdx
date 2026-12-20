@@ -1,0 +1,100 @@
+---
+title: Run a community server
+description: Set up the server a community lives on, with Docker or with one command on Linux.
+---
+
+A **community server** holds one or more communities: their channels, messages, files and voice channels. It's a small program you keep running on a home server, a NAS or a rented Linux server.
+
+You don't need a domain name, a certificate or an open port. Apps reach the server by its own key, even behind a home router.
+
+<Callout title="Whoever runs the server can read its channels">
+Direct chats and groups never go through it, and stay end-to-end encrypted.
+</Callout>
+
+## Set it up
+
+In selfchat, choose **+** below your communities, then **Create a community › Your own server**. It shows the commands to copy. They're the same as here:
+
+<Tabs items={['Docker Compose', 'Docker', 'Linux without Docker']}>
+<Tab value="Docker Compose">
+
+Save the file selfchat shows as `docker-compose.yml` on the server, or download it from the [releases page](https://github.com/selfchat/community-server/releases/latest). Then, in the same folder, run:
+
+```sh
+docker compose up -d
+```
+
+For your owner link, run:
+
+```sh
+docker compose exec selfchat-community selfchat-community owner-link
+```
+
+</Tab>
+<Tab value="Docker">
+
+```sh
+docker run -d --name selfchat-community --restart unless-stopped --network host \
+  -v selfchat-community-data:/var/lib/selfchat-community ghcr.io/selfchat/community:latest
+```
+
+For your owner link, run:
+
+```sh
+docker exec selfchat-community selfchat-community owner-link
+```
+
+</Tab>
+<Tab value="Linux without Docker">
+
+```sh
+curl -fsSL https://github.com/selfchat/community-server/releases/latest/download/install.sh | sh
+```
+
+It starts the server and prints your owner link. For another one, run:
+
+```sh
+sudo -u selfchat-community selfchat-community owner-link
+```
+
+</Tab>
+</Tabs>
+
+## Become the owner
+
+The **owner link** starts with `selfchat://community-owner/`. Choose **Next** in selfchat, paste the link, and give your community a name. Whoever opens the link first becomes the owner. It works once, for an hour.
+
+To host a community for a friend, send them an owner link instead of using it yourself.
+
+Next: [add channels, roles and people](/docs/communities/create-a-community#set-it-up).
+
+## Make voice channels quicker
+
+Without an open port, apps reach the server through a public relay, which is slower and limits voice channels. If you can, open **UDP port 7481** and they connect straight to it. On a Linux server with ufw:
+
+```sh
+sudo ufw allow 7481/udp
+```
+
+At home, forward UDP 7481 to the server in your router's settings.
+
+## Look after it
+
+- **Update** with `docker compose pull`, then `docker compose up -d`. Without Docker, run the install command again. Your communities stay. **Community settings › Overview** says when an update is available.
+- **See what it holds** with the `status` command, in place of `owner-link` above.
+
+<Callout type="warn" title="Back up the server's data">
+Everything is in the `selfchat-community-data` volume, or in `/var/lib/selfchat-community` without Docker. It includes the server's key. Every invite carries that key, so if it's lost, nobody can reach the community at that address again.
+</Callout>
+
+<UnderTheHood>
+
+**What runs.** One program, `selfchat-community`, separate from the mailbox server; both can run on one machine. The Docker image is for x86-64 and ARM64. It uses the machine's own network, so apps on the same network find the server by themselves and connect directly.
+
+**How apps find it.** Its links carry its key and its relay, and apps remember the addresses they last reached it at. Where it can, the server also publishes its address to the Mainline DHT. Many hosts block that traffic; the server checks once at start, leaves it out if it can't, and says so in its logs. `--no-dht` leaves it out on purpose, and `SELFCHAT_NO_RELAYS` turns off the public relays, so only apps that can reach the machine directly connect.
+
+**Large communities.** SQLite, one file in the data folder, is enough for most. For a large one, set `SELFCHAT_DATABASE_URL` to a PostgreSQL address. To move a server that already holds communities, stop it and run `selfchat-community migrate --to postgres`: everything moves, or nothing does if something goes wrong. Invites keep working, because the key stays in the data folder.
+
+**What's in the data folder.** `server.key`, the files people sent in channels (`files/`), and with SQLite the database (`community.db`).
+
+</UnderTheHood>
