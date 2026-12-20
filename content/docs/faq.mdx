@@ -32,8 +32,16 @@ Yes: **communities**, with channels, roles and voice channels, on a community se
 Yes. Drop in to a voice channel, stream your game with its sound, watch several streams at once, and see who's talking in a corner of your game. Push to talk works with any key. [Games and the in-game overlay](/docs/communities/games)
 </Accordion>
 
+<Accordion title="Can I host it all myself?">
+Almost all of it. Your account and chats are already on your own devices, in an encrypted database. You can also run your own [community server](/docs/communities/run-a-community-server), [mailbox server](/docs/mailboxes/mailbox-server), [relay](/docs/mailboxes/your-own-relay) and [GIF relay](/docs/run-a-gif-relay), and you don't need any of them to start. What you can't host is the public directory devices use to find each other, which nobody owns, and the app's updates, which come from GitHub.
+</Accordion>
+
+<Accordion title="Is selfchat federated?">
+Not in the usual sense, where your account lives on one server and servers pass messages to each other. Your account is a key on your devices, and your chats go straight between devices. Servers don't sync with each other: each community lives on its own one.
+</Accordion>
+
 <Accordion title="Does selfchat have a company server I depend on?">
-No account server and no message server. selfchat uses a public directory with no owner to find devices, and public relays to help devices connect when they can't directly; relays only pass on data they can't read. Mailboxes and community servers are run by you, your friends, or whoever runs the community. [How selfchat works](/docs/how-it-works)
+No account server and no message server. selfchat uses a public directory with no owner to find devices, and public relays to help devices connect when they can't directly; relays only pass on data they can't read. Mailboxes and community servers are run by you, your friends, or whoever runs the community. selfchat does run a GIF relay, the default for searching GIFs, and you can use your own instead. [How selfchat works](/docs/how-it-works)
 </Accordion>
 
 <Accordion title="What happens if I lose my computer?">

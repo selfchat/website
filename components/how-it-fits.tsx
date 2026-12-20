@@ -35,7 +35,7 @@ export function HowItFits() {
         </div>
       </div>
       <figcaption className="mt-2 text-center text-sm text-muted">
-        There’s no selfchat company server in this picture. Every piece is either yours, a friend’s, or can’t read what it carries.
+        Your chats never pass through a server that can read them. A community’s server can read its channels, and anyone can run one.
       </figcaption>
     </figure>
   );

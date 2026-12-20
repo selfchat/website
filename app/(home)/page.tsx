@@ -28,8 +28,37 @@ const everyday: Point[] = [
 
 const privacy: Point[] = [
   { title: 'No phone number, no email', body: 'Pick a username and start. Your account is a key on your own devices, not a row in a company’s database.' },
-  { title: 'Only your friends can read it', body: 'Messages, files and calls are end-to-end encrypted. The servers that help carry them can’t open them.' },
+  { title: 'Only your friends can read it', body: 'Your chats, files and calls with friends are end-to-end encrypted. The servers that help carry them can’t open them.' },
   { title: 'Your chats stay with you', body: 'They live on your computers, not in someone’s cloud. Nobody can message you until you approve them.' },
+];
+
+/** Every place selfchat keeps or passes on data: what you get without doing anything, and what you can run. */
+const hosting: { what: string; start: string; own: ReactNode }[] = [
+  {
+    what: 'Your chats and friends',
+    start: 'An encrypted database on your own computer.',
+    own: 'Already yours. There’s no server to run.',
+  },
+  {
+    what: 'Communities',
+    start: 'Join one, or start your own on a friend’s server.',
+    own: <Link href="/docs/communities/run-a-community-server">Run a community server</Link>,
+  },
+  {
+    what: 'Messages for friends who are offline',
+    start: 'The mailbox built into the app.',
+    own: <Link href="/docs/mailboxes/mailbox-server">Run a mailbox server</Link>,
+  },
+  {
+    what: 'Connections that can’t go direct',
+    start: 'Public relays, which can’t read what they pass on.',
+    own: <Link href="/docs/mailboxes/your-own-relay">Run your own relay</Link>,
+  },
+  {
+    what: 'GIF search',
+    start: 'The GIF relay selfchat runs.',
+    own: <Link href="/docs/run-a-gif-relay">Run your own GIF relay</Link>,
+  },
 ];
 
 const steps: Point[] = [
@@ -161,6 +190,45 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Self-hosting */}
+      <section className={`${wrap} pt-20`}>
+        <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.7fr]">
+          <div>
+            <h2 className={title}>
+              <span className="block">Your server.</span> <span className="block">Your database.</span>{' '}
+              <span className="block">Your control.</span>
+            </h2>
+            <p className="mt-5 max-w-[46ch] text-muted 2xl:text-lg">
+              You don’t need a server to use selfchat. When you want one, they’re open source and yours to run, on a home
+              server, a NAS or a small rented server.
+            </p>
+            <p className="mt-4 max-w-[46ch] text-muted 2xl:text-lg">
+              A community keeps its channels and members in a SQLite or PostgreSQL database on its server, with its files
+              beside it. Whoever runs that server can read its channels, so run it yourself or pick someone you trust. Your chats with friends
+              never go through it.
+            </p>
+          </div>
+          <table className="w-full self-start text-left text-[15px] max-sm:block 2xl:text-[17px]">
+            <thead className="max-sm:sr-only">
+              <tr className="border-b border-line-strong align-bottom">
+                <th scope="col" className="w-[32%] pe-6 pb-3 font-medium text-muted">What it’s for</th>
+                <th scope="col" className="pe-6 pb-3 font-medium text-muted">From the start</th>
+                <th scope="col" className="w-[28%] pb-3 font-medium text-muted">Your own</th>
+              </tr>
+            </thead>
+            <tbody className="max-sm:block">
+              {hosting.map((h) => (
+                <tr key={h.what} className="border-b border-line align-top max-sm:block max-sm:py-4">
+                  <th scope="row" className="font-display font-bold max-sm:block sm:py-4 sm:pe-6">{h.what}</th>
+                  <td className="text-muted max-sm:mt-1 max-sm:block sm:py-4 sm:pe-6">{h.start}</td>
+                  <td className="max-sm:mt-1 max-sm:block sm:py-4 [&_a]:font-medium [&_a]:text-volt-text [&_a]:underline [&_a]:underline-offset-4">{h.own}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Getting started */}
       <section className={`${wrap} py-20`}>
         <h2 className={title}>Start in a few minutes</h2>
@@ -185,7 +253,7 @@ export default async function HomePage() {
           <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.2fr_1fr] lg:items-end">
             <h2 className={title}>How it works without a company in it</h2>
             <p className="max-w-[52ch] text-muted 2xl:text-lg">
-              Every piece is yours, a friend’s, or only ever sees data it can’t read.{' '}
+              No company holds your account or your chats. Your devices do the work, and anyone can run the servers that help.{' '}
               <Link href="/docs/how-it-works" className={textLink}>
                 The full technical picture
               </Link>
