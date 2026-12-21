@@ -63,9 +63,16 @@ Hover over a message to see its quick actions:
 | Pin | **More › Pin**: pinned messages are in the pin button at the top of the chat |
 | Edit | **More › Edit** (your own messages) |
 | Copy | **More › Copy text** |
+| Link to it | **More › Copy message link**, then paste it in any chat. [Links to a message](#links-to-a-message) |
 | Delete | **Delete for me** (only your devices), or **Delete for everyone** (your own messages; everyone sees it was deleted) |
 
 **Mention** someone in a group by typing **@** and their name: they get a notification even if they muted the group.
+
+## Links to a message
+
+Choose **Copy message link** from a message's menu and paste it into a chat, group or channel. It shows as the place it goes to, like **# general › 💬**. Click it to go straight to that message.
+
+Only people who are already in that chat or channel can open it. For anyone else it says **A message you can't open**.
 
 ## Formatting
 
@@ -207,6 +214,8 @@ When you scroll back through a chat, or go to an older message from a reply, a p
 **Message info.** When you send a message, your device starts a row for each person it's going to, in its own encrypted database. When one of their devices takes the message, or their mailbox server holds it for them, your device gets a delivery result and fills in the time; the first of their devices counts. Their read receipt says "read up to here", so it fills in every earlier message of yours in that chat at once. Nothing new is sent to anyone else: it only uses the delivery results and read receipts that already make your ticks work. Read receipts reach all your devices, so when a message of yours arrives on your other devices from the one you sent it on, they start the same rows and fill in read times too. Delivery results come back only to the device you sent from, so your devices tell each other what they noted: every few seconds, anything new goes to your other devices in one encrypted note only they can open. Each keeps the earliest time any of them saw, so they all end up the same. Backups and a newly linked device get the times too.
 
 **Everything else is a message too.** Reactions, replies, edits, deletions, pins and typing are small encrypted messages of their own, sent the same way. **Delete for everyone** sends a deletion that your friends' apps follow; it can't reach a copy someone already saved elsewhere.
+
+**Message links.** A link starts with `selfchat://message/` and holds the ids of the chat (or the community and channel) and the message, and when it was sent, so the app knows how far back to load. There are no names, words or keys in it: each reader's app fills in the name it knows, and finds the message among those it can already read.
 
 **Link previews.** Your device fetches the page when you send, reads its title, description and picture (Open Graph tags), shrinks the picture, and attaches the preview to the encrypted message. In a community channel, it goes to the community's server next to the message, which checks that the link really is in the message and that you may attach files before it passes a picture on. Your friends' apps never contact the site, so it can't see who read your link.
 
