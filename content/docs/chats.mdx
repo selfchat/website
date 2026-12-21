@@ -144,6 +144,8 @@ What it can't tell you:
 
 ## Links
 
+Links work the same in direct chats, groups and community channels.
+
 Paste a link and your message gets a preview: the page's title and picture, or a playable video for YouTube. A link straight to a picture shows the picture. A link to a GIF or a video file (an .mp4 or the like) is downloaded and sent as a file, so it plays in the chat; if your message is only that link, the file goes instead of it.
 
 When a message is only a link, the preview shows on its own, without the link above it. Click the preview to open the link.
@@ -151,6 +153,8 @@ When a message is only a link, the preview shows on its own, without the link ab
 selfchat asks **Open this link?** first, so you can check where it goes. Tick the box there to trust a website, and its links open straight away from then on. **Settings › Privacy › Trusted websites** has the list.
 
 Your computer makes the preview when you send, so your friends never contact the site.
+
+In a channel, previews need a community server that's new enough, and pictures and videos need permission to **attach files** there. Without it, a preview shows words only.
 
 ## Keep chats tidy
 
@@ -204,7 +208,7 @@ When you scroll back through a chat, or go to an older message from a reply, a p
 
 **Everything else is a message too.** Reactions, replies, edits, deletions, pins and typing are small encrypted messages of their own, sent the same way. **Delete for everyone** sends a deletion that your friends' apps follow; it can't reach a copy someone already saved elsewhere.
 
-**Link previews.** Your device fetches the page when you send, reads its title, description and picture (Open Graph tags), shrinks the picture, and attaches the preview to the encrypted message. Your friends' apps never contact the site, so it can't see who read your link.
+**Link previews.** Your device fetches the page when you send, reads its title, description and picture (Open Graph tags), shrinks the picture, and attaches the preview to the encrypted message. In a community channel, it goes to the community's server next to the message, which checks that the link really is in the message and that you may attach files before it passes a picture on. Your friends' apps never contact the site, so it can't see who read your link.
 
 **Search in a chat** runs on your device, over your own encrypted database. Nothing is indexed anywhere else. Words are looked up in a full-text index (SQLite FTS5) inside that database; filters narrow the same search by who sent a message, who it mentions, the kinds of files attached (from their type, such as `image/…`), links in it, and when it was sent. A search with only filters skips the word index.
 

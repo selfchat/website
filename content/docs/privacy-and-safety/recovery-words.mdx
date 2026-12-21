@@ -11,13 +11,42 @@ Anyone who has them can open your account. If you lose them and every device, yo
 
 ## Keep them safe
 
-- **Write them on paper**, in order, and keep it somewhere very safe, like where you keep your passport.
+- **Write them on paper**, in order, and keep it somewhere very safe, like where you keep your passport. **Save a recovery sheet** prints them on one page, with what they're for and how to use them.
+- **Or save them to your password manager.** [How to](#save-them-to-your-password-manager)
 - **Never** screenshot them, email them, chat them or store them in a notes app that syncs.
+- **Nobody from selfchat will ever ask for them.** Someone who does is trying to get into your account.
 - You don't need them day to day. You need them only if you lose every device.
+
+selfchat stops you sending your own words by mistake: paste them into a message, a profile or any other box and it tells you what they are instead.
+
+## Your ways back in
+
+**Settings › Recovery words** lists every way back into your account, with a tick by each one you've set up: your words on paper, your password manager, friends who can help, and another device. One is enough; two is better.
+
+While you have none, selfchat reminds you. **Not now** puts it off for a week.
+
+## Save them to your password manager
+
+<Steps>
+<Step>
+### Open the form
+In **Settings › Recovery words**, choose **Save** next to **Password manager**. When you make an account, choose **Save them to your password manager**.
+</Step>
+<Step>
+### Add a login
+In your password manager, add a login with the website, username and password selfchat shows. **Copy** copies each one. The password is your 24 recovery words.
+</Step>
+<Step>
+### Say it's done
+Choose **I've saved it**.
+</Step>
+</Steps>
+
+Anyone who gets into that password manager has your words, so protect it with a strong password of its own.
 
 ## See them again
 
-Open **Settings › Recovery words** and choose **Show words**. Do it somewhere nobody can see your screen.
+Open **Settings › Recovery words** and choose **Show words**. Do it somewhere nobody can see your screen. **Copy words** copies them, and they're taken off your clipboard a minute later.
 
 ## A second device is just as good
 
@@ -30,7 +59,7 @@ Paper gets lost. With **friend recovery**, friends you trust each keep a **piece
 <Steps>
 <Step>
 ### Choose your friends
-Open **Settings › Recovery words** and, under **Friend recovery**, choose **Choose friends**. Tick the friends who should keep a piece: two to ten of them.
+Open **Settings › Recovery words** and choose **Choose friends** next to **Friends who can help**. Tick the friends who should keep a piece: two to ten of them.
 </Step>
 <Step>
 ### Choose how many are needed
@@ -46,7 +75,7 @@ To change who keeps a piece, choose **Change**: everyone you pick gets a new pie
 
 ## Get your account back
 
-On a new computer, choose **Sign in with your recovery words** and type them. Your friends come back straight away; your chats come back from a backup if you have one: on your mailbox, in your own storage or in a file. [Backups](/docs/mailboxes/backups#restore)
+On a new computer, choose **Sign in with your recovery words** and type or paste them; numbers and line breaks between them don't matter. **Use your password manager** gives it a username and password to fill in. Your friends come back straight away; your chats come back from a backup if you have one: on your mailbox, in your own storage or in a file. [Backups](/docs/mailboxes/backups#restore)
 
 ### Without your words: ask friends for help
 
@@ -55,7 +84,7 @@ If you chose friends who can help, you can get your words back without the paper
 <Steps>
 <Step>
 ### Open the help link
-On the new computer, choose **Sign in with your recovery words**, then **Don't have your words? Ask friends for help**. selfchat shows a **help link** (and a QR code) and a **help code**.
+On the new computer, choose **Sign in with your recovery words**, then **Ask friends for help**. selfchat shows a **help link** (and a QR code) and a **help code**.
 </Step>
 <Step>
 ### Send the link, then call
@@ -100,6 +129,10 @@ When a friend replaces theirs, your chat with them says so, and their safety cod
 That's why the words alone can bring everything back on a new computer: your identity, and the keys to find and open your mail and backups.
 
 **Where they're kept.** Each of your computers keeps the words in the system's secure key store (Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux), next to that computer's device key and the key for its encrypted database. They're never sent to a server, and they're only sent to another device of yours when you add it, encrypted with the device code.
+
+**On the clipboard.** Copied words are marked as private on a computer, so a clipboard history that respects the mark doesn't keep them. After 60 seconds selfchat clears the clipboard, unless you've copied something else since.
+
+**Stopping words being sent.** The check runs on your device, in the same code that sends messages. It looks for text with at least 20 of your 24 words in order, whatever is between them, and refuses to put it in a message, a channel, your profile, your status, or the name of a group or device. Nothing about it leaves your device.
 
 **Device keys aren't derived from the words.** Each device makes its own at random. That way, a device that's removed can't come back by itself.
 
