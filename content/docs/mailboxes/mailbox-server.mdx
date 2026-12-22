@@ -125,7 +125,7 @@ selfchat-server backup list     # its backups
 
 **Copying between servers.** Whenever your mailboxes change, your app tells each server that can copy about the others (a signed owner command, `SetSiblings`), so they copy your messages, files and backups to each other. Built-in mailboxes are left out. A server with copying turned off is told about no others, and isn't told about by them.
 
-**Listening phones.** <ComingBadge /> A server that can wake a phone lists `listen` among its features. A device of yours opens a stream of its own to it, and the server answers with a wake whenever mail is stored that your devices will collect, including mail copied from another of your servers. It refuses a device that isn't yours. This is how an Android phone stays reachable with one quiet connection instead of the whole network.
+**Listening phones.** A server that can wake a phone lists `listen` among its features. A device of yours opens a stream of its own to it, and the server answers with a wake whenever mail is stored that your devices will collect, including mail copied from another of your servers. It refuses a device that isn't yours. This is how an Android phone stays reachable with one quiet connection instead of the whole network.
 
 **Config file limits.** When the `[mailbox]` part of the config file sets how much it holds and for how long, the server lists `limits-from-config` among its features. The app shows those limits as set on the server, and they come back when it restarts.
 
