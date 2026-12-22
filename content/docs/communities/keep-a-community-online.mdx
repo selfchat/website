@@ -31,7 +31,7 @@ Every message in a community is signed by the person who wrote it, and each one 
 
 **Noticing a server is gone.** Your app keeps one live connection to each community server you're in, which brings new messages and typing as they happen. When that connection drops, the app asks the server for each of its communities again; if the server doesn't answer within 8 seconds, the community shows as not responding. Every 15 seconds the app tries to connect again, and the moment it does, it catches up on everything it missed and the community opens as usual.
 
-**A short silence.** <ComingBadge /> A phone that wakes up or moves from Wi-Fi to mobile data can lose touch without the connection dropping. Your app will ask a quiet server again every 3 seconds until it answers. If the server answers but refuses your device, the community will show the server’s reason instead.
+**A short silence.** A device that wakes up or moves from Wi-Fi to mobile data can lose touch without the connection dropping. Your app asks a quiet server again every 3 seconds until it answers. If the server answers but refuses your device, the community shows the server’s reason instead.
 
 **Messages that wait** are kept in your device's encrypted database until the server has them, so they survive closing the app. Each has an id made on your device, and the server keeps only one message for each id, so a message sent twice after a lost answer doesn't show twice.
 
