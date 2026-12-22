@@ -27,7 +27,7 @@ Instead of typing the PIN, you can unlock with your device's own sign-in, where 
 | **Mac** | **Touch ID**, or **your Mac's password** on a Mac without Touch ID. Turn on **Use Touch ID** (or **Use your Mac's password**) in **Settings › App lock**. | Available |
 | **Linux** | **Your computer's password**, or a fingerprint where your system is set up for one. Turn on **Use your computer's password** in **Settings › App lock**. Comes with the .deb and .rpm packages; the AppImage uses the PIN. | Available |
 | **iPhone and iPad** | Face ID or Touch ID, with the phone app | <ComingBadge /> |
-| **Android** | Your fingerprint or face unlock, with the phone app | <ComingBadge /> |
+| **Android** | **Your fingerprint or screen lock**: a fingerprint, your face, or the phone's own PIN, pattern or password, on Android 10 or newer. Turn on **Use your fingerprint or screen lock** in **Settings › App lock**. | <ComingBadge /> |
 
 ## Forgot your PIN?
 
@@ -48,7 +48,8 @@ On the lock screen, choose **Forgot your PIN?**, then **Remove selfchat from thi
 - **Windows:** Windows Hello (`UserConsentVerifier`), with the prompt over selfchat's window.
 - **Mac:** the system's LocalAuthentication, with the "device owner" policy: Touch ID, or your Mac's password where there's no Touch ID.
 - **Linux:** polkit, through `pkcheck`. The .deb and .rpm packages install a polkit action, `app.selfchat.unlock`, that asks for your own password (`auth_self`) and grants nothing else; polkit goes through PAM, so a system set up for fingerprints (fprintd) offers that instead. An AppImage can't install the action, so it uses the PIN.
-- **Phones:** the platform's own biometric prompt, with the phone app.
+- **Android** (coming, with the phone app): the system's own prompt (`BiometricPrompt`), which also takes the phone's screen lock.
+- **iPhone and iPad** (coming): the system's own prompt, with the phone app.
 
 Where none is available, the PIN is used.
 
