@@ -19,6 +19,8 @@ export function DownloadPicker({ initial }: { initial: Release | null }) {
   const { platform, release } = useDownload(initial);
   const order = [...DESKTOPS].sort((a, b) => Number(b.id === platform) - Number(a.id === platform));
 
+  const apk = release?.files.android.find((f) => f.main);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-x-12 gap-y-14 md:grid-cols-3">
@@ -57,11 +59,19 @@ export function DownloadPicker({ initial }: { initial: Release | null }) {
       </div>
 
       <section aria-labelledby="for-phones" className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-[min(100%,20rem)] flex-1">
           <h2 id="for-phones" className="flex flex-wrap items-center gap-3 text-xl font-bold">
-            iPhone, iPad and Android {appStores.ios || appStores.android ? null : <ComingBadge />}
+            {apk ? 'Android' : 'iPhone, iPad and Android'} {apk || appStores.ios || appStores.android ? null : <ComingBadge />}
           </h2>
-          <p className="mt-1 text-muted">The phone apps use the same account and keep your chats in sync.</p>
+          <p className="mt-1 text-muted">
+            The phone app uses the same account and keeps your chats in sync.
+            {apk && !appStores.ios ? ' The iPhone and iPad app is coming.' : null}
+          </p>
+          {apk ? (
+            <Link href="/docs/getting-started/install" className="mt-2 inline-block text-sm text-muted underline underline-offset-4 hover:text-fg">
+              How to install<span className="sr-only"> on Android</span>
+            </Link>
+          ) : null}
         </div>
         {appStores.ios ? (
           <a href={appStores.ios} className={buttonClass({ variant: platform === 'ios' ? 'primary' : 'secondary' })}>
@@ -71,6 +81,11 @@ export function DownloadPicker({ initial }: { initial: Release | null }) {
         {appStores.android ? (
           <a href={appStores.android} className={buttonClass({ variant: platform === 'android' ? 'primary' : 'secondary' })}>
             Google Play
+          </a>
+        ) : null}
+        {apk ? (
+          <a href={apk.url} className={buttonClass({ variant: platform === 'android' && !appStores.android ? 'primary' : 'secondary' })}>
+            <Download /> Download the APK, {formatSize(apk.size)}
           </a>
         ) : null}
       </section>
