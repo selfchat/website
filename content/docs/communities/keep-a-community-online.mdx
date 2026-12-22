@@ -33,6 +33,8 @@ Every message in a community is signed by the person who wrote it, and each one 
 
 **A short silence.** A device that wakes up or moves from Wi-Fi to mobile data can lose touch without the connection dropping. Your app asks a quiet server again every 3 seconds until it answers. If the server answers but refuses your device, the community shows the server’s reason instead.
 
+**Asking your other devices.** Each of your devices remembers where it last reached a server. One that can't reach it asks your other devices, over the same end-to-end encrypted notes that keep them in step, and tries the address they give.
+
 **Messages that wait** are kept in your device's encrypted database until the server has them, so they survive closing the app. Each has an id made on your device, and the server keeps only one message for each id, so a message sent twice after a lost answer doesn't show twice.
 
 **Finding the servers.** The community publishes a list of the servers that host it, signed with the community key, to the Mainline DHT, the same public directory accounts use to list their devices. When a server stops answering, your app looks the community up, checks the list's signature, and connects to the next server on it. Members' apps help republish the signed list, so it stays findable even while the main server is down.
