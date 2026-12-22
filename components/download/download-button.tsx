@@ -31,7 +31,9 @@ export function DownloadButton({
   let button: React.ReactNode;
   let caption: React.ReactNode = null;
 
-  if (platform === 'ios' || platform === 'android') {
+  const apk = mainFile(release, 'android');
+
+  if (platform === 'ios' || (platform === 'android' && (appStores.android || !apk))) {
     const store = appStores[platform];
     button = store ? (
       <a href={store} className={big}>
@@ -42,7 +44,7 @@ export function DownloadButton({
         <Smartphone /> selfchat for {PLATFORM_NAME[platform]} is coming
       </Link>
     );
-    if (!store) caption = <>For now, selfchat runs on Windows, macOS and Linux.</>;
+    if (!store) caption = <>For now, selfchat runs on Windows, macOS{apk ? ', Linux and Android' : ' and Linux'}.</>;
   } else if (platform) {
     const file = mainFile(release, platform);
     button = (
@@ -70,7 +72,7 @@ export function DownloadButton({
         <Download /> Download selfchat
       </Link>
     );
-    caption = <>Free, for Windows, macOS and Linux.</>;
+    caption = <>Free, for Windows, macOS{apk ? ', Linux and Android' : ' and Linux'}.</>;
   }
 
   return (

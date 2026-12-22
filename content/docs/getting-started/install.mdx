@@ -9,7 +9,7 @@ This button picks the right file for your computer:
 
 Or choose the file yourself on the [Download page](/download):
 
-<Tabs items={['Windows', 'macOS', 'Linux']}>
+<Tabs items={['Windows', 'macOS', 'Linux', 'Android']}>
 <Tab value="Windows">
 
 Download the file ending in **`x64-setup.exe`**, open it, and follow the steps. (The **`.msi`** is the same app, for installing on many computers.) selfchat starts when it's done, and adds itself to the Start menu.
@@ -25,11 +25,20 @@ Download the **`aarch64.dmg`** for a Mac with Apple silicon (M1 or later), or th
 Download the **`.AppImage`** (works on most systems), the **`.deb`** (Debian, Ubuntu) or the **`.rpm`** (Fedora, openSUSE). For the AppImage, make it executable (right-click › Properties › Allow running, or `chmod +x`) and open it.
 
 </Tab>
+<Tab value="Android">
+
+<ComingBadge /> On your phone, download the file ending in **`android-arm64.apk`** and open it. If Android asks, allow your browser or files app to install apps, then choose **Install**. It needs Android 8 or newer.
+
+Already use selfchat on a computer? [Add your phone](/docs/devices#add-a-phone-or-tablet) instead of making a new account.
+
+</Tab>
 </Tabs>
 
 ## Updates
 
 selfchat updates itself. It checks when it opens and every 30 minutes, downloads updates in the background, and installs them the next time it starts, or straight away if you click **Restart to update**. You can check by hand in **Settings › About and updates**.
+
+On Android <ComingBadge />, download the newer APK, open it and choose **Update**. Your account and chats stay. Don't uninstall selfchat first: that deletes your account from the phone.
 
 ## Running in the background
 
